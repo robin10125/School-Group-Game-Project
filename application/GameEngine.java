@@ -1,0 +1,167 @@
+package adventure.engine;
+
+import adventure.model.*;
+import java.util.List;
+
+/**
+ * File: GameEngine.java
+ * Description:
+ *     Coordinates gameplay by applying commands to the game world and updating
+ *     the GameState. Acts as the central application-layer controller.
+ * Authors: 
+ * Robin Hylands 
+ *
+ * Responsibilities:
+ *     - Hold the World and GameState
+ *     - Execute user commands (go, pick up, drop, examine, use, talk, give)
+ *     - Return CommandResult objects summarizing game results
+ */
+public class GameEngine {
+
+    private World world;
+    private GameState state;
+    private List<UseRule> useRules;
+    private List<GetRule> giveRules;
+
+    /**
+     * Constructs a GameEngine using data loaded from a file.
+     *
+     * @param dataPath path to the world data file
+     */
+    public GameEngine(String dataPath) {
+        WorldFactory factory = new WorldFactory();
+        this.world = factory.buildFromFile(dataPath);
+        this.useRules = factory.getUseRules();
+        this.giveRules = factory.getGiveRules();
+        this.state = new GameState(
+                world.getLocation(factory.getStartLocationName()),
+                factory.getStartingInventory(),
+                factory.getTurnLimit(),
+                factory.getStartMessage()
+        );
+    }
+
+    /**
+     * Executes a movement command to the given connection.
+     *
+     * @param connection the connection the player wants to follow
+     * @return a CommandResult summarizing success, message, and state changes
+     */
+    public CommandResult go(Connection connection) {
+        state.incrementTurns();
+
+        if (connection.getDestination() == null) {
+            return new CommandResult(false, "You can't go that way.", false, true);
+        }
+
+        state.setCurrentLocation(connection.getDestination());
+        return new CommandResult(true,
+                "You move to " + connection.getDestination().getName(),
+                false, true);
+    }
+
+    /**
+     * Executes a request to drop an object.
+     *
+     * @param obj the object to drop
+     * @return result summary
+     */
+    public CommandResult drop(GameObject obj) {
+        state.incrementTurns();
+
+        if (!state.getInventory().getItems().contains(obj)) {
+            return new CommandResult(false, "You don't have that item.", false, false);
+        }
+
+        state.getInventory().remove(obj);
+        state.getCurrentLocation().addObject(obj);
+
+        return new CommandResult(true, "You dropped " + obj.getName(), false, true);
+    }
+
+    /**
+     * Returns a summary of the inventory contents.
+     *
+     * @return CommandResult showing inventory items
+     */
+    public CommandResult inventory() {
+        List<GameObject> items = state.getInventory().getItems();
+        StringBuilder msg = new StringBuilder("You are carrying:\n");
+
+        if (items.isEmpty()) {
+            msg.append("Nothing.");
+        } else {
+            for (GameObject o : items) {
+                msg.append("- ").append(o.getName()).append("\n");
+            }
+        }
+
+        return new CommandResult(true, msg.toString(), false, false);
+    }
+
+    /**
+     * Examines an object and returns its description.
+     *
+     * @param obj the object to examine
+     * @return description of the object
+     */
+    public CommandResult examine(GameObject obj) {
+        return new CommandResult(true, obj.getDescription(), false, false);
+    }
+
+    /**
+     * Uses one object on another using the rule set.
+     *
+     * @param subject the object being used
+     * @param target  the object being targeted
+     * @return rule narration or failure message
+     */
+    public CommandResult use(GameObject subject, GameObject target) {
+        state.incrementTurns();
+
+        for (UseRule rule : useRules) {
+            if (rule.matches(subject, target)) {
+                return new CommandResult(true, rule.getNarration(), false, true);
+            }
+        }
+        return new CommandResult(false, "Nothing happens.", false, false);
+    }
+
+    /**
+     * Talks to a character.
+     *
+     * @param npc the NPC to talk to
+     * @return phrase or default message
+     */
+    public CommandResult talk(Character npc) {
+        state.incrementTurns();
+        return new CommandResult(true, npc.getPhrase("default"), false, false);
+    }
+
+    /**
+     * Offers an object to a character and checks give rules.
+     *
+     * @param item   item being offered
+     * @param target NPC receiving the item
+     * @return rule narration or failure message
+     */
+    public CommandResult give(GameObject item, Character target) {
+        state.incrementTurns();
+
+        for (GetRule rule : giveRules) {
+            if (rule.appliesTo(target) && rule.matches(item)) {
+                return new CommandResult(true, rule.getNarration(), false, true);
+            }
+        }
+        return new CommandResult(false, "They don't want that.", false, false);
+    }
+
+    /**
+     * Returns the current GameState for UI refresh.
+     *
+     * @return the game state
+     */
+    public GameState getState() {
+        return state;
+    }
+}
