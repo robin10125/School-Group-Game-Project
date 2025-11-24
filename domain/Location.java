@@ -1,0 +1,134 @@
+package adventure.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * File: Location.java
+ * Description: Represents a specific place in the game world that can
+ *              contain objects and be visited by the player.
+ * Authors: 
+ * Robin Hylands 
+ * 
+ */
+ /**  
+ * Location implements a location with a name, a textual description, an image path, and flags
+ * indicating whether it is the starting or ending location of the game.
+ */
+public class Location {
+
+    private String name;
+    private String description;
+    private String imagePath;
+    private boolean starting;
+    private boolean ending;
+    private List<GameObject> objects = new ArrayList<>();
+
+    /**
+     * Default constructor for frameworks and serialization.
+     */
+    public Location() {
+    }
+
+    /**
+     * Constructs a new location with the given properties.
+     *
+     * @param name        the unique name of the location
+     * @param description a short description shown to the player
+     * @param imagePath   a path to an image representing this location
+     * @param starting    {@code true} if this is the starting location
+     * @param ending      {@code true} if this is the ending location
+     */
+    public Location(String name, String description, String imagePath,
+                    boolean starting, boolean ending) {
+        this.name = name;
+        this.description = description;
+        this.imagePath = imagePath;
+        this.starting = starting;
+        this.ending = ending;
+    }
+
+    /**
+     * Returns the name of this location.
+     *
+     * @return the location name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Returns the description of this location.
+     *
+     * @return a descriptive string
+     */
+    public String getDescription() {
+        return description;
+    }
+
+    /**
+     * Returns the path to the image associated with this location.
+     *
+     * @return the image path, or {@code null} if none is set
+     */
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    /**
+     * Indicates whether this location is the starting location.
+     *
+     * @return {@code true} if this is the starting location, {@code false} otherwise
+     */
+    public boolean isStarting() {
+        return starting;
+    }
+
+    /**
+     * Indicates whether this location is the ending location.
+     *
+     * @return {@code true} if this is the ending location, {@code false} otherwise
+     */
+    public boolean isEnding() {
+        return ending;
+    }
+
+    /**
+     * Checks whether this location currently contains the given object.
+     *
+     * @param obj the object to check for
+     * @return {@code true} if the object is contained here, {@code false} otherwise
+     */
+    public boolean containsObject(GameObject obj) {
+        return objects.contains(obj);
+    }
+
+    /**
+     * Adds a game object to this location.
+     *
+     * @param obj the object to add
+     */
+    public void addObject(GameObject obj) {
+        if (obj != null && !objects.contains(obj)) {
+            objects.add(obj);
+        }
+    }
+
+    /**
+     * Removes a game object from this location.
+     *
+     * @param obj the object to remove
+     */
+    public void removeObject(GameObject obj) {
+        objects.remove(obj);
+    }
+
+    /**
+     * Returns an immutable view of the objects currently at this location.
+     *
+     * @return a list of objects at this location
+     */
+    public List<GameObject> getObjects() {
+        return new ArrayList<>(objects);
+    }
+}

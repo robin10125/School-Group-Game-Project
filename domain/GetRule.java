@@ -1,0 +1,98 @@
+package adventure.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * File: GetRule.java
+ * Description: Encodes the rule for giving an object to a character
+ *              and receiving rewards in return.
+ * Authors: 
+ * Robin Hylands 
+ * 
+ */
+ /**
+ * GetRule implements a rule that is satisfied when a specific character is offered an object that matches the offered selector.
+ */
+public class GetRule {
+
+    private String characterName;
+    private Selector offeredSelector;
+    private String narration;
+    private List<GameObject> reward = new ArrayList<>();
+
+    /**
+     * Constructs a new get rule.
+     *
+     * @param characterName  the name of the character the rule applies to
+     * @param offeredSelector selector describing the offered object
+     * @param narration       narration to display when the rule fires
+     * @param reward          list of reward objects granted to the player
+     */
+    public GetRule(String characterName, Selector offeredSelector,
+                   String narration, List<GameObject> reward) {
+        this.characterName = characterName;
+        this.offeredSelector = offeredSelector;
+        this.narration = narration;
+        if (reward != null) {
+            this.reward.addAll(reward);
+        }
+    }
+
+    /**
+     * Returns the name of the character this rule applies to.
+     *
+     * @return the character name
+     */
+    public String getCharacterName() {
+        return characterName;
+    }
+
+    /**
+     * Returns the selector that matches the offered object.
+     *
+     * @return the offered object selector
+     */
+    public Selector getOfferedSelector() {
+        return offeredSelector;
+    }
+
+    /**
+     * Returns the narration associated with this rule.
+     *
+     * @return the narration string
+     */
+    public String getNarration() {
+        return narration;
+    }
+
+    /**
+     * Returns the list of reward objects granted when this rule fires.
+     *
+     * @return a list of reward objects
+     */
+    public List<GameObject> getRewards() {
+        return new ArrayList<>(reward);
+    }
+
+    /**
+     * Checks whether this rule applies to the given character.
+     *
+     * @param c the character being offered an object
+     * @return {@code true} if the rule is defined for this character
+     */
+    public boolean appliesTo(Character c) {
+        // You might later add a getName method to Character.
+        return c != null && characterName != null;
+    }
+
+    /**
+     * Determines whether this rule matches the offered object.
+     *
+     * @param offered the object being offered
+     * @return {@code true} if the offered object satisfies the selector
+     */
+    public boolean matches(GameObject offered) {
+        return offeredSelector.matches(offered);
+    }
+}

@@ -1,0 +1,66 @@
+package adventure.model;
+
+/**
+ * File: Connection.java
+ * Description: Represents a labelled connection from one location to
+ *              another, used for navigation in the game world.
+ * Authors: 
+ * Robin Hylands 
+ * 
+ */
+ /**  
+ * Connection implements a human-readable label, the name of the destination, and a cached reference to the destination location.
+ */
+public class Connection {
+
+    private String label;
+    private String destinationName;
+    private Location destination;
+
+    /**
+     * Constructs a new connection.
+     *
+     * @param label           a label describing the connection (eg, door)
+     * @param destinationName the name of the destination location
+     */
+    public Connection(String label, String destinationName) {
+        this.label = label;
+        this.destinationName = destinationName;
+    }
+
+    /**
+     * Returns the label of this connection.
+     *
+     * @return the connection label
+     */
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Returns the name of the destination location.
+     *
+     * @return the destination location name
+     */
+    public String getDestinationName() {
+        return destinationName;
+    }
+
+    /**
+     * Returns the destination location object.
+     *
+     * @return the {@link Location} this connection leads to, or {@code null} if not resolved
+     */
+    public Location getDestination() {
+        return destination;
+    }
+
+    /**
+     * Sets the destination location object after it has been resolved.
+     *
+     * @param destination the location this connection should lead to
+     */
+    public void setDestination(Location destination) {
+        this.destination = destination;
+    }
+}
