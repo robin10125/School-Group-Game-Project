@@ -1,0 +1,132 @@
+package adventure.ui;
+
+import adventure.engine.GameState;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.BorderFactory;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+
+/**
+ * File: MainWindow.java
+ * Description:
+ *     Top-level application window for the point-and-click adventure game.
+ *     Hosts all subviews such as location, inventory, messages, commands,
+ *     and turn counter.
+ * Authors: 
+ * Robin Hylands 
+ * 
+ * 
+ * The MainWindow is responsible for arranging and updating the various view
+ * components, and for exposing convenience methods used by the controller
+ * to refresh the interface.
+ */
+public class MainWindow extends JFrame {
+
+    private LocationView locationView;
+    private InventoryView inventoryView;
+    private MessagePanel messagePanel;
+    private CommandPanel commandPanel;
+    private TurnCounterView turnCounterView;
+
+    /**
+     * Constructs the main application window and initializes
+     * all view components.
+     *
+     * @param title the title to display in the window frame
+     */
+    public MainWindow(String title) {
+        super(title);
+        initializeComponents();
+        buildLayout();
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    /**
+     * Initializes all subviews used by the main window.
+     */
+    private void initializeComponents() {
+        locationView = new LocationView();
+        inventoryView = new InventoryView();
+        messagePanel = new MessagePanel();
+        commandPanel = new CommandPanel();
+        turnCounterView = new TurnCounterView();
+    }
+
+    /**
+     * Arranges the subviews within the main window using standard
+     * Swing layout managers.
+     */
+    private void buildLayout() {
+        setLayout(new BorderLayout());
+
+        JPanel centerPanel = new JPanel(new GridLayout(1, 2));
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
+        centerPanel.add(locationView);
+        centerPanel.add(inventoryView);
+
+        add(centerPanel, BorderLayout.CENTER);
+        add(messagePanel, BorderLayout.SOUTH);
+        add(commandPanel, BorderLayout.NORTH);
+        add(turnCounterView, BorderLayout.EAST);
+    }
+
+    /**
+     * Refreshes the visual components of the window using the
+     * current game state.
+     *
+     * @param state the GameState containing current world and player info
+     */
+    public void refresh(GameState state) {
+        locationView.updateLocation(state.getCurrentLocation());
+        inventoryView.updateInventory(state.getInventory());
+        turnCounterView.updateTurns(state.getTurnsTaken(), state.getTurnLimit());
+        repaint();
+    }
+
+    /**
+     * Displays a message to the player in the message panel.
+     *
+     * @param message text to display
+     */
+    public void displayMessage(String message) {
+        messagePanel.showMessage(message);
+    }
+
+    /**
+     * Disables user input components when the game is finished or
+     * an unrecoverable error occurs.
+     */
+    public void disableInput() {
+        commandPanel.setInputEnabled(false);
+    }
+
+    /**
+     * Enables user input components, usually at the start of the game
+     * or after a reset.
+     */
+    public void enableInput() {
+        commandPanel.setInputEnabled(true);
+    }
+
+    /**
+     * Resets the window to a clean state, clearing messages and
+     * re-enabling input.
+     */
+    public void reset() {
+        messagePanel.clear();
+        enableInput();
+    }
+
+    /**
+     * Returns the command panel, allowing the controller to attach
+     * event listeners.
+     *
+     * @return the CommandPanel instance
+     */
+    public CommandPanel getCommandPanel() {
+        return commandPanel;
+    }
+}
