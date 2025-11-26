@@ -5,9 +5,7 @@ import java.util.*;
 
 /**
  * File: WorldFactory.java
- * Description:
- *     Responsible for loading world data, constructing all domain-layer
- *     objects, and returning a fully initialized World instance.
+ * Description: Responsible for loading world data, constructing all domain-layer objects, and returning a fully initialized World instance.
  * Authors: 
  * Robin Hylands 
  * 

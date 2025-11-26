@@ -2,8 +2,7 @@ package adventure.model;
 
 /**
  * File: Selector.java
- * Description: Abstract base class for matching game objects according
- *              to some criterion, such as name or attribute.
+ * Description: Abstract base class for matching game objects according to some criterion, such as name or attribute.
  * Authors: 
  * Robin Hylands 
  * 

@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * File: InventoryView.java
- * Displays the contents of the player's inventory in a list form.
+ * Description: Displays the contents of the player's inventory in a list form.
  * Authors: 
  * Robin Hylands 
  * 

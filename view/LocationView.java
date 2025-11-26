@@ -9,7 +9,7 @@ import java.awt.BorderLayout;
 
 /**
  * File: LocationView.java
- * Displays the current location, including its name and description, and optionally an image in the future.
+ * Description: Displays the current location, including its name and description, and optionally an image in the future.
  * Authors: 
  * Robin Hylands 
  * 

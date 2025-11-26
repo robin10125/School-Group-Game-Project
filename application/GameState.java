@@ -4,11 +4,10 @@ import adventure.model.*;
 
 /**
  * File: GameState.java
- * Description:
- *     Holds all mutable state of the running game, including current location,
- *     inventory, turns taken, and finished status.
+ * Description: Holds all mutable state of the running game, including current location, inventory, turns taken, and finished status.
  * Authors: 
  * Robin Hylands 
+ * 
  */ 
  /** 
  * 

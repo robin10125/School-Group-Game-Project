@@ -6,7 +6,7 @@ import java.awt.BorderLayout;
 
 /**
  * File: TurnCounterView.java
- * Displays the number of turns taken and the total turn limit, if any.
+ * Description: Displays the number of turns taken and the total turn limit, if any.
  * Authors: 
  * Robin Hylands 
  *

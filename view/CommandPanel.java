@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
 
 /**
  * File: CommandPanel.java
- * Provides controls for the player to issue commands to the game, such as entering text or clicking buttons.
+ * Description: Provides controls for the player to issue commands to the game, such as entering text or clicking buttons.
  * Authors: 
  * Robin Hylands 
  * 

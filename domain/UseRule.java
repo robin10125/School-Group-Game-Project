@@ -5,8 +5,7 @@ import java.util.List;
 
 /**
  * File: UseRule.java
- * Description: Encodes the rule for using one game object on another,
- *              including the narration and resulting products.
+ * Description: Encodes the rule for using one game object on another, including the narration and resulting products.
  * Authors: 
  * Robin Hylands 
  * 

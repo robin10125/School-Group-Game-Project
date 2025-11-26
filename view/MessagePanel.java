@@ -7,7 +7,7 @@ import java.awt.BorderLayout;
 
 /**
  * File: MessagePanel.java
- * Displays narrative text, command results, and general feedback to the player.
+ * Description: Displays narrative text, command results, and general feedback to the player.
  * Authors: 
  * Robin Hylands 
  * 

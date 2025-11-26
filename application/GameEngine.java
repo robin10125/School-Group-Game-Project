@@ -5,11 +5,10 @@ import java.util.List;
 
 /**
  * File: GameEngine.java
- * Description:
- *     Coordinates gameplay by applying commands to the game world and updating
- *     the GameState. Acts as the central application-layer controller.
+ * Description: Coordinates gameplay by applying commands to the game world and updating the GameState. Acts as the central application-layer controller.
  * Authors: 
- * Robin Hylands 
+ * Robin Hylands
+ *  
  */
 /**
  * [class description]

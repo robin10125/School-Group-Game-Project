@@ -5,8 +5,7 @@ import java.util.List;
 
 /**
  * File: GetRule.java
- * Description: Encodes the rule for giving an object to a character
- *              and receiving rewards in return.
+ * Description: Encodes the rule for giving an object to a character and receiving rewards in return.
  * Authors: 
  * Robin Hylands 
  * 

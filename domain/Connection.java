@@ -2,8 +2,7 @@ package adventure.model;
 
 /**
  * File: Connection.java
- * Description: Represents a labelled connection from one location to
- *              another, used for navigation in the game world.
+ * Description: Represents a labelled connection from one location to another, used for navigation in the game world.
  * Authors: 
  * Robin Hylands 
  * 

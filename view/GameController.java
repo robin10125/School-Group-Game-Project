@@ -12,6 +12,7 @@ import java.awt.event.ActionListener;
 
 /**
  * File: GameController.java
+ * Description: 
  * Mediates between the view layer and the application layer. 
  * Receives user input from the UI and invokes methods on the GameEngine, then refreshes the MainWindow with updated GameState and messages.
  * Authors: 

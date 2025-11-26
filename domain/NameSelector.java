@@ -2,8 +2,7 @@ package adventure.model;
 
 /**
  * File: NameSelector.java
- * Description: Selector implementation that matches game objects
- *              based on their name.
+ * Description: Selector implementation that matches game objects based on their name.
  * Authors: 
  * Robin Hylands 
  * 

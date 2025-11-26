@@ -5,8 +5,7 @@ import java.util.List;
 
 /**
  * File: Inventory.java
- * Description: Represents the collection of objects currently carried
- *              by the player or another character.
+ * Description: Represents the collection of objects currently carried by the player or another character.
  * Authors: 
  * Robin Hylands 
  * 
