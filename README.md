@@ -1,6 +1,5 @@
 1. Class GameState
 Description: Represents the entire current state of the game.
-What you must implement:
 
 
 Store:
@@ -29,7 +28,6 @@ Implement:
 
 2. Class CommandResult
 Description: Encapsulates the outcome of a command for the UI.
-What you must implement:
 
 
 Store:
@@ -51,7 +49,6 @@ Implement:
 
 3. Class GameEngine
 Description: Core logic controller for the game.
-What you must implement:
 
 
 Store:
@@ -63,12 +60,7 @@ Store:
 
 
 
-Initialize:
-
-Load the world from WorldFactory
-
-
-Implement command methods (each returns CommandResult):
+Implement command methods:
 
 
 - [ ] go(...)
@@ -82,19 +74,8 @@ Implement command methods (each returns CommandResult):
 
 
 
-Each method must:
-
-
-Validate inputs,
-Update GameState,
-Increment turns if needed,
-Check win/lose conditions,
-Return a clear message
-
-
 4. Class WorldFactory
 Description: Builds the full game world before the game begins.
-What you must implement:
 
 
 Build:
@@ -111,7 +92,7 @@ Build:
 Link:
 
 
-Connections to correct destination Locations
+- [ ] Connections to correct destination Locations
 
 
 Return:
@@ -127,7 +108,6 @@ Return:
 
 5. Class Location
 Description: Represents a single room or area.
-What you must implement:
 
 
 Store:
@@ -137,7 +117,6 @@ Store:
 - [ ] Description
 - [ ] List of objects
 - [ ] List of connections
-- [ ] Image path (optional)
 - [ ] Flags (start or ending location)
 
 
@@ -153,7 +132,6 @@ Implement:
 
 6. Class GameObject
 Description: Represents an item.
-What you must implement:
 
 
 Store:
@@ -177,7 +155,6 @@ Implement:
 
 7. Class Character
 Description: Represents an NPC.
-What you must implement:
 
 
 Store:
@@ -199,7 +176,6 @@ Implement:
 
 8. Class Connection
 Description: Represents a path from one location to another.
-What you must implement:
 
 
 Store:
@@ -218,7 +194,6 @@ Implement:
 
 9. Class Inventory
 Description: Represents the player’s carried items.
-What you must implement:
 
 
 Store:
@@ -243,26 +218,18 @@ Class Selector
 Abstract base for matching items
 
 
-Must define matches(GameObject obj)
+- [ ] Must define matches(GameObject obj)
+- [ ] Class NameSelector
+- [ ] Store target name
+- [ ] Implement matches based on object name
+- [ ] Class AttributeSelector
+- [ ] Store attribute string
+- [ ] Implement matches based on attributes
 
-
-Class NameSelector
-Store target name
-
-
-Implement matches based on object name
-
-
-Class AttributeSelector
-Store attribute string
-
-
-Implement matches based on attributes
 
 
 11. Class UseRule
 Description: Describes what happens when items are used.
-What you must implement:
 
 
 Store:
@@ -285,7 +252,6 @@ Implement:
 
 12. Class GetRule
 Description: Describes what happens when an item is given to a character.
-What you must implement:
 
 
 Store:
@@ -307,7 +273,6 @@ Implement:
 
 13. Class MainWindow
 Description: Main UI container.
-What you must implement:
 
 
 Store:
@@ -333,7 +298,6 @@ Implement:
 
 14. Class LocationView
 Description: Shows the current location.
-What you must implement:
 
 
 Display:
@@ -343,7 +307,6 @@ Display:
 - [ ] Description
 - [ ] Objects
 - [ ] Exits
-- [ ] Image (optional)
 
 
 
@@ -358,10 +321,9 @@ Implement:
 
 15. Class InventoryView
 Description: Shows inventory.
-What you must implement:
 
 
-Display item list
+- [ ] Display item list
 
 
 Implement:
@@ -374,8 +336,6 @@ Implement:
 
 16. Class CommandPanel
 Description: Handles user input for commands.
-What you must implement:
-
 
 
 
@@ -385,7 +345,6 @@ What you must implement:
 
 17. Class MessagePanel
 Description: Displays narration.
-What you must implement:
 
 
 - [ ] displayMessage(String)
@@ -394,7 +353,6 @@ What you must implement:
 
 18. Class TurnCounterView
 Description: Displays turn information.
-What you must implement:
 
 
 - [ ] Show turnsTaken and turnLimit
@@ -405,7 +363,6 @@ What you must implement:
 
 19. Class GameController
 Description: Connects UI to GameEngine.
-What you must implement:
 
 
 - [ ] Store GameEngine and MainWindow
@@ -433,7 +390,6 @@ For each command:
 
 20. Game Data / World File
 Description: Actual adventure content.
-What you must implement:
 
 
 Create:
