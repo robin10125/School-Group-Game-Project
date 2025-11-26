@@ -1,6 +1,8 @@
 1. Class GameState
 Description: Represents the entire current state of the game.
 What you must implement:
+
+
 Store:
 
 
@@ -26,6 +28,8 @@ Getters for all fields
 2. Class CommandResult
 Description: Encapsulates the outcome of a command for the UI.
 What you must implement:
+
+
 Store:
 
 
