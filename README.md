@@ -49,6 +49,8 @@ Getters for all fields
 3. Class GameEngine
 Description: Core logic controller for the game.
 What you must implement:
+
+
 Store:
 
 
@@ -88,6 +90,8 @@ Return a clear message
 4. Class WorldFactory
 Description: Builds the full game world before the game begins.
 What you must implement:
+
+
 Build:
 
 
@@ -117,6 +121,8 @@ Rule lists for GameEngine
 5. Class Location
 Description: Represents a single room or area.
 What you must implement:
+
+
 Store:
 
 
@@ -139,6 +145,8 @@ Get connections
 6. Class GameObject
 Description: Represents an item.
 What you must implement:
+
+
 Store:
 
 
@@ -159,6 +167,8 @@ isPickable()
 7. Class Character
 Description: Represents an NPC.
 What you must implement:
+
+
 Store:
 
 
@@ -177,6 +187,8 @@ Helpers for checking wanted items
 8. Class Connection
 Description: Represents a path from one location to another.
 What you must implement:
+
+
 Store:
 
 
@@ -193,6 +205,8 @@ Getter for destination name
 9. Class Inventory
 Description: Represents the player’s carried items.
 What you must implement:
+
+
 Store:
 
 
@@ -234,6 +248,8 @@ Implement matches based on attributes
 11. Class UseRule
 Description: Describes what happens when items are used.
 What you must implement:
+
+
 Store:
 
 
@@ -253,6 +269,8 @@ Method describing effects to apply
 12. Class GetRule
 Description: Describes what happens when an item is given to a character.
 What you must implement:
+
+
 Store:
 
 
@@ -270,6 +288,8 @@ Method describing effects
 13. Class MainWindow
 Description: Main UI container.
 What you must implement:
+
+
 Store:
 
 
@@ -292,6 +312,8 @@ setInputEnabled(boolean)
 14. Class LocationView
 Description: Shows the current location.
 What you must implement:
+
+
 Display:
 
 
@@ -313,6 +335,8 @@ getSelectedConnection()
 15. Class InventoryView
 Description: Shows inventory.
 What you must implement:
+
+
 Display item list
 
 
@@ -326,17 +350,12 @@ getSelectedItem()
 16. Class CommandPanel
 Description: Handles user input for commands.
 What you must implement:
-If text-based:
+
+
 
 
 Text field + execute button
 getCommandText(), clearCommandText()
-
-
-If button-based:
-
-
-One button per command
 
 
 Provide listener hooks for GameController
@@ -345,6 +364,8 @@ Provide listener hooks for GameController
 17. Class MessagePanel
 Description: Displays narration.
 What you must implement:
+
+
 displayMessage(String)
 
 
@@ -354,6 +375,8 @@ Optional clear() or append behavior
 18. Class TurnCounterView
 Description: Displays turn information.
 What you must implement:
+
+
 Show turnsTaken and turnLimit
 
 
@@ -363,6 +386,8 @@ Implement updateTurns(int taken, int limit)
 19. Class GameController
 Description: Connects UI to GameEngine.
 What you must implement:
+
+
 Store GameEngine and MainWindow
 
 
@@ -388,6 +413,8 @@ Disable input if game has ended
 20. Game Data / World File
 Description: Actual adventure content.
 What you must implement:
+
+
 Create:
 
 
