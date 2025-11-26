@@ -3,6 +3,7 @@ Description: Represents the entire current state of the game.
 What you must implement:
 Store:
 
+
 Current Location
 Player Inventory
 Collection of all Locations
@@ -15,6 +16,7 @@ endMessage
 
 Implement:
 
+
 setCurrentLocation(Location)
 incrementTurn() (update turn count + check turn limit)
 finishGame(boolean won, String message)
@@ -26,6 +28,7 @@ Description: Encapsulates the outcome of a command for the UI.
 What you must implement:
 Store:
 
+
 message
 stateChanged
 gameFinished
@@ -33,6 +36,7 @@ gameFinished
 
 
 Implement:
+
 
 Constructors for success/error
 Getters for all fields
@@ -42,6 +46,7 @@ Getters for all fields
 Description: Core logic controller for the game.
 What you must implement:
 Store:
+
 
 GameState state
 List of UseRule
@@ -54,6 +59,7 @@ Load the world from WorldFactory
 
 
 Implement command methods (each returns CommandResult):
+
 
 go(...)
 pickUp(...)
