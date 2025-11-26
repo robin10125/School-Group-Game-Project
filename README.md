@@ -6,31 +6,25 @@ What you must implement:
 Store:
 
 
-Current Location
-
-Player Inventory
-
-Collection of all Locations
-
-turnsTaken
-
-turnLimit
-
-finished (boolean)
-
-won (boolean)
-
-endMessage
+- [ ] Current Location
+- [ ] Player Inventory
+- [ ] Collection of all Locations
+- [ ] turnsTaken
+- [ ] turnLimit
+- [ ] finished (boolean)
+- [ ] won (boolean)
+- [ ] endMessage
 
 
 
 Implement:
 
 
-setCurrentLocation(Location)
-incrementTurn() (update turn count + check turn limit)
-finishGame(boolean won, String message)
-Getters for all fields
+- [ ] setCurrentLocation(Location)
+- [ ] incrementTurn() (update turn count + check turn limit)
+- [ ] finishGame(boolean won, String message)
+- [ ] Getters for all fields
+
 
 
 2. Class CommandResult
@@ -41,17 +35,18 @@ What you must implement:
 Store:
 
 
-message
-stateChanged
-gameFinished
-(optional) success, won
+- [ ] message
+- [ ] stateChanged
+- [ ] gameFinished
+- [ ] (optional) success, won
 
 
 Implement:
 
 
-Constructors for success/error
-Getters for all fields
+- [ ] Constructors for success/error
+- [ ] Getters for all fields
+
 
 
 3. Class GameEngine
@@ -62,9 +57,10 @@ What you must implement:
 Store:
 
 
-GameState state
-List of UseRule
-List of GetRule
+- [ ] GameState state
+- [ ] List of UseRule
+- [ ] List of GetRule
+
 
 
 Initialize:
@@ -75,23 +71,24 @@ Load the world from WorldFactory
 Implement command methods (each returns CommandResult):
 
 
-go(...)
-pickUp(...)
-drop(...)
-inventory()
-examine(...)
-use(...)
-talk(...)
-give(...)
+- [ ] go(...)
+- [ ] pickUp(...)
+- [ ] drop(...)
+- [ ] inventory()
+- [ ] examine(...)
+- [ ] use(...)
+- [ ] talk(...)
+- [ ] give(...)
+
 
 
 Each method must:
 
 
-Validate inputs
-Update GameState
-Increment turns if needed
-Check win/lose conditions
+Validate inputs,
+Update GameState,
+Increment turns if needed,
+Check win/lose conditions,
 Return a clear message
 
 
@@ -103,11 +100,12 @@ What you must implement:
 Build:
 
 
-All Locations
-All GameObjects
-All Characters
-All Connections
-All UseRule and GetRule objects
+- [ ] All Locations
+- [ ] All GameObjects
+- [ ] All Characters
+- [ ] All Connections
+- [ ] All UseRule and GetRule objects
+
 
 
 Link:
@@ -119,11 +117,12 @@ Connections to correct destination Locations
 Return:
 
 
-Fully initialized GameState
-Start location
-Starting inventory
-Turn limit
-Rule lists for GameEngine
+- [ ] Fully initialized GameState
+- [ ] Start location
+- [ ] Starting inventory
+- [ ] Turn limit
+- [ ] Rule lists for GameEngine
+
 
 
 5. Class Location
@@ -134,20 +133,22 @@ What you must implement:
 Store:
 
 
-Name
-Description
-List of objects
-List of connections
-Image path (optional)
-Flags (start or ending location)
+- [ ] Name
+- [ ] Description
+- [ ] List of objects
+- [ ] List of connections
+- [ ] Image path (optional)
+- [ ] Flags (start or ending location)
+
 
 
 Implement:
 
 
-Get object by name
-Add/remove objects
-Get connections
+- [ ] Get object by name
+- [ ] Add/remove objects
+- [ ] Get connections
+
 
 
 6. Class GameObject
@@ -158,18 +159,20 @@ What you must implement:
 Store:
 
 
-Name
-Description
-Attributes
-Pickable flag
-Contained objects (optional)
+- [ ] Name
+- [ ] Description
+- [ ] Attributes
+- [ ] Pickable flag
+- [ ] Contained objects (optional)
+
 
 
 Implement:
 
 
-hasAttribute(String)
-isPickable()
+- [ ] hasAttribute(String)
+- [ ] isPickable()
+
 
 
 7. Class Character
@@ -180,16 +183,18 @@ What you must implement:
 Store:
 
 
-Dialogue lines
-Wanted item selectors
-Rewards
+- [ ] Dialogue lines
+- [ ] Wanted item selectors
+- [ ] Rewards
+
 
 
 Implement:
 
 
-talk() (return next dialogue line)
-Helpers for checking wanted items
+- [ ] talk() (return next dialogue line)
+- [ ] Helpers for checking wanted items
+
 
 
 8. Class Connection
@@ -200,14 +205,15 @@ What you must implement:
 Store:
 
 
-Label
-Destination location name
+- [ ] Label
+- [ ] Destination location name
+
 
 
 Implement:
 
 
-Getter for destination name
+- [ ] Getter for destination name
 
 
 9. Class Inventory
@@ -218,17 +224,18 @@ What you must implement:
 Store:
 
 
-List of GameObject items
+- [ ] List of GameObject items
 
 
 Implement:
 
 
-Add item
-Remove item
-Check if item exists
-Retrieve item by name
-List items for display
+- [ ] Add item
+- [ ] Remove item
+- [ ] Check if item exists
+- [ ] Retrieve item by name
+- [ ] List items for display
+
 
 
 10. Selector Hierarchy
@@ -261,17 +268,19 @@ What you must implement:
 Store:
 
 
-One or two selectors
-Output message
-Items consumed
-Items produced or revealed
+- [ ] One or two selectors
+- [ ] Output message
+- [ ] Items consumed
+- [ ] Items produced or revealed
+
 
 
 Implement:
 
 
-matches(GameObject a, GameObject b)
-Method describing effects to apply
+- [ ] matches(GameObject a, GameObject b)
+- [ ] Method describing effects to apply
+
 
 
 12. Class GetRule
@@ -282,17 +291,20 @@ What you must implement:
 Store:
 
 
-Item selector
-Character name
-Message
-Rewards
+- [ ] Item selector
+- [ ] Character name
+- [ ] Message
+- [ ] Rewards
+
 
 
 Implement:
 
 
-matches(Character c, GameObject item)
-Method describing effects
+- [ ] matches(Character c, GameObject item)
+- [ ] Method describing effects
+
+
 13. Class MainWindow
 Description: Main UI container.
 What you must implement:
@@ -301,20 +313,22 @@ What you must implement:
 Store:
 
 
-LocationView
-InventoryView
-CommandPanel
-MessagePanel
-TurnCounterView
+- [ ] LocationView
+- [ ] InventoryView
+- [ ] CommandPanel
+- [ ] MessagePanel
+- [ ] TurnCounterView
+
 
 
 Implement:
 
 
-refresh(GameState)
-displayMessage(String)
-Getters for subviews
-setInputEnabled(boolean)
+- [ ] refresh(GameState)
+- [ ] displayMessage(String)
+- [ ] Getters for subviews
+- [ ] setInputEnabled(boolean)
+
 
 
 14. Class LocationView
@@ -325,19 +339,21 @@ What you must implement:
 Display:
 
 
-Name
-Description
-Objects
-Exits
-Image (optional)
+- [ ] Name
+- [ ] Description
+- [ ] Objects
+- [ ] Exits
+- [ ] Image (optional)
+
 
 
 Implement:
 
 
-update(GameState)
-getSelectedObject()
-getSelectedConnection()
+- [ ] update(GameState)
+- [ ] getSelectedObject()
+- [ ] getSelectedConnection()
+
 
 
 15. Class InventoryView
@@ -351,8 +367,9 @@ Display item list
 Implement:
 
 
-update(GameState)
-getSelectedItem()
+- [ ] update(GameState)
+- [ ] getSelectedItem()
+
 
 
 16. Class CommandPanel
@@ -362,11 +379,8 @@ What you must implement:
 
 
 
-Text field + execute button
-getCommandText(), clearCommandText()
-
-
-Provide listener hooks for GameController
+- [ ] Text field + execute button
+- [ ] getCommandText(), clearCommandText()
 
 
 17. Class MessagePanel
@@ -374,10 +388,8 @@ Description: Displays narration.
 What you must implement:
 
 
-displayMessage(String)
+- [ ] displayMessage(String)
 
-
-Optional clear() or append behavior
 
 
 18. Class TurnCounterView
@@ -385,10 +397,10 @@ Description: Displays turn information.
 What you must implement:
 
 
-Show turnsTaken and turnLimit
+- [ ] Show turnsTaken and turnLimit
 
 
-Implement updateTurns(int taken, int limit)
+- [ ] Implement updateTurns(int taken, int limit)
 
 
 19. Class GameController
@@ -396,26 +408,27 @@ Description: Connects UI to GameEngine.
 What you must implement:
 
 
-Store GameEngine and MainWindow
+- [ ] Store GameEngine and MainWindow
 
 
 Initialize:
 
 
-Load game
-Show UI
-Refresh views
-Display starting message
+- [ ] Load game
+- [ ] Show UI
+- [ ] Refresh views
+- [ ] Display starting message
+
 
 
 For each command:
 
 
-Read selections from views
-Call the appropriate GameEngine method
-Process CommandResult
-Refresh UI if state changed
-Disable input if game has ended
+- [ ] Read selections from views
+- [ ] Call the appropriate GameEngine method
+- [ ] Process CommandResult
+- [ ] Refresh UI if state changed
+- [ ] Disable input if game has ended
 
 
 20. Game Data / World File
@@ -426,20 +439,9 @@ What you must implement:
 Create:
 
 
-At least 10 locations
-At least 10 objects
-At least 3 characters
-All use rules and give rules
-Start location
+- [ ] At least 10 locations
+- [ ] At least 10 objects
+- [ ] At least 3 characters
+- [ ] All use rules and give rules
+- [ ] Start location
 
-
-Turn limit (optional)
-
-
-Ensure:
-
-
-Full game can be played start → finish
-
-
-No broken paths or softlocks
