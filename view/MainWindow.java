@@ -9,14 +9,13 @@ import java.awt.GridLayout;
 
 /**
  * File: MainWindow.java
- * Description:
- *     Top-level application window for the point-and-click adventure game.
- *     Hosts all subviews such as location, inventory, messages, commands,
- *     and turn counter.
+ * Top-level application window for the point-and-click adventure game.
+ * Hosts all subviews such as location, inventory, messages, commands, and turn counter.
  * Authors: 
  * Robin Hylands 
  * 
- * 
+ */
+/** 
  * The MainWindow is responsible for arranging and updating the various view
  * components, and for exposing convenience methods used by the controller
  * to refresh the interface.

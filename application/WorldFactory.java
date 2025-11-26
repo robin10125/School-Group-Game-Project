@@ -11,10 +11,9 @@ import java.util.*;
  * Authors: 
  * Robin Hylands 
  * 
- * Responsibilities:
- *     - Parse world files
- *     - Build locations, objects, rules, starting inventory
- *     - Return a ready-to-use World and additional configuration fields
+ */
+/** 
+ * 
  */
 public class WorldFactory {
 

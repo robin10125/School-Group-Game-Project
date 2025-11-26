@@ -9,15 +9,13 @@ import java.awt.event.ActionListener;
 
 /**
  * File: CommandPanel.java
- * Description:
- *     Provides controls for the player to issue commands to the game,
- *     such as entering text or clicking buttons.
+ * Provides controls for the player to issue commands to the game, such as entering text or clicking buttons.
  * Authors: 
  * Robin Hylands 
  * 
+ */
+/** 
  * 
- * This panel is intentionally simple and can be wired to the GameController
- * to execute actions like "go", "use", "take", and "give".
  */
 public class CommandPanel extends JPanel {
 

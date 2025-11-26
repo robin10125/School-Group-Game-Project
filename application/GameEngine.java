@@ -10,11 +10,9 @@ import java.util.List;
  *     the GameState. Acts as the central application-layer controller.
  * Authors: 
  * Robin Hylands 
- *
- * Responsibilities:
- *     - Hold the World and GameState
- *     - Execute user commands (go, pick up, drop, examine, use, talk, give)
- *     - Return CommandResult objects summarizing game results
+ */
+/**
+ * [class description]
  */
 public class GameEngine {
 

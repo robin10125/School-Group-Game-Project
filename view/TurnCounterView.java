@@ -6,16 +6,13 @@ import java.awt.BorderLayout;
 
 /**
  * File: TurnCounterView.java
- * Description:
- *     Displays the number of turns taken and the total turn limit, if any.
+ * Displays the number of turns taken and the total turn limit, if any.
  * Authors: 
  * Robin Hylands 
  *
- * 
- * 
- * 
- * The TurnCounterView is a small status panel that the controller updates
- * after each command execution.
+ */
+/** 
+ * The TurnCounterView is a small status panel that the controller updates after each command execution.
  */
 public class TurnCounterView extends JPanel {
 

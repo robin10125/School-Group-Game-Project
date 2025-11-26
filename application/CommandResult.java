@@ -7,12 +7,11 @@ package adventure.engine;
  *     message output, and whether the GameState changed.
  * Authors: 
  * Robin Hylands 
- *
- * Responsibilities:
- *     - Summarize whether an action succeeded
- *     - Store the output message
- *     - Indicate whether the game ended
- *     - Indicate whether the GameState should be refreshed
+ * 
+ */
+
+ /**
+ * [describe specifically]
  */
 public class CommandResult {
 

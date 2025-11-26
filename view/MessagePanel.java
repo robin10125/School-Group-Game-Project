@@ -7,15 +7,13 @@ import java.awt.BorderLayout;
 
 /**
  * File: MessagePanel.java
- * Description:
- *     Displays narrative text, command results, and general feedback
- *     to the player.
+ * Displays narrative text, command results, and general feedback to the player.
  * Authors: 
  * Robin Hylands 
  * 
- * 
- * The MessagePanel acts as the main text output area. Messages
- * are appended or replaced depending on how the controller uses it.
+ */
+/** 
+ * The MessagePanel acts as the main text output area. Messages are appended or replaced depending on how the controller uses it.
  */
 public class MessagePanel extends JPanel {
 

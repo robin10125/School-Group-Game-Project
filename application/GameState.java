@@ -9,13 +9,9 @@ import adventure.model.*;
  *     inventory, turns taken, and finished status.
  * Authors: 
  * Robin Hylands 
+ */ 
+ /** 
  * 
- * 
- * Responsibilities:
- *     - Track and mutate current location
- *     - Manage player inventory
- *     - Track turn count / limits
- *     - Store last output and finish message
  */
 public class GameState {
 

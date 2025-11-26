@@ -9,13 +9,12 @@ import java.awt.BorderLayout;
 
 /**
  * File: LocationView.java
- * Description:
- *     Displays the current location, including its name and description,
- *     and optionally an image in the future.
+ * Displays the current location, including its name and description, and optionally an image in the future.
  * Authors: 
  * Robin Hylands 
  * 
- * 
+ */
+/** 
  * The LocationView is a simple Swing panel that updates whenever the
  * player moves to a new location in the world.
  */

@@ -11,14 +11,13 @@ import java.util.List;
 
 /**
  * File: InventoryView.java
- * Description:
- *     Displays the contents of the player's inventory in a list form.
+ * Displays the contents of the player's inventory in a list form.
  * Authors: 
  * Robin Hylands 
  * 
+ */
+/**
  * 
- * InventoryView allows the player to see what items they are carrying.
- * It can later be extended to support selection and context menus.
  */
 public class InventoryView extends JPanel {
 
