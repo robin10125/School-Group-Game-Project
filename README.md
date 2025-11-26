@@ -7,13 +7,21 @@ Store:
 
 
 Current Location
+
 Player Inventory
+
 Collection of all Locations
+
 turnsTaken
+
 turnLimit
+
 finished (boolean)
+
 won (boolean)
+
 endMessage
+
 
 
 Implement:
