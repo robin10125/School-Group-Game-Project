@@ -1,4 +1,4 @@
-package adventure.model;
+package domain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +15,7 @@ import java.util.Map;
  * Character stores phrases and wanted items, and can respond to queries with predefined phrases
  * and is used in conversation and trading rules.
  */
-public class Character {
+public class Character extends GameObject {
 
     private Map<String, String> phrases;
     private List<GameObject> wanted = new ArrayList<>();
@@ -23,10 +23,14 @@ public class Character {
     /**
      * Constructs a new character.
      *
-     * @param phrases a mapping from query keys to spoken phrases
+     * @param phrases 		a mapping from query keys to spoken phrases
+     * @param name	 		the name of the character
+     * @param description	the description of the character
      */
-    public Character(Map<String, String> phrases) {
-        this.phrases = phrases;
+    public Character(Map<String, String> phrases, String name, String description) {
+        
+    	super(name, description, null, true);
+    	this.phrases = phrases;
     }
 
     /**

@@ -1,4 +1,4 @@
-package adventure.model;
+package domain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +22,8 @@ public class Location {
     private boolean starting;
     private boolean ending;
     private List<GameObject> objects = new ArrayList<>();
+    private List<Connection> connections = new ArrayList<>();
+    private List<Character> characters = new ArrayList<>();
 
     /**
      * Default constructor for frameworks and serialization.
@@ -93,15 +95,49 @@ public class Location {
     }
 
     /**
-     * Checks whether this location currently contains the given object.
+     * Gets an object in the location by name.
      *
      * @param obj the object to check for
      * @return {@code true} if the object is contained here, {@code false} otherwise
      */
-    public boolean containsObject(GameObject obj) {
-        return objects.contains(obj);
+    public GameObject getObject(String name) {
+        for (GameObject obj : objects) {
+            if (obj.getName().equalsIgnoreCase(name)) {
+                return obj;
+            }
+        }
+        return null;
     }
-
+    
+    /**
+     * Checks whether this location currently contains the given connection.
+     *
+     * @param obj the object to check for
+     * @return {@code true} if the connection is contained here, {@code false} otherwise
+     */
+    public Connection getConnection(String label) {
+        for (Connection c : connections) {
+            if (c.getLabel().equalsIgnoreCase(label)) {
+                return c;
+            }
+        }
+        return null; // Or handle as "You can't go that way."
+    }
+    
+    /**
+     * Checks whether this location currently contains the given connection.
+     *
+     * @param String name the name of the character
+     * @return the character object with the given name
+     */
+    public Character getCharacter(String name) {
+        for (Character c : characters) {
+            if (c.getName().equalsIgnoreCase(name)) {
+                return c;
+            }
+        }
+        return null;
+    }
     /**
      * Adds a game object to this location.
      *
@@ -130,4 +166,24 @@ public class Location {
     public List<GameObject> getObjects() {
         return new ArrayList<>(objects);
     }
+    
+    /**
+     * Returns an immutable view of the connections currently at this location.
+     *
+     * @return a list of objects at this location
+     */
+    public List<Connection> getConnections() {
+        return new ArrayList<>(connections);
+    }
+    
+    /**
+     * Returns an immutable view of the characters currently at this location.
+     *
+     * @return a list of objects at this location
+     */
+    public List<Character> getCharacters() {
+        return new ArrayList<>(characters);
+    }
+    
+    
 }

@@ -1,9 +1,9 @@
-package adventure.model;
+package domain;
 
 import java.util.Map;
 import java.util.HashMap;
-import java.util.List;
-import java.util.ArrayList;
+//import java.util.List;
+//import java.util.ArrayList;
 
 /**
  * File: World.java

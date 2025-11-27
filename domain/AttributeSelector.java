@@ -1,4 +1,4 @@
-package adventure.model;
+package domain;
 
 /**
  * File: AttributeSelector.java

@@ -1,4 +1,4 @@
-package adventure.model;
+package domain;
 
 /**
  * File: Connection.java
@@ -10,7 +10,7 @@ package adventure.model;
  /**  
  * Connection implements a human-readable label, the name of the destination, and a cached reference to the destination location.
  */
-public class Connection {
+public class Connection extends GameObject{
 
     private String label;
     private String destinationName;
@@ -19,11 +19,14 @@ public class Connection {
     /**
      * Constructs a new connection.
      *
-     * @param label           a label describing the connection (eg, door)
-     * @param destinationName the name of the destination location
+     * @param name           	the name of the connection
+     * @param destinationName 	the name of the destination location
+     * @param description		the description of the connection
      */
-    public Connection(String label, String destinationName) {
-        this.label = label;
+    public Connection(String name, String destinationName, String description) {
+        
+    	super(name, description, null, true);
+    	
         this.destinationName = destinationName;
     }
 
