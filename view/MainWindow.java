@@ -1,6 +1,6 @@
-package adventure.ui;
+package view;
 
-import adventure.engine.GameState;
+import application.GameState;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.BorderFactory;

@@ -1,7 +1,7 @@
-package adventure.ui;
+package view;
 
-import adventure.model.Inventory;
-import adventure.model.GameObject;
+import domain.Inventory;
+import domain.GameObject;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.JList;

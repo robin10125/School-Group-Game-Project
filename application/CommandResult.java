@@ -1,4 +1,4 @@
-package adventure.engine;
+package application;
 
 /**
  * File: CommandResult.java

@@ -1,6 +1,6 @@
-package adventure.engine;
+package application;
 
-import adventure.model.*;
+import domain.*;
 import java.util.*;
 
 /**

@@ -1,6 +1,6 @@
-package adventure.ui;
+package view;
 
-import adventure.model.Location;
+import domain.Location;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;

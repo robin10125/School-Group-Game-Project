@@ -1,4 +1,4 @@
-package adventure.ui;
+package view;
 
 import javax.swing.JPanel;
 import javax.swing.JLabel;

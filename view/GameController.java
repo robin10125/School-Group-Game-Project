@@ -1,11 +1,11 @@
-package adventure.ui;
+package view;
 
-import adventure.engine.GameEngine;
-import adventure.engine.GameState;
-import adventure.engine.CommandResult;
-import adventure.model.Connection;
-import adventure.model.GameObject;
-import adventure.model.Character;
+import application.GameEngine;
+import application.GameState;
+import application.CommandResult;
+import domain.Connection;
+import domain.GameObject;
+import domain.Character;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

@@ -1,6 +1,6 @@
-package adventure.engine;
+package application;
 
-import adventure.model.*;
+import domain.*;
 
 /**
  * File: GameState.java
