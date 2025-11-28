@@ -51,14 +51,6 @@ public class Connection extends GameObject{
     public boolean isMutable() {
     	return mutable;
     }
-    
-    /**
-     * Checks if the connection can be used
-     * @return hidden whether connection is hidden
-     */
-    public boolean isHidden() {
-        return hidden;
-    }
 
     /**
      * Checks if the connection is locked
@@ -110,14 +102,5 @@ public class Connection extends GameObject{
      */
     public void setLocked(boolean status) {
         this.locked = status;
-    }
-    
-    /**
-     * Sets the destination location object after it has been resolved.
-     *
-     * @param destination the location this connection should lead to
-     */
-    public void setHidden(boolean status) {
-        this.hidden = status;
     }
 }

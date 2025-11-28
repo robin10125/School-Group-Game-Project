@@ -21,7 +21,7 @@ public class GameEngine {
     private GameState state;
     private List<UseRule> useRules;
     private List<GiveRule> giveRules;
-
+    
     /**
      * Constructs a GameEngine using data loaded from a file.
      *
@@ -39,6 +39,21 @@ public class GameEngine {
                 factory.getStartMessage()
         );
     }
+    
+    /**
+     * Constructor for TESTING PURPOSES.
+     * Allows injecting a specific world state directly without loading a file.
+     * * @param world     The game world
+     * @param useRules  The list of use rules
+     * @param giveRules The list of give rules
+     * @param state     The pre-configured game state
+     */
+    public GameEngine(World world, List<UseRule> useRules, List<GiveRule> giveRules, GameState state) {
+        this.world = world;
+        this.useRules = useRules;
+        this.giveRules = giveRules;
+        this.state = state;
+    }
 
     /**
      * Executes a movement command to the given connection.
@@ -49,7 +64,7 @@ public class GameEngine {
     public CommandResult go(Connection connection) {
         state.incrementTurns();
 
-        if (connection.getDestination() == null || connection.isHidden() == true) {
+        if (connection.getDestination() == null) {
             return new CommandResult(false, "You can't go that way.", false, true);
         }
         if (connection.isLocked() == true) {
@@ -127,6 +142,16 @@ public class GameEngine {
             	List<GameObject> produced = rule.getProducts();
                 for (GameObject obj : produced) {
                 	state.getCurrentLocation().addObject(obj); // TODO add addObjects() to Location or loop through them
+                }
+                
+                for (ConnectionUpdate update : rule.getUpdates()) {
+                    // Find the connection in the current room by its label (e.g., "North")
+                    Connection conn = state.getCurrentLocation().getConnection(update.getConnectionLabel());
+                    
+                    if (conn != null) {
+                        // Apply the new status (e.g., locked = false)
+                        conn.setLocked(update.isLocked());
+                    }
                 }
                 // TODO: Remove the used items (if that's desired behavior)
                 //state.getInventory().remove(subject);

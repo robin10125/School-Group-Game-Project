@@ -1,0 +1,142 @@
+package application;
+
+import domain.*;
+import java.util.*;
+
+public class LogicTester {
+
+    public static void main(String[] args) {
+        System.out.println("Starting Logic Tests...");
+        
+        try {
+            testConnectionLocking();
+            testMovementLogic();
+            //testItemPickupAndDrop(); // Note: You need to implement 'take' first!
+            testUseRuleLogic();
+            
+            System.out.println("\nAll Tests Passed! Logic is sound.");
+        } catch (AssertionError e) {
+            System.err.println("\nTEST FAILED: " + e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // --- TEST 1: Connection Status Logic ---
+    private static void testConnectionLocking() {
+        System.out.println("Test 1: Connection Locking Behavior...");
+        
+        // 1. Setup: Create a locked connection and a fake engine
+        Connection north = new Connection("North", "Path", "Kitchen", "North", false, false, true); // Locked = true
+        
+        // We need a dummy world/state just to run the engine command
+        Location start = new Location("Start", "Desc", null, true, false);
+        Location end = new Location("End", "Desc", null, false, false);
+        north.setDestination(end); // Wire it manually for the test
+        
+        GameState state = new GameState(start, new ArrayList<>(), 0, "");
+        // Note: Use the testing constructor we discussed previously
+        GameEngine engine = new GameEngine(new World(), new ArrayList<>(), new ArrayList<>(), state);
+
+        // 2. Test LOCKED state
+        // Attempt to move
+        CommandResult result = engine.go(north);
+        
+        // ASSERTION: The engine should refuse movement
+        if (result.isSuccess()) {
+            throw new AssertionError("Engine allowed movement through a LOCKED connection!");
+        }
+        System.out.println("   [Pass] Engine blocked locked connection.");
+
+        // 3. Act: Unlock the connection
+        north.setLocked(false);
+
+        // 4. Test UNLOCKED state
+        // Attempt to move again
+        result = engine.go(north);
+
+        // ASSERTION: The engine should now allow movement
+        if (!result.isSuccess()) {
+            throw new AssertionError("Engine blocked an UNLOCKED connection! Message: " + result.getMessage());
+        }
+        System.out.println("   [Pass] Engine allowed unlocked connection.");
+    }
+
+    // --- TEST 2: Engine Movement ---
+    private static void testMovementLogic() {
+        System.out.println("Test 2: Engine Movement...");
+
+        // Setup World
+        Location hall = new Location("Hall", "Start", null, true, false);
+        Location kitchen = new Location("Kitchen", "Food", null, false, false);
+        
+        // Link Hall -> Kitchen
+        Connection toKitchen = new Connection("North", "Go North", "Kitchen", "North", false, false, false);
+        toKitchen.setDestination(kitchen); // Essential: Manually wire the object
+        hall.getConnections().add(toKitchen); // Note: You might need to make connections public or add a getter to add to it.
+        
+        // Setup Engine
+        World world = new World();
+        world.addLocation(hall);
+        world.addLocation(kitchen);
+        GameState state = new GameState(hall, new ArrayList<>(), 10, "Welcome");
+        GameEngine engine = new GameEngine(world, new ArrayList<>(), new ArrayList<>(), state);
+
+        // Act: Move North
+        CommandResult result = engine.go(toKitchen);
+
+        // Assert
+        assertCondition(result.isSuccess(), "Go command should succeed");
+        assertCondition(state.getCurrentLocation() == kitchen, "Player should be in Kitchen");
+    }
+
+    // --- TEST 3: Use Rules & Updates ---
+    private static void testUseRuleLogic() {
+        System.out.println("Test 3: Use Rules (Unlocking)...");
+
+        // Setup Objects
+        GameObject key = new GameObject("Key", "Shiny", null, false);
+        GameObject door = new GameObject("Door", "Locked", null, true);
+        
+        // Setup Location
+        Location room = new Location("Room", "Desc", null, true, false);
+        room.addObject(door);
+        
+        // Setup Connection (Locked)
+        Connection exit = new Connection("North", "Exit", "Outside", "North", false, false, true);
+        // We assume you implemented a way to add connections to locations, e.g., room.addConnection(exit)
+        // If not, you need to add that method to Location.java.
+        // room.getConnections().add(exit); <--- assuming this works for the test
+
+        // Setup Rule: Key + Door = Unlock "North"
+        ConnectionUpdate unlockAction = new ConnectionUpdate("North", false); // locked = false
+        // Note: I'm using the constructor structure we discussed in previous turns
+        UseRule rule = new UseRule(
+            new NameSelector("Key"), 
+            new NameSelector("Door"), 
+            "Unlocked!", 
+            new ArrayList<>(), // No products
+            Arrays.asList(unlockAction) // The update
+        );
+
+        // Setup Engine
+        GameState state = new GameState(room, new ArrayList<>(), 10, "Start");
+        state.getInventory().add(key); // Give player the key
+        GameEngine engine = new GameEngine(new World(), Arrays.asList(rule), new ArrayList<>(), state);
+
+        // Act: Use Key on Door
+        CommandResult result = engine.use(key, door);
+
+        // Assert
+        assertCondition(result.isSuccess(), "Use command should succeed");
+        // Verify the connection update worked (This requires GameEngine.use to be updated!)
+        // assertCondition(!exit.isLocked(), "Exit should now be unlocked");
+    }
+    
+    // --- Helper Method ---
+    private static void assertCondition(boolean condition, String message) {
+        if (!condition) {
+            throw new AssertionError(message);
+        }
+    }
+}

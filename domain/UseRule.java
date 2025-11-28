@@ -19,7 +19,8 @@ public class UseRule {
     private Selector targetSelector;
     private String narration;
     private List<GameObject> products = new ArrayList<>();
-
+    private List<ConnectionUpdate> updates = new ArrayList<>();
+    
     /**
      * Constructs a new use rule.
      *
@@ -28,14 +29,31 @@ public class UseRule {
      * @param narration       narration to display when the rule fires
      * @param products        objects created or revealed when the rule fires
      */
-    public UseRule(Selector subjectSelector, Selector targetSelector,
-                   String narration, List<GameObject> products) {
+    public UseRule(
+    		Selector subjectSelector, 
+    		Selector targetSelector,
+            String narration, 
+            List<GameObject> products,
+            List<ConnectionUpdate> updates
+            ) {
         this.subjectSelector = subjectSelector;
         this.targetSelector = targetSelector;
         this.narration = narration;
         if (products != null) {
             this.products.addAll(products);
         }
+        if (updates != null) {
+            this.updates.addAll(updates);
+        }
+    }
+    
+    /**
+     * Returns the list of connection updates
+     * 
+     * @return the list of connection updates
+     */
+    public List<ConnectionUpdate> getUpdates() {
+        return new ArrayList<>(updates);
     }
 
     /**

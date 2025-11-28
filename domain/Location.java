@@ -185,5 +185,43 @@ public class Location {
         return new ArrayList<>(characters);
     }
     
+    /**
+     * Adds a new connection to the {@link Location}
+     * 
+     * @param connection the connection to be added
+     */
+    public void addConnection(Connection connection) {
+        if (connection != null) {
+            this.connections.add(connection);
+        }
+    }
+    
+    /**
+     * Adds a new character to the {@link Location}
+     * 
+     * @param character the character to be added
+     */
+    public void addCharacter(Character character) {
+        if (character != null) {
+            this.characters.add(character);
+        }
+    }
+    
+    /**
+     * Removes a character from this location.
+     * @param character the character to remove
+     */
+    public void removeCharacter(Character character) {
+        characters.remove(character);
+    }
+
+    /**
+     * Removes a connection from this location.
+     * @param connection the connection to remove
+     */
+    public void removeConnection(Connection connection) {
+        connections.remove(connection);
+    }
+    
     
 }

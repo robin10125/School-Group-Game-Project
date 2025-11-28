@@ -46,7 +46,13 @@ public class WorldFactory {
         	if (data.locations != null) {
         		for (Location loc : data.locations) {
         			world.addLocation(loc);
-        			//TODO: add objects to location
+        			for (GameObject obj : loc.getObjects()) {
+        		        world.addObject(obj);
+        		        // If items contain other items (containers), you might need recursion here
+        		        for (GameObject inner : obj.getContained()) {
+        		            world.addObject(inner);
+        		        }
+        		    }
         		}
         	}
         	
@@ -75,7 +81,15 @@ public class WorldFactory {
         	        }
         	    }
         		
-        		UseRule rule = new UseRule(subject, target, useRuleData.narration, products);
+        		List<ConnectionUpdate> updates = new ArrayList<>();
+        	    if (useRuleData.connectionUpdates != null) {
+        	        for (ConnectionUpdateData updateData : useRuleData.connectionUpdates) {
+        	            // Create the domain object from the DTO
+        	            updates.add(new ConnectionUpdate(updateData.label, updateData.locked));
+        	        }
+        	    }
+        		
+        		UseRule rule = new UseRule(subject, target, useRuleData.narration, products, updates);
         	    this.useRules.add(rule);
         	}
         	
@@ -215,6 +229,8 @@ public class WorldFactory {
         
         // The results (List of strings references)
         List<String> productNames;
+        
+        List<ConnectionUpdateData> connectionUpdates;
     }
     
     private static class giveRuleData {
@@ -229,6 +245,11 @@ public class WorldFactory {
         String narration;
         List<String> rewardNames;  // Names of objects given back
         boolean gameEnding;        // The missing flag from instructions
+    }
+    
+    private static class ConnectionUpdateData {
+        String label;   // e.g., "North"
+        boolean locked; // e.g., false (to unlock)
     }
 
 }
