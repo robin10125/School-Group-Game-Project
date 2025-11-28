@@ -13,7 +13,7 @@ import java.util.List;
  /**
  * GetRule implements a rule that is satisfied when a specific character is offered an object that matches the offered selector.
  */
-public class GetRule {
+public class GiveRule {
 
     private String characterName;
     private Selector offeredSelector;
@@ -28,7 +28,7 @@ public class GetRule {
      * @param narration       narration to display when the rule fires
      * @param reward          list of reward objects granted to the player
      */
-    public GetRule(String characterName, Selector offeredSelector,
+    public GiveRule(String characterName, Selector offeredSelector,
                    String narration, List<GameObject> reward) {
         this.characterName = characterName;
         this.offeredSelector = offeredSelector;

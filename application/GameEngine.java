@@ -20,7 +20,7 @@ public class GameEngine {
     private World world;
     private GameState state;
     private List<UseRule> useRules;
-    private List<GetRule> giveRules;
+    private List<GiveRule> giveRules;
 
     /**
      * Constructs a GameEngine using data loaded from a file.
@@ -49,7 +49,10 @@ public class GameEngine {
     public CommandResult go(Connection connection) {
         state.incrementTurns();
 
-        if (connection.getDestination() == null) {
+        if (connection.getDestination() == null || connection.isHidden() == true) {
+            return new CommandResult(false, "You can't go that way.", false, true);
+        }
+        if (connection.isLocked() == true) {
             return new CommandResult(false, "You can't go that way.", false, true);
         }
 
@@ -120,7 +123,16 @@ public class GameEngine {
 
         for (UseRule rule : useRules) {
             if (rule.matches(subject, target)) {
-                return new CommandResult(true, rule.getNarration(), false, true);
+                
+            	List<GameObject> produced = rule.getProducts();
+                for (GameObject obj : produced) {
+                	state.getCurrentLocation().addObject(obj); // TODO add addObjects() to Location or loop through them
+                }
+                // TODO: Remove the used items (if that's desired behavior)
+                //state.getInventory().remove(subject);
+                //state.getCurrentLocation().removeObject(target);
+            	
+            	return new CommandResult(true, rule.getNarration(), false, true);
             }
         }
         return new CommandResult(false, "Nothing happens.", false, false);
@@ -147,7 +159,7 @@ public class GameEngine {
     public CommandResult give(GameObject item, Character target) {
         state.incrementTurns();
 
-        for (GetRule rule : giveRules) {
+        for (GiveRule rule : giveRules) {
             if (rule.appliesTo(target) && rule.matches(item)) {
                 return new CommandResult(true, rule.getNarration(), false, true);
             }

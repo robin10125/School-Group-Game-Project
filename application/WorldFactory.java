@@ -17,12 +17,12 @@ import com.google.gson.Gson;
  * 
  */
 /** 
- * 
+ *TODO make description of class
  */
 public class WorldFactory {
 
     private List<UseRule> useRules = new ArrayList<>();
-    private List<GetRule> giveRules = new ArrayList<>();
+    private List<GiveRule> giveRules = new ArrayList<>();
     private String startLocationName;
     private List<String> startingInventory = new ArrayList<>();
     private Integer turnLimit;
@@ -35,7 +35,7 @@ public class WorldFactory {
      * @return a World object initialized with locations and game objects
      */
     public World buildFromFile(String filePath) {
-        // TODO: implement real file parsing
+        // TODO: finish real file parsing
         World world = new World();
         
         //create gson instance
@@ -45,24 +45,89 @@ public class WorldFactory {
         	GameData data = gson.fromJson(reader, GameData.class);
         	if (data.locations != null) {
         		for (Location loc : data.locations) {
-        		world.addLocation(loc);
+        			world.addLocation(loc);
+        			//TODO: add objects to location
         		}
         	}
         	
         	this.startLocationName = data.startLocation.getName();
         	this.startMessage = data.startMessage;
         	this.turnLimit = data.turnLimit;
+        	
         	if (data.startingInventory != null) {
         		this.startingInventory.addAll(data.startingInventory);
         	}
         	
-        	for (Location loc: world.getLocations()) {
+        	for(useRuleData useRuleData: data.useRules) {
+        		Selector subject;
+        		if (useRuleData.subjectAttribute != null) {
+        			subject = new AttributeSelector(useRuleData.subjectAttribute);
+        		} else {
+        			subject = new NameSelector(useRuleData.subjectName);
+        		}
+        		Selector target = new NameSelector(useRuleData.targetName);
+        		
+        		List<GameObject> products = new ArrayList<>();
+        		if (useRuleData.productNames != null) {
+        	        for (String name : useRuleData.productNames) {
+        	            GameObject obj = world.getObject(name);
+        	            if (obj != null) products.add(obj);
+        	        }
+        	    }
+        		
+        		UseRule rule = new UseRule(subject, target, useRuleData.narration, products);
+        	    this.useRules.add(rule);
+        	}
+        	
+        	for (giveRuleData giveRuleData: data.giveRules) {
+        		
+        		Selector offeredSelector;
+        		if (giveRuleData.offeredAttribute != null) {
+        			offeredSelector = new AttributeSelector(giveRuleData.offeredAttribute);
+        		} else {
+        			offeredSelector = new NameSelector(giveRuleData.offeredName);
+        		}
+        		
+        		//reward objects
+        		List<GameObject> rewards = new ArrayList<>();
+        		if (giveRuleData.rewardNames != null) {
+        			for (String name : giveRuleData.rewardNames) {
+        				GameObject obj = world.getObject(name);
+        				if (obj != null) {
+        					rewards.add(obj);
+        				}
+        			}
+        		}
+        		
+        		GiveRule rule = new GiveRule(
+        				giveRuleData.characterName,
+        				offeredSelector,
+        				giveRuleData.narration,
+        				rewards
+        				//giveRuleData.gameEnding
+        				);
+        		this.giveRules.add(rule);
+        				
         		
         	}
+        	//configure connections' destination
+        	for (Location loc: world.getLocations()) {
+        		for (Connection conn: loc.getConnections()) {
+        			String destination_name = conn.getDestinationName();
+        			Location dest_loc = world.getLocation(destination_name);
+        			if (dest_loc != null) {
+        				conn.setDestination(dest_loc);
+        			} else {
+        				System.err.println("Warning: Connection to unknown location '" + destination_name + "'");
+        			}
+        		}
+        	}
+        	
+        	
       
         } catch (IOException e) {
             e.printStackTrace();
-            // Handle the error appropriately (e.g., show a dialog to the user)
+            // TODO: Handle the error appropriately (e.g., show a dialog to user)
         }
         return world;
     }
@@ -81,7 +146,7 @@ public class WorldFactory {
      *
      * @return list of GetRule
      */
-    public List<GetRule> getGiveRules() {
+    public List<GiveRule> getGiveRules() {
         return new ArrayList<>(giveRules);
     }
 
@@ -133,9 +198,37 @@ public class WorldFactory {
         String startMessage;
         List<GameObject> items;
         
-        List<UseRule> useRules;
-        List<GetRule> giveRules;
+        List<useRuleData> useRules;
+        List<giveRuleData> giveRules;
         
+    }
+    
+    private static class useRuleData {
+    	
+    	// The inputs (Strings from JSON)
+        String subjectName;       // e.g., "Brass Key"
+        String subjectAttribute;  // e.g., "sharp" (optional, if using attributes)
+        String targetName;        // e.g., "Locked Door"
+        
+        // The output (Narration)
+        String narration;
+        
+        // The results (List of strings references)
+        List<String> productNames;
+    }
+    
+    private static class giveRuleData {
+        
+    	String characterName;      // The specific NPC name (e.g., "King")
+        
+        // The Condition (What you are giving them)
+        String offeredName;        // e.g., "Golden Apple"
+        String offeredAttribute;   // e.g., "edible"
+        
+        // The Result
+        String narration;
+        List<String> rewardNames;  // Names of objects given back
+        boolean gameEnding;        // The missing flag from instructions
     }
 
 }

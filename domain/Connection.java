@@ -11,10 +11,13 @@ package domain;
  * Connection implements a human-readable label, the name of the destination, and a cached reference to the destination location.
  */
 public class Connection extends GameObject{
-
-    private String label;
+	
     private String destinationName;
     private Location destination;
+    private boolean hidden;
+    private boolean locked;
+    private boolean mutable;
+    private String label;
 
     /**
      * Constructs a new connection.
@@ -23,13 +26,47 @@ public class Connection extends GameObject{
      * @param destinationName 	the name of the destination location
      * @param description		the description of the connection
      */
-    public Connection(String name, String destinationName, String description) {
+    public Connection(
+    		String name, 
+    		String description,
+    		String destinationName,  
+    		String label,
+    		boolean mutable,
+    		boolean hidden,
+    		boolean locked
+    		){
         
     	super(name, description, null, true);
     	
         this.destinationName = destinationName;
+        this.mutable = mutable;
+        this.hidden = hidden;
+        this.locked = locked;
+        this.label = label;
+    }
+    /**
+     * Check if connection destination is mutable
+     * @return mutable true if mutable, false if not
+     */
+    public boolean isMutable() {
+    	return mutable;
+    }
+    
+    /**
+     * Checks if the connection can be used
+     * @return hidden whether connection is hidden
+     */
+    public boolean isHidden() {
+        return hidden;
     }
 
+    /**
+     * Checks if the connection is locked
+     * @return locked whether connection is locked
+     */
+    public boolean isLocked() {
+        return locked;
+    }
     /**
      * Returns the label of this connection.
      *
@@ -38,7 +75,7 @@ public class Connection extends GameObject{
     public String getLabel() {
         return label;
     }
-
+    
     /**
      * Returns the name of the destination location.
      *
@@ -64,5 +101,23 @@ public class Connection extends GameObject{
      */
     public void setDestination(Location destination) {
         this.destination = destination;
+    }
+    
+    /**
+     * Sets the destination location object after it has been resolved.
+     *
+     * @param destination the location this connection should lead to
+     */
+    public void setLocked(boolean status) {
+        this.locked = status;
+    }
+    
+    /**
+     * Sets the destination location object after it has been resolved.
+     *
+     * @param destination the location this connection should lead to
+     */
+    public void setHidden(boolean status) {
+        this.hidden = status;
     }
 }
