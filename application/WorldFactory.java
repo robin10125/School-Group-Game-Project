@@ -42,7 +42,24 @@ public class WorldFactory {
         Gson gson = new Gson();
         try (Reader reader = new FileReader(filePath)) {
             
-            
+        	GameData data = gson.fromJson(reader, GameData.class);
+        	if (data.locations != null) {
+        		for (Location loc : data.locations) {
+        		world.addLocation(loc);
+        		}
+        	}
+        	
+        	this.startLocationName = data.startLocation.getName();
+        	this.startMessage = data.startMessage;
+        	this.turnLimit = data.turnLimit;
+        	if (data.startingInventory != null) {
+        		this.startingInventory.addAll(data.startingInventory);
+        	}
+        	
+        	for (Location loc: world.getLocations()) {
+        		
+        	}
+      
         } catch (IOException e) {
             e.printStackTrace();
             // Handle the error appropriately (e.g., show a dialog to the user)
@@ -113,7 +130,7 @@ public class WorldFactory {
         List<String> startingInventory; 
         
         int turnLimit;
-        
+        String startMessage;
         List<GameObject> items;
         
         List<UseRule> useRules;

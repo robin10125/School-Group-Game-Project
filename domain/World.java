@@ -2,6 +2,8 @@ package domain;
 
 import java.util.Map;
 import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
 //import java.util.List;
 //import java.util.ArrayList;
 
@@ -42,6 +44,10 @@ public class World {
      */
     public GameObject getObject(String name) {
         return objects.get(name);
+    }
+    
+    public List<Location> getLocations() {
+    	return new ArrayList<>(locations.values());
     }
 
     /**

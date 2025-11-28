@@ -23,7 +23,7 @@ public class GetRule {
     /**
      * Constructs a new get rule.
      *
-     * @param characterName  the name of the character the rule applies to
+     * @param characterName   the name of the character the rule applies to
      * @param offeredSelector selector describing the offered object
      * @param narration       narration to display when the rule fires
      * @param reward          list of reward objects granted to the player
