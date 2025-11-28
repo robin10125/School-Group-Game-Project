@@ -1,7 +1,13 @@
 package application;
 
 import domain.*;
+
+import java.io.IOException;
 import java.util.*;
+import java.io.Reader;
+import java.io.FileReader;
+import com.google.gson.Gson;
+
 
 /**
  * File: WorldFactory.java
@@ -31,6 +37,16 @@ public class WorldFactory {
     public World buildFromFile(String filePath) {
         // TODO: implement real file parsing
         World world = new World();
+        
+        //create gson instance
+        Gson gson = new Gson();
+        try (Reader reader = new FileReader(filePath)) {
+            
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Handle the error appropriately (e.g., show a dialog to the user)
+        }
         return world;
     }
 
@@ -87,4 +103,24 @@ public class WorldFactory {
     public String getStartMessage() {
         return startMessage;
     }
+    
+    private static class GameData {
+        
+    	// These variable names MUST match the keys in your JSON file exactly
+        List<Location> locations;
+        Location startLocation; 
+        // If your JSON has "startingInventory": ["key", "map"]
+        List<String> startingInventory; 
+        
+        int turnLimit;
+        
+        List<GameObject> items;
+        
+        List<UseRule> useRules;
+        List<GetRule> giveRules;
+        
+    }
+
 }
+
+
