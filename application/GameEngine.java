@@ -193,7 +193,7 @@ public class GameEngine {
      */
     public CommandResult talk(Character npc) {
         state.incrementTurns();
-        return checkEnd(new CommandResult(true, npc.getPhrase("default"), false, false));
+        return checkEnd(new CommandResult(true, npc.getPhrase(), false, false));
     }
 
     /**
@@ -208,7 +208,13 @@ public class GameEngine {
 
         for (GiveRule rule : giveRules) {
             if (rule.appliesTo(target) && rule.matches(item)) {
-                return checkEnd(new CommandResult(true, rule.getNarration(), false, true));
+            	state.getInventory().remove(item);
+            	for (GameObject obj : rule.getRewards()) {
+            		state.getInventory().add(obj);
+            	}
+            	boolean endGame = rule.endsGame();
+            	if (endGame) state.finish("Congradulations, you have won!"); //TODO: custom rule specific message
+                return checkEnd(new CommandResult(true, rule.getNarration(), endGame, true));
             }
         }
         return checkEnd(new CommandResult(false, "They don't want that.", false, false));

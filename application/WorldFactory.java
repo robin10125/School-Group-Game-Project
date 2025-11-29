@@ -117,8 +117,9 @@ public class WorldFactory {
         				giveRuleData.characterName,
         				offeredSelector,
         				giveRuleData.narration,
+        				giveRuleData.gameEnding,
         				rewards
-        				//giveRuleData.gameEnding
+        				
         				);
         		this.giveRules.add(rule);
         				

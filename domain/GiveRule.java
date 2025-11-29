@@ -18,6 +18,7 @@ public class GiveRule {
     private String characterName;
     private Selector offeredSelector;
     private String narration;
+    private boolean endGame;
     private List<GameObject> reward = new ArrayList<>();
 
     /**
@@ -28,8 +29,13 @@ public class GiveRule {
      * @param narration       narration to display when the rule fires
      * @param reward          list of reward objects granted to the player
      */
-    public GiveRule(String characterName, Selector offeredSelector,
-                   String narration, List<GameObject> reward) {
+    public GiveRule(
+    		String characterName, 
+    		Selector offeredSelector,
+            String narration, 
+            boolean endGame, 
+            List<GameObject> reward
+            ) {
         this.characterName = characterName;
         this.offeredSelector = offeredSelector;
         this.narration = narration;
@@ -64,6 +70,16 @@ public class GiveRule {
     public String getNarration() {
         return narration;
     }
+    
+    /**
+     * Returns whether give rule ends the game.
+     *
+     * @return true if game ends, otherwise false
+     */
+    public boolean endsGame() {
+        return endGame;
+    }
+
 
     /**
      * Returns the list of reward objects granted when this rule fires.

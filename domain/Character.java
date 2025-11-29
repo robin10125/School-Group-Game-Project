@@ -2,7 +2,6 @@ package domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
  * File: Character.java
@@ -17,9 +16,9 @@ import java.util.Map;
  */
 public class Character extends GameObject {
 
-    private Map<String, String> phrases;
+    private List<String> phrases;
     private List<GameObject> wanted = new ArrayList<>();
-
+    private int dialogueIndex;
     /**
      * Constructs a new character.
      *
@@ -27,10 +26,11 @@ public class Character extends GameObject {
      * @param name	 		the name of the character
      * @param description	the description of the character
      */
-    public Character(Map<String, String> phrases, String name, String description) {
+    public Character(List<String> phrases, String name, String description) {
         
     	super(name, description, null, true);
     	this.phrases = phrases;
+    	this.dialogueIndex = 0;
     }
 
     /**
@@ -39,8 +39,12 @@ public class Character extends GameObject {
      * @param query the key that identifies a particular phrase
      * @return the phrase text, or {@code null} if none exists for the key
      */
-    public String getPhrase(String query) {
-        return phrases.get(query);
+    public String getPhrase() {
+        if (dialogueIndex >= phrases.size()) {
+        	String response = super.getName()+ " has nothing more to say.";
+        	return response;
+        }
+    	return phrases.get(dialogueIndex++);
     }
 
     /**
