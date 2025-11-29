@@ -70,8 +70,14 @@ public class GameEngine {
         if (connection.isLocked() == true) {
             return new CommandResult(false, "You can't go that way.", false, true);
         }
-
-        state.setCurrentLocation(connection.getDestination());
+        
+        Location newLocation = connection.getDestination();
+        state.setCurrentLocation(newLocation);
+        if (newLocation.isEnding()) {
+        	String endMessage = newLocation.getDescription();
+        	state.finish(endMessage);
+        	return new CommandResult(true, endMessage, true, true);
+        }
         return new CommandResult(true,
                 "You move to " + connection.getDestination().getName(),
                 false, true);

@@ -13,6 +13,9 @@ public class LogicTester {
             testMovementLogic();
             //testItemPickupAndDrop(); // Note: You need to implement 'take' first!
             testUseRuleLogic();
+            testConnectionUpdate();
+            testGameEnd();
+            
             
             System.out.println("\nAll Tests Passed! Logic is sound.");
         } catch (AssertionError e) {
@@ -132,7 +135,104 @@ public class LogicTester {
         // Verify the connection update worked (This requires GameEngine.use to be updated!)
         // assertCondition(!exit.isLocked(), "Exit should now be unlocked");
     }
+    /**
+     * Test: Verify that using a Key on a Door unlocks the corresponding Connection.
+     */
+    private static void testConnectionUpdate() {
+        System.out.println("Test 4: Connection Updates (Unlocking)...");
+
+        // 1. SETUP: The World
+        Location cell = new Location("Cell", "A dark cell.", null, true, false);
+        
+        // Create the connection we want to unlock (initially LOCKED)
+        // Params: name, desc, destName, LABEL, mutable, hidden, LOCKED
+        Connection exit = new Connection("North", "Heavy Door", "Hallway", "North", false, false, true);
+        
+        // *CRITICAL*: Setup the relationship (Requires the method added in Step 1)
+        cell.addConnection(exit);
+
+        // 2. SETUP: The Objects
+        GameObject key = new GameObject("Brass Key", "Shiny.", null, false);
+        GameObject door = new GameObject("Cell Door", "Locked.", null, true);
+        
+        // 3. SETUP: The Rule
+        // This update instruction says: "Find connection labeled 'North' and set locked = false"
+        ConnectionUpdate unlockAction = new ConnectionUpdate("North", false);
+        
+        UseRule unlockRule = new UseRule(
+            new NameSelector("Brass Key"), 
+            new NameSelector("Cell Door"), 
+            "The key turns with a click!", 
+            new ArrayList<>(), // No products spawned
+            Arrays.asList(unlockAction) // The update instruction
+        );
+
+        // 4. SETUP: The Engine
+        GameState state = new GameState(cell, new ArrayList<>(), 10, "Start");
+        state.getInventory().add(key); // Player has key
+        cell.addObject(door);          // Door is in the room
+        
+        // Use the testing constructor
+        GameEngine engine = new GameEngine(new World(), Arrays.asList(unlockRule), new ArrayList<>(), state);
+
+        // 5. PRE-CHECK
+        if (!exit.isLocked()) {
+            throw new AssertionError("Setup failed: Connection should be locked initially.");
+        }
+
+        // 6. ACT
+        System.out.println("   Action: Using Key on Cell Door...");
+        CommandResult result = engine.use(key, door);
+
+        // 7. ASSERT
+        if (!result.isSuccess()) {
+            throw new AssertionError("Engine failed to execute use command: " + result.getMessage());
+        }
+
+        // The Moment of Truth: Did the connection object change?
+        if (exit.isLocked()) {
+            throw new AssertionError("FAILURE: The rule fired, but the connection is STILL locked!");
+        }
+
+        System.out.println("   [PASS] Connection successfully unlocked.");
+    }
     
+    private static void testGameEnd() {
+    	
+    	System.out.println("Test 5: Connection Updates (Unlocking)...");
+    	Location start = new Location("Start Room", "You are safe here.", null, true, false);
+    	Location end = new Location("Victory Room", "Congratulations! You escaped!", null, false, true);
+    	Connection winPath = new Connection("North", "Exit Door", "Victory Room", "North", false, false, false);
+    	winPath.setDestination(end); 
+        start.addConnection(winPath);
+        
+        GameState state = new GameState(start, new ArrayList<>(), 10, "Welcome");
+        // Use the testing constructor
+        GameEngine engine = new GameEngine(new World(), new ArrayList<>(), new ArrayList<>(), state);
+        CommandResult result = engine.go(winPath);
+        if (!result.isSuccess()) {
+            throw new AssertionError("Movement command failed unexpectedly.");
+        }
+
+        // Check CommandResult flag (Used by UI to disable input)
+        if (!result.isGameFinished()) {
+            throw new AssertionError("FAILURE: CommandResult did not report gameFinished = true.");
+        }
+        
+        // Check GameState flag (Used for internal logic)
+        if (!state.isFinished()) {
+            throw new AssertionError("FAILURE: GameState finished flag was not set.");
+        }
+
+        // Check Message (Instructions require description to be the ending text)
+        if (!result.getMessage().equals(end.getDescription())) {
+             throw new AssertionError("FAILURE: Output message was not the ending location's description.");
+        }
+
+        System.out.println("   [PASS] Game successfully detected ending condition.");
+        
+        
+    }
     // --- Helper Method ---
     private static void assertCondition(boolean condition, String message) {
         if (!condition) {
