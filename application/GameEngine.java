@@ -54,6 +54,16 @@ public class GameEngine {
         this.giveRules = giveRules;
         this.state = state;
     }
+    
+    private CommandResult checkEnd(CommandResult result) {
+    	
+    	if (state.hasTurnLimitReached() && !result.isGameFinished()) {
+            state.finish("GAME OVER: You have run out of turns!");
+            return new CommandResult(false, state.getFinishMessage(), true, true);
+        }
+    	
+        return result;
+    }
 
     /**
      * Executes a movement command to the given connection.
@@ -62,13 +72,15 @@ public class GameEngine {
      * @return a CommandResult summarizing success, message, and state changes
      */
     public CommandResult go(Connection connection) {
-        state.incrementTurns();
-
+        
+    	state.incrementTurns();
+        boolean end = state.hasTurnLimitReached();
+    
         if (connection.getDestination() == null) {
-            return new CommandResult(false, "You can't go that way.", false, true);
+            return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
         }
         if (connection.isLocked() == true) {
-            return new CommandResult(false, "You can't go that way.", false, true);
+            return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
         }
         
         Location newLocation = connection.getDestination();
@@ -78,9 +90,15 @@ public class GameEngine {
         	state.finish(endMessage);
         	return new CommandResult(true, endMessage, true, true);
         }
-        return new CommandResult(true,
+        
+        CommandResult success = new CommandResult(
+        		true,
                 "You move to " + connection.getDestination().getName(),
-                false, true);
+                false, 
+                true
+                );
+        
+        return checkEnd(success);
     }
 
     /**
@@ -93,13 +111,12 @@ public class GameEngine {
         state.incrementTurns();
 
         if (!state.getInventory().getItems().contains(obj)) {
-            return new CommandResult(false, "You don't have that item.", false, false);
+            return checkEnd(new CommandResult(false, "You don't have that item.", false, false));
         }
 
         state.getInventory().remove(obj);
         state.getCurrentLocation().addObject(obj);
-
-        return new CommandResult(true, "You dropped " + obj.getName(), false, true);
+        return checkEnd(new CommandResult(true, "You dropped " + obj.getName(), false, true));
     }
 
     /**
@@ -162,11 +179,10 @@ public class GameEngine {
                 // TODO: Remove the used items (if that's desired behavior)
                 //state.getInventory().remove(subject);
                 //state.getCurrentLocation().removeObject(target);
-            	
-            	return new CommandResult(true, rule.getNarration(), false, true);
+            	return checkEnd(new CommandResult(true, rule.getNarration(), false, true));
             }
         }
-        return new CommandResult(false, "Nothing happens.", false, false);
+        return checkEnd(new CommandResult(false, "Nothing happens.", false, false));
     }
 
     /**
@@ -177,7 +193,7 @@ public class GameEngine {
      */
     public CommandResult talk(Character npc) {
         state.incrementTurns();
-        return new CommandResult(true, npc.getPhrase("default"), false, false);
+        return checkEnd(new CommandResult(true, npc.getPhrase("default"), false, false));
     }
 
     /**
@@ -192,10 +208,10 @@ public class GameEngine {
 
         for (GiveRule rule : giveRules) {
             if (rule.appliesTo(target) && rule.matches(item)) {
-                return new CommandResult(true, rule.getNarration(), false, true);
+                return checkEnd(new CommandResult(true, rule.getNarration(), false, true));
             }
         }
-        return new CommandResult(false, "They don't want that.", false, false);
+        return checkEnd(new CommandResult(false, "They don't want that.", false, false));
     }
 
     /**
@@ -206,4 +222,5 @@ public class GameEngine {
     public GameState getState() {
         return state;
     }
+    
 }
