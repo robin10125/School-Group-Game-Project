@@ -79,9 +79,6 @@ public class GameEngine {
         if (connection.getDestination() == null) {
             return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
         }
-        if (connection.isLocked() == true) {
-            return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
-        }
         
         Location newLocation = connection.getDestination();
         state.setCurrentLocation(newLocation);
@@ -162,23 +159,38 @@ public class GameEngine {
         for (UseRule rule : useRules) {
             if (rule.matches(subject, target)) {
                 
+            	//determine source of items
+            	boolean subjectInInv = state.getInventory().getItems().contains(subject);
+                boolean targetInInv = state.getInventory().getItems().contains(target);
+                
             	List<GameObject> produced = rule.getProducts();
                 for (GameObject obj : produced) {
-                	state.getCurrentLocation().addObject(obj); // TODO add addObjects() to Location or loop through them
+                	state.getCurrentLocation().addObject(obj); 
                 }
                 
-                for (ConnectionUpdate update : rule.getUpdates()) {
-                    // Find the connection in the current room by its label (e.g., "North")
-                    Connection conn = state.getCurrentLocation().getConnection(update.getConnectionLabel());
-                    
-                    if (conn != null) {
-                        // Apply the new status (e.g., locked = false)
-                        conn.setLocked(update.isLocked());
-                    }
+                List<Character> characters = rule.getCharacters();
+                for (Character character : characters) {
+                	state.getCurrentLocation().addCharacter(character);
                 }
-                // TODO: Remove the used items (if that's desired behavior)
-                //state.getInventory().remove(subject);
-                //state.getCurrentLocation().removeObject(target);
+                
+                List<Connection> connections = rule.getConnections();
+                for (Connection connection : connections) {
+                	state.getCurrentLocation().addConnection(connection);
+                }
+                
+                //Remove used objects from their source (location vs inventory)
+                if (subjectInInv) {
+                    state.getInventory().remove(subject);
+                } else {
+                    state.getCurrentLocation().removeObject(subject);
+                }
+
+                if (targetInInv) {
+                    state.getInventory().remove(target);
+                } else {
+                    state.getCurrentLocation().removeObject(target);
+                }
+                
             	return checkEnd(new CommandResult(true, rule.getNarration(), false, true));
             }
         }

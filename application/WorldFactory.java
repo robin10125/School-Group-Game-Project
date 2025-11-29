@@ -1,6 +1,7 @@
 package application;
 
 import domain.*;
+import domain.Character;
 
 import java.io.IOException;
 import java.util.*;
@@ -73,23 +74,31 @@ public class WorldFactory {
         		}
         		Selector target = new NameSelector(useRuleData.targetName);
         		
+        		//objects
         		List<GameObject> products = new ArrayList<>();
-        		if (useRuleData.productNames != null) {
-        	        for (String name : useRuleData.productNames) {
-        	            GameObject obj = world.getObject(name);
-        	            if (obj != null) products.add(obj);
+        		if (useRuleData.products != null) {
+        	        for (GameObject obj : useRuleData.products) {
+        	            products.add(obj);
         	        }
         	    }
         		
-        		List<ConnectionUpdate> updates = new ArrayList<>();
-        	    if (useRuleData.connectionUpdates != null) {
-        	        for (ConnectionUpdateData updateData : useRuleData.connectionUpdates) {
-        	            // Create the domain object from the DTO
-        	            updates.add(new ConnectionUpdate(updateData.label, updateData.locked));
+        		//characters
+        		List<Character> characters = new ArrayList<>();
+        		if (useRuleData.characters != null) {
+        	        for (Character character : useRuleData.characters) {
+        	        	characters.add(character);
         	        }
         	    }
         		
-        		UseRule rule = new UseRule(subject, target, useRuleData.narration, products, updates);
+        		//connections
+        		List<Connection> connections = new ArrayList<>();
+        		if (useRuleData.connections != null) {
+        	        for (Connection connection : useRuleData.connections) {
+        	        	connections.add(connection);
+        	        }
+        	    }
+        		
+        		UseRule rule = new UseRule(subject, target, useRuleData.narration, products, characters, connections);
         	    this.useRules.add(rule);
         	}
         	
@@ -229,9 +238,9 @@ public class WorldFactory {
         String narration;
         
         // The results (List of strings references)
-        List<String> productNames;
-        
-        List<ConnectionUpdateData> connectionUpdates;
+        List<GameObject> products;
+        List<Character> characters;
+        List<Connection> connections;
     }
     
     private static class giveRuleData {
@@ -248,10 +257,6 @@ public class WorldFactory {
         boolean gameEnding;        // The missing flag from instructions
     }
     
-    private static class ConnectionUpdateData {
-        String label;   // e.g., "North"
-        boolean locked; // e.g., false (to unlock)
-    }
 
 }
 

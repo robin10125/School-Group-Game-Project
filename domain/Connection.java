@@ -14,9 +14,6 @@ public class Connection extends GameObject{
 	
     private String destinationName;
     private Location destination;
-    private boolean hidden;
-    private boolean locked;
-    private boolean mutable;
     private String label;
 
     /**
@@ -30,35 +27,15 @@ public class Connection extends GameObject{
     		String name, 
     		String description,
     		String destinationName,  
-    		String label,
-    		boolean mutable,
-    		boolean hidden,
-    		boolean locked
+    		String label
     		){
         
     	super(name, description, null, true);
     	
         this.destinationName = destinationName;
-        this.mutable = mutable;
-        this.hidden = hidden;
-        this.locked = locked;
         this.label = label;
     }
-    /**
-     * Check if connection destination is mutable
-     * @return mutable true if mutable, false if not
-     */
-    public boolean isMutable() {
-    	return mutable;
-    }
 
-    /**
-     * Checks if the connection is locked
-     * @return locked whether connection is locked
-     */
-    public boolean isLocked() {
-        return locked;
-    }
     /**
      * Returns the label of this connection.
      *
@@ -95,12 +72,4 @@ public class Connection extends GameObject{
         this.destination = destination;
     }
     
-    /**
-     * Sets the destination location object after it has been resolved.
-     *
-     * @param destination the location this connection should lead to
-     */
-    public void setLocked(boolean status) {
-        this.locked = status;
-    }
 }
