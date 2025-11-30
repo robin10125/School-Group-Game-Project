@@ -74,7 +74,6 @@ public class GameEngine {
     public CommandResult go(Connection connection) {
         
     	state.incrementTurns();
-        boolean end = state.hasTurnLimitReached();
     
         if (connection.getDestination() == null) {
             return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
@@ -143,7 +142,17 @@ public class GameEngine {
      * @return description of the object
      */
     public CommandResult examine(GameObject obj) {
-        return new CommandResult(true, obj.getDescription(), false, false);
+    	
+    	String examine_text = obj.getDescription();
+    	List<GameObject> contents = obj.getContained();
+    	if (!contents.isEmpty()) {
+    		examine_text += "\nContains: ";
+    		for (GameObject inner : contents){
+    			examine_text += "\n" + inner.getName();
+    		}
+    		
+    	}
+        return new CommandResult(true, examine_text, false, false);
     }
 
     /**
