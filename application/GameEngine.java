@@ -231,6 +231,22 @@ public class GameEngine {
         }
         return checkEnd(new CommandResult(false, "They don't want that.", false, false));
     }
+    
+    public CommandResult pickUp(GameObject obj) {
+    	state.incrementTurns();
+    	
+    	//check if object exists in this location
+    	if(!state.getCurrentLocation().getObjects().contains(obj)) return checkEnd(new CommandResult(false, "That object isn't here.", false, false));
+    	
+    	//check if object is fixed
+    	if (obj.isFixed()) return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
+    	
+    	//move object to inventory
+    	state.getCurrentLocation().removeObject(obj);
+    	state.getInventory().add(obj);
+    	
+    	return checkEnd(new CommandResult(true, "You pick up " + obj.getName(), false, true));
+    }
 
     /**
      * Returns the current GameState for UI refresh.
