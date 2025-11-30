@@ -22,10 +22,10 @@ import com.google.gson.Gson;
  */
 public class WorldFactory {
 
-    private List<UseRule> useRules = new ArrayList<>();
-    private List<GiveRule> giveRules = new ArrayList<>();
+    private final List<UseRule> useRules = new ArrayList<>();
+    private final List<GiveRule> giveRules = new ArrayList<>();
     private String startLocationName;
-    private List<String> startingInventory = new ArrayList<>();
+    private final List<String> startingInventory = new ArrayList<>();
     private Integer turnLimit;
     private String startMessage;
 
@@ -42,121 +42,236 @@ public class WorldFactory {
         //create gson instance
         Gson gson = new Gson();
         try (Reader reader = new FileReader(filePath)) {
-            
-        	GameData data = gson.fromJson(reader, GameData.class);
-        	if (data.locations != null) {
-        		for (Location loc : data.locations) {
-        			world.addLocation(loc);
-        			for (GameObject obj : loc.getObjects()) {
-        		        world.addObject(obj);
-        		        // If items contain other items (containers), you might need recursion here
-        		        for (GameObject inner : obj.getContained()) {
-        		            world.addObject(inner);
-        		        }
-        		    }
-        			//add characters to global list
-        			for (Character c : loc.getCharacters()) {
-        	            world.addObject(c);
-        	        }
-        			
+        	JsonGameData data = gson.fromJson(reader, JsonGameData.class);
+        	
+        	// Validate mandatory fields
+        	if (data == null) {
+        		throw new IllegalStateException("Failed to parse JSON: result is null");
+        	}
+        	
+        	// Create maps for lookups
+        	Map<String, GameObject> objectMap = new HashMap<>();
+        	Map<String, Character> characterMap = new HashMap<>();
+        	Map<String, Location> locationMap = new HashMap<>();
+        	
+        	// Convert objects from JSON to domain objects
+        	for (JsonGameObject jsonGameObject : data.objects) {
+        		final GameObject gameObject = new GameObject(
+        			jsonGameObject.name,
+        			jsonGameObject.description,
+        			jsonGameObject.picture,
+        			!jsonGameObject.canPickUp // fixed = !canPickUp
+        		);
+        		
+        		// Add attributes
+        		if (jsonGameObject.attributes != null) {
+        			for (String attr : jsonGameObject.attributes) {
+        				gameObject.addAttribute(attr);
+        			}
+        		}
+        		
+        		objectMap.put(jsonGameObject.name, gameObject);
+        		world.addObject(gameObject);
+        	}
+        	
+        	// Handle contains object relationships
+        	for (JsonGameObject jsonGameObject : data.objects) {
+				if (jsonGameObject.contains == null || jsonGameObject.contains.isEmpty()) {
+					continue;
+				}
+
+				final GameObject parent = objectMap.get(jsonGameObject.name);
+
+				for (String containedName : jsonGameObject.contains) {
+					final GameObject contained = objectMap.get(containedName);
+
+					if (contained != null && parent != null) {
+						parent.addContained(contained);
+					}
+				}
+        	}
+        	
+        	// Convert characters from JSON to domain objects
+        	for (JsonCharacter jsonChar : data.characters) {
+        		final Character character = new Character(
+        			jsonChar.responses != null ? jsonChar.responses : new ArrayList<>(),
+        			jsonChar.wants != null ? jsonChar.wants : new ArrayList<>(),
+        			jsonChar.name,
+        			jsonChar.description
+        		);
+        		
+        		characterMap.put(jsonChar.name, character);
+        		world.addObject(character);
+        	}
+        	
+        	// Convert locations from JSON to domain objects
+        	for (JsonLocation jsonLoc : data.locations) {
+        		final Location location = new Location(
+        			jsonLoc.name,
+        			jsonLoc.description,
+        			jsonLoc.picture,
+						false,
+        			jsonLoc.isEnding
+        		);
+        		
+        		// Add objects to location
+        		if (jsonLoc.objects != null) {
+        			for (String objName : jsonLoc.objects) {
+        				final GameObject obj = objectMap.get(objName);
+
+        				if (obj != null) {
+        					location.addObject(obj);
+        				}
+        			}
+        		}
+        		
+        		// Add characters to location
+        		if (jsonLoc.characters != null) {
+        			for (String charName : jsonLoc.characters) {
+        				final Character character = characterMap.get(charName);
+
+        				if (character != null) {
+        					location.addCharacter(character);
+        				}
+        			}
+        		}
+        		
+        		// Add connections to location
+        		if (jsonLoc.connections != null) {
+        			for (JsonConnection jsonConn : jsonLoc.connections) {
+        				final Connection connection = new Connection(
+        					jsonConn.label, // name
+        					jsonConn.description != null ? jsonConn.description : "", // description from JSON
+        					jsonConn.target, // destinationName
+        					jsonConn.label // label
+        				);
+        				location.addConnection(connection);
+        			}
+        		}
+        		
+        		locationMap.put(jsonLoc.name, location);
+        		world.addLocation(location);
+        	}
+        	
+        	// Resolve connection destinations
+        	for (Location loc : world.getLocations()) {
+        		for (Connection conn : loc.getConnections()) {
+        			String destination_name = conn.getDestinationName();
+        			Location dest_loc = world.getLocation(destination_name);
+        			if (dest_loc != null) {
+        				conn.setDestination(dest_loc);
+        			} else {
+						System.err.println();
+        				System.err.println("WARNING: Connection to unknown location: '" + destination_name + "'");
+						System.err.println();
+        			}
         		}
         	}
         	
-        	this.startLocationName = data.startLocation.getName();
-        	this.startMessage = data.startMessage;
+        	// Store starting location, turn limit, and start message
+        	this.startLocationName = data.startingLocation;
         	this.turnLimit = data.turnLimit;
+        	this.startMessage = data.startMessage != null ? data.startMessage : "";
         	
-        	if (data.startingInventory != null) {
-        		this.startingInventory.addAll(data.startingInventory);
-        	}
-        	
-        	for(useRuleData useRuleData: data.useRules) {
-        		Selector subject;
-        		if (useRuleData.subjectAttribute != null) {
-        			subject = new AttributeSelector(useRuleData.subjectAttribute);
+        	// Convert use rules
+        	for (JsonUseRule jsonRule : data.useRules) {
+        		// Determine if object is an attribute or name
+        		Selector subjectSelector;
+        		if (jsonRule.object != null) {
+        			if (objectMap.containsKey(jsonRule.object)) {
+        				subjectSelector = new NameSelector(jsonRule.object);
+        			} else {
+        				// Not an object name, treat as attribute
+        				subjectSelector = new AttributeSelector(jsonRule.object);
+        			}
         		} else {
-        			subject = new NameSelector(useRuleData.subjectName);
+					System.err.println();
+					System.err.println("WARNING: UseRule is missing the 'object' field!");
+					System.err.println();
+        			throw new IllegalStateException("UseRule missing 'object' field");
         		}
-        		Selector target = new NameSelector(useRuleData.targetName);
         		
-        		//objects
+        		Selector targetSelector;
+        		if (jsonRule.with != null) {
+        			// Check if it's an object name first, then location, then attribute
+        			if (objectMap.containsKey(jsonRule.with)) {
+        				targetSelector = new NameSelector(jsonRule.with);
+        			} else if (locationMap.containsKey(jsonRule.with)) {
+        				// Location names are treated as object names for selectors
+        				targetSelector = new NameSelector(jsonRule.with);
+        			} else {
+        				// Not an object or location name, treat as attribute
+        				targetSelector = new AttributeSelector(jsonRule.with);
+        			}
+        		} else {
+        			// Null target - create a selector that won't match
+        			targetSelector = new NameSelector("");
+        		}
+        		
+        		// Convert produces to objects
         		List<GameObject> products = new ArrayList<>();
-        		if (useRuleData.products != null) {
-        	        for (GameObject obj : useRuleData.products) {
-        	            products.add(obj);
-        	        }
-        	    }
-        		
-        		//characters
-        		List<Character> characters = new ArrayList<>();
-        		if (useRuleData.characters != null) {
-        	        for (Character character : useRuleData.characters) {
-        	        	characters.add(character);
-        	        }
-        	    }
-        		
-        		//connections
-        		List<Connection> connections = new ArrayList<>();
-        		if (useRuleData.connections != null) {
-        	        for (Connection connection : useRuleData.connections) {
-        	        	connections.add(connection);
-        	        }
-        	    }
-        		
-        		UseRule rule = new UseRule(subject, target, useRuleData.narration, products, characters, connections);
-        	    this.useRules.add(rule);
-        	}
-        	
-        	for (giveRuleData giveRuleData: data.giveRules) {
-        		
-        		Selector offeredSelector;
-        		if (giveRuleData.offeredAttribute != null) {
-        			offeredSelector = new AttributeSelector(giveRuleData.offeredAttribute);
-        		} else {
-        			offeredSelector = new NameSelector(giveRuleData.offeredName);
+        		if (jsonRule.produces != null) {
+        			for (String objName : jsonRule.produces) {
+        				GameObject obj = objectMap.get(objName);
+        				if (obj != null) {
+        					products.add(obj);
+        				}
+        			}
         		}
         		
-        		//reward objects
-        		List<GameObject> rewards = new ArrayList<>();
-        		if (giveRuleData.rewardNames != null) {
-        			for (String name : giveRuleData.rewardNames) {
-        				GameObject obj = world.getObject(name);
+        		UseRule rule = new UseRule(
+        			subjectSelector,
+        			targetSelector,
+        			jsonRule.text,
+        			products,
+        			new ArrayList<>(), // characters
+        			new ArrayList<>()  // connections
+        		);
+        		this.useRules.add(rule);
+        	}
+        	
+        	// Convert give rules
+        	for (JsonGiveRule jsonRule : data.giveRules) {
+        		Selector offeredSelector;
+        		if (jsonRule.object != null) {
+        			// Check if it's an object name first
+        			if (objectMap.containsKey(jsonRule.object)) {
+        				offeredSelector = new NameSelector(jsonRule.object);
+        			} else {
+        				// Not an object name, treat as attribute
+        				offeredSelector = new AttributeSelector(jsonRule.object);
+        			}
+        		} else {
+        			// Null object - this means the character accepts any object
+        			// Use a special attribute selector as placeholder
+        			offeredSelector = new AttributeSelector("__ANY__");
+        		}
+        		
+        		// Convert givesToPlayer to objects
+        		final List<GameObject> rewards = new ArrayList<>();
+
+        		if (jsonRule.givesToPlayer != null) {
+        			for (String objName : jsonRule.givesToPlayer) {
+        				final GameObject obj = objectMap.get(objName);
+
         				if (obj != null) {
         					rewards.add(obj);
         				}
         			}
         		}
         		
-        		GiveRule rule = new GiveRule(
-        				giveRuleData.characterName,
-        				offeredSelector,
-        				giveRuleData.narration,
-        				giveRuleData.gameEnding,
-        				rewards
-        				
-        				);
+        		final GiveRule rule = new GiveRule(
+        			jsonRule.character,
+        			offeredSelector,
+        			jsonRule.text,
+        			jsonRule.gameEnding,
+        			rewards
+        		);
         		this.giveRules.add(rule);
-        				
-        		
         	}
-        	//configure connections' destination
-        	for (Location loc: world.getLocations()) {
-        		for (Connection conn: loc.getConnections()) {
-        			String destination_name = conn.getDestinationName();
-        			Location dest_loc = world.getLocation(destination_name);
-        			if (dest_loc != null) {
-        				conn.setDestination(dest_loc);
-        			} else {
-        				System.err.println("Warning: Connection to unknown location '" + destination_name + "'");
-        			}
-        		}
-        	}
-        	
-        	
       
         } catch (IOException e) {
             e.printStackTrace();
-            // TODO: Handle the error appropriately (e.g., show a dialog to user)
         }
         return world;
     }
@@ -215,50 +330,65 @@ public class WorldFactory {
         return startMessage;
     }
     
-    private static class GameData {
-        
-    	// These variable names MUST match the keys in your JSON file exactly
-        List<Location> locations;
-        Location startLocation; 
-        // If your JSON has "startingInventory": ["key", "map"]
-        List<String> startingInventory; 
-        
-        int turnLimit;
-        String startMessage;
-        
-        List<useRuleData> useRules;
-        List<giveRuleData> giveRules;
-        
+    // Inner classes for JSON parsing - match JSON structure exactly
+    private static class JsonGameData {
+        String startingLocation;
+        Integer turnLimit;
+        String startMessage;  // optional start message
+        List<JsonLocation> locations;
+        List<JsonGameObject> objects;
+        List<JsonCharacter> characters;
+        List<JsonUseRule> useRules;
+        List<JsonGiveRule> giveRules;
     }
     
-    private static class useRuleData {
-    	
-    	// The inputs (Strings from JSON)
-        String subjectName;       // e.g., "Brass Key"
-        String subjectAttribute;  // e.g., "sharp" (optional, if using attributes)
-        String targetName;        // e.g., "Locked Door"
-        
-        // The output (Narration)
-        String narration;
-        
-        // The results (List of strings references)
-        List<GameObject> products;
-        List<Character> characters;
-        List<Connection> connections;
+    private static class JsonLocation {
+        String name;
+        String description;
+        String picture;
+        List<String> objects;
+        List<String> characters;
+        List<JsonConnection> connections;
+        boolean isEnding;
     }
     
-    private static class giveRuleData {
-        
-    	String characterName;      // The specific NPC name (e.g., "King")
-        
-        // The Condition (What you are giving them)
-        String offeredName;        // e.g., "Golden Apple"
-        String offeredAttribute;   // e.g., "edible"
-        
-        // The Result
-        String narration;
-        List<String> rewardNames;  // Names of objects given back
-        boolean gameEnding;        // The missing flag from instructions
+    private static class JsonGameObject {
+        String name;
+        String description;
+        String picture;  // optional image path
+        List<String> attributes;
+        boolean canPickUp;
+        List<String> contains;
+    }
+    
+    private static class JsonCharacter {
+        String name;
+        String description;
+        List<String> responses;
+        List<String> wants;
+        List<String> gives;
+        String location;
+    }
+    
+    private static class JsonConnection {
+        String label;
+        String target;
+        String description;  // optional description
+    }
+    
+    private static class JsonUseRule {
+        String object;
+        String with;  // nullable
+        String text;
+        List<String> produces;
+    }
+    
+    private static class JsonGiveRule {
+        String character;
+        String object;  // nullable
+        String text;
+        List<String> givesToPlayer;
+        boolean gameEnding;
     }
     
 

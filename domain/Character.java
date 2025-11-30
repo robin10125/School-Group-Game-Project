@@ -16,8 +16,8 @@ import java.util.List;
  */
 public class Character extends GameObject {
 
-    private List<String> phrases;
-    private List<String> wanted;
+    private final List<String> phrases;
+    private final List<String> wanted;
     private int dialogueIndex;
     /**
      * Constructs a new character.
@@ -39,7 +39,6 @@ public class Character extends GameObject {
     /**
      * Returns the phrase associated with the given query key.
      *
-     * @param query the key that identifies a particular phrase
      * @return the phrase text, or {@code null} if none exists for the key
      */
     public String getPhrase() {
