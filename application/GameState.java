@@ -111,7 +111,7 @@ public class GameState {
      * @return true if reached, false otherwise
      */
     public boolean hasTurnLimitReached() {
-        return turnsTaken >= turnLimit;
+        return turnsTaken > turnLimit;
     }
 
     /**

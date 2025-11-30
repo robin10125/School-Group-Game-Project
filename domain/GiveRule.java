@@ -39,6 +39,7 @@ public class GiveRule {
         this.characterName = characterName;
         this.offeredSelector = offeredSelector;
         this.narration = narration;
+        this.endGame = endGame;
         if (reward != null) {
             this.reward.addAll(reward);
         }

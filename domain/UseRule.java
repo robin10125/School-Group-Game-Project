@@ -41,8 +41,15 @@ public class UseRule {
         this.subjectSelector = subjectSelector;
         this.targetSelector = targetSelector;
         this.narration = narration;
+        
         if (products != null) {
             this.products.addAll(products);
+        }
+        if (characters != null) {
+            this.characters.addAll(characters);
+        }
+        if (connections != null) {
+            this.connections.addAll(connections);
         }
     }
 
