@@ -36,7 +36,7 @@ public class WorldFactory {
      * @return a World object initialized with locations and game objects
      */
     public World buildFromFile(String filePath) {
-        // TODO: finish real file parsing
+       
         World world = new World();
         
         //create gson instance
@@ -54,6 +54,11 @@ public class WorldFactory {
         		            world.addObject(inner);
         		        }
         		    }
+        			//add characters to global list
+        			for (Character c : loc.getCharacters()) {
+        	            world.addObject(c);
+        	        }
+        			
         		}
         	}
         	
