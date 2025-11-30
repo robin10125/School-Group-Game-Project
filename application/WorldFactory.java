@@ -220,7 +220,6 @@ public class WorldFactory {
         
         int turnLimit;
         String startMessage;
-        List<GameObject> items;
         
         List<useRuleData> useRules;
         List<giveRuleData> giveRules;

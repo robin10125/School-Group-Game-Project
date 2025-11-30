@@ -17,7 +17,7 @@ import java.util.List;
 public class Character extends GameObject {
 
     private List<String> phrases;
-    private List<GameObject> wanted = new ArrayList<>();
+    private List<String> wanted;
     private int dialogueIndex;
     /**
      * Constructs a new character.
@@ -26,10 +26,13 @@ public class Character extends GameObject {
      * @param name	 		the name of the character
      * @param description	the description of the character
      */
-    public Character(List<String> phrases, String name, String description) {
+    public Character(List<String> phrases, List<String> wanted, String name, String description) {
         
     	super(name, description, null, true);
-    	this.phrases = phrases;
+    	
+    	//init empty list if lists are empty
+    	this.phrases = phrases != null ? phrases : new ArrayList<>();
+    	this.wanted = wanted != null ? wanted : new ArrayList<>();
     	this.dialogueIndex = 0;
     }
 
@@ -46,24 +49,28 @@ public class Character extends GameObject {
         }
     	return phrases.get(dialogueIndex++);
     }
-
+    
     /**
-     * Returns the list of game objects this character wants.
-     *
-     * @return a list of wanted objects
+     * Checks if this character is interested in a specific object based on its attributes.
      */
-    public List<GameObject> getWanted() {
+    public boolean wants(GameObject item) {
+        if (item == null) return false;
+        
+        for (String attributes : getWanted()) {
+            if (item.getAttributes().contains(attributes)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    /**
+     * Returns the list of attributes this character wants.
+     *
+     * @return a list of wanted attributes
+     */
+    public List<String> getWanted() {
         return new ArrayList<>(wanted);
     }
 
-    /**
-     * Adds an object to this character's wanted list.
-     *
-     * @param obj the object to add
-     */
-    public void addWanted(GameObject obj) {
-        if (obj != null && !wanted.contains(obj)) {
-            wanted.add(obj);
-        }
-    }
+    
 }
