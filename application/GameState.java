@@ -2,6 +2,8 @@ package application;
 
 import domain.*;
 
+import java.util.*;
+
 /**
  * File: GameState.java
  * Description: Holds all mutable state of the running game, including current location, inventory, turns taken, and finished status.
@@ -16,10 +18,12 @@ public class GameState {
 
     private Location currentLocation;
     private String currentLocationName;
-    private Inventory inventory;
+    private final Inventory inventory;
+    private final Map<String, Location> allLocations = new HashMap<>();
     private int turnsTaken = 0;
-    private int turnLimit;
+    private final int turnLimit;
     private boolean finished = false;
+    private boolean won = false;
     private String lastOutput;
     private String finishedMessage;
 
@@ -30,17 +34,27 @@ public class GameState {
      * @param startingItems names of items that should start in inventory
      * @param turnLimit maximum number of allowed turns
      * @param startMessage opening game text
+     * @param allLocations collection of all locations in the game world
      */
     public GameState(Location startLocation, 
-                     java.util.List<String> startingItems,
+                     List<String> startingItems,
                      int turnLimit,
-                     String startMessage) {
+                     String startMessage,
+                     Collection<Location> allLocations) {
 
         this.currentLocation = startLocation;
         this.currentLocationName = startLocation.getName();
         this.turnLimit = turnLimit;
         this.lastOutput = startMessage;
         this.inventory = new Inventory();
+
+        if (allLocations == null || allLocations.isEmpty()) {
+            return;
+        }
+
+        for (Location loc : allLocations) {
+            this.allLocations.put(loc.getName(), loc);
+        }
     }
 
     /**
@@ -100,9 +114,13 @@ public class GameState {
 
     /**
      * Increments the turn count by one.
+     * If the limit is reached, the game is automatically finished.
      */
     public void incrementTurns() {
-        turnsTaken++;
+        this.turnsTaken++;
+        if (hasTurnLimitReached()) {
+            finish(false, "GAME OVER: You have run out of turns!");
+        }
     }
 
     /**
@@ -117,10 +135,12 @@ public class GameState {
     /**
      * Marks the game as finished and stores the finish message.
      *
+     * @param won true if the player won, false otherwise
      * @param message message displayed to the player
      */
-    public void finish(String message) {
+    public void finish(boolean won, String message) {
         this.finished = true;
+        this.won = won;
         this.finishedMessage = message;
     }
 
@@ -140,6 +160,24 @@ public class GameState {
      */
     public String getFinishMessage() {
         return finishedMessage;
+    }
+
+    /**
+     * Returns whether the player won the game.
+     *
+     * @return true if won, false otherwise
+     */
+    public boolean isWon() {
+        return this.won;
+    }
+
+    /**
+     * Returns a collection of all locations in the game world.
+     *
+     * @return collection of all locations
+     */
+    public List<Location> getAllLocations() {
+        return new ArrayList<>(this.allLocations.values());
     }
 
     /**

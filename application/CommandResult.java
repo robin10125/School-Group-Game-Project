@@ -13,10 +13,11 @@ package application;
  */
 public class CommandResult {
 
-    private boolean success;
-    private String message;
-    private boolean gameFinished;
-    private boolean stateChanged;
+    private final boolean success;
+    private final String message;
+    private final boolean gameFinished;
+    private final boolean stateChanged;
+    private final boolean won;
 
     /**
      * Constructs a new CommandResult.
@@ -28,10 +29,25 @@ public class CommandResult {
      */
     public CommandResult(boolean success, String message,
                          boolean gameFinished, boolean stateChanged) {
+        this(success, message, gameFinished, stateChanged, false);
+    }
+
+    /**
+     * Constructs a new CommandResult with win status.
+     *
+     * @param success      true if the command succeeded
+     * @param message      message to display to the player
+     * @param gameFinished true if the game has ended
+     * @param stateChanged true if the UI should refresh its state
+     * @param won          true if the player won (only meaningful if gameFinished is true)
+     */
+    public CommandResult(boolean success, String message,
+                         boolean gameFinished, boolean stateChanged, boolean won) {
         this.success = success;
         this.message = message;
         this.gameFinished = gameFinished;
         this.stateChanged = stateChanged;
+        this.won = won;
     }
 
     /**
@@ -68,5 +84,14 @@ public class CommandResult {
      */
     public boolean hasStateChanged() {
         return stateChanged;
+    }
+
+    /**
+     * Returns whether the player won the game.
+     *
+     * @return true if won, false otherwise
+     */
+    public boolean isWon() {
+        return won;
     }
 }

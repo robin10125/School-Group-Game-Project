@@ -15,13 +15,12 @@ import java.util.List;
  * contained inside other game objects.
  */
 public class GameObject {
-
-    private String name;
-    private String description;
-    private String imagePath;
-    private List<String> attributes = new ArrayList<>();
-    private List<GameObject> contained = new ArrayList<>();
-    private boolean fixed;
+    private final String name;
+    private final String description;
+    private final String imagePath;
+    private final List<String> attributes = new ArrayList<>();
+    private final List<GameObject> contained = new ArrayList<>();
+    private final boolean fixed;
 
     /**
      * Constructs a new game object.
@@ -121,5 +120,14 @@ public class GameObject {
      */
     public boolean isFixed() {
         return fixed;
+    }
+
+    /**
+     * Indicates whether this object can be picked up.
+     *
+     * @return {@code true} if this object is pickable, {@code false} otherwise
+     */
+    public boolean isPickable() {
+        return !fixed;
     }
 }
