@@ -3,7 +3,6 @@
   "turnLimit": 40,
   "startMessage": "Welcome to the legendary annual Grand Boqueria Market! Your goal is to win the Golden Apple Trophy by collecting the most tickets. Help vendors, solve puzzles, and shop smart to earn tickets. You need at least 40 tickets to win, and you have 40 turns to do it. Good luck!",
   "startingInventory": [],
-  "ticketsRequiredToWin": 40,
   "locations": [
     {
       "name": "Market Entrance Gate",
@@ -400,11 +399,10 @@
     },
     {
       "name": "Golden Apple Trophy",
-      "description": "The legendary Golden Apple Trophy! The ultimate prize for winning the Grand Boqueria Market contest. You can only pick this up if you have at least 40 tickets. If you try to take it without enough tickets, you will fail.",
+      "description": "The legendary Golden Apple Trophy! The ultimate prize for winning the Grand Boqueria Market contest.",
       "picture": "golden_apple_trophy.jpg",
       "attributes": [],
       "canPickUp": true,
-      "pickupTicketWinCondition": true,
       "contains": []
     }
   ],

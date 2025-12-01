@@ -21,6 +21,7 @@ public class Location {
     private String imagePath;
     private boolean starting;
     private boolean ending;
+    private boolean winOnEnter = false;
     private boolean lockExits = false;
     private boolean requiresDoorFixed = false;
     private List<GameObject> objects = new ArrayList<>();
@@ -259,6 +260,24 @@ public class Location {
      */
     public void setRequiresDoorFixed(boolean requiresDoorFixed) {
         this.requiresDoorFixed = requiresDoorFixed;
+    }
+
+    /**
+     * Indicates whether entering this location should end the game.
+     *
+     * @return true if entering this location ends the game, false otherwise
+     */
+    public boolean isWinOnEnter() {
+        return winOnEnter;
+    }
+
+    /**
+     * Sets whether entering this location should end the game.
+     *
+     * @param winOnEnter true if entering this location should end the game, false otherwise
+     */
+    public void setWinOnEnter(boolean winOnEnter) {
+        this.winOnEnter = winOnEnter;
     }
     
     

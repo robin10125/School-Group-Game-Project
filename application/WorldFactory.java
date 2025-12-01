@@ -28,7 +28,6 @@ public class WorldFactory {
     private final List<String> startingInventory = new ArrayList<>();
     private Integer turnLimit;
     private String startMessage;
-    private Integer ticketsRequiredToWin;
 
     /**
      * Loads world data from a file and constructs a World.
@@ -60,14 +59,8 @@ public class WorldFactory {
         		final GameObject gameObject = new GameObject(
         			jsonGameObject.name,
         			jsonGameObject.description,
-        			!jsonGameObject.canPickUp, // fixed = !canPickUp
-        			0 // FOr now, we will update ticket cost when we scan characters.
+        			!jsonGameObject.canPickUp // fixed = !canPickUp
         		);
-
-
-				if (jsonGameObject.pickUpTicketWinCondition) {
-					gameObject.setPickUpTicketWinCondition(true);
-				}
 
         		// Add attributes
         		if (jsonGameObject.attributes != null) {
@@ -75,6 +68,16 @@ public class WorldFactory {
         				gameObject.addAttribute(attr);
         			}
         		}
+
+        		// Set pickup win condition if configured
+        		if (jsonGameObject.winOnPickup != null && jsonGameObject.winOnPickup) {
+        		    gameObject.setWinOnPickup(true);
+        		}
+
+				// Set purchase win condition if configured
+				if (jsonGameObject.winOnPurchase != null && jsonGameObject.winOnPurchase) {
+					gameObject.setWinOnPurchase(true);
+				}
 
         		objectMap.put(jsonGameObject.name, gameObject);
         		world.addObject(gameObject);
@@ -99,8 +102,8 @@ public class WorldFactory {
         	
         	// Convert characters from JSON to domain objects
         	for (JsonCharacter jsonChar : data.characters) {
-        		// Build shop items map from shopItems field
-        		Map<String, Integer> shopItems = new HashMap<>();
+        		// Build shop items map from shopItems field (format: "itemName" -> "quantity objectName")
+        		Map<String, Map.Entry<String, Integer>> shopItems = new HashMap<>();
         		if (jsonChar.shopItems != null) {
                     shopItems.putAll(jsonChar.shopItems);
         		}
@@ -113,15 +116,22 @@ public class WorldFactory {
         			shopItems.isEmpty() ? null : shopItems
         		);
 
-				// Scan to see if its a valid
-				for (Map.Entry<String, Integer> entry : new HashMap<>(shopItems).entrySet()) {
+				// Validate shop items exist in the world
+				for (Map.Entry<String, Map.Entry<String, Integer>> entry : new HashMap<>(shopItems).entrySet()) {
 					final GameObject gameObject = world.getObject(entry.getKey());
 
-					if (gameObject != null) {
-						gameObject.setTicketCost(entry.getValue());
-					} else {
+					if (gameObject == null) {
 						character.getShopItems().remove(entry.getKey());
-						System.err.println("Object '" + entry.getKey() + "' in shop for '" + character.getName() + "' doesn't exist in game objects! Removed from shop.");
+						System.err.println("ERROR: Object '" + entry.getKey() + "' in shop for '" + character.getName() + "' doesn't exist in game objects! Removed from shop.");
+						continue;
+					}
+
+					final Map.Entry<String, Integer> value = entry.getValue();
+					final GameObject costObject = world.getObject(value.getKey());
+
+					if (costObject == null) {
+						character.getShopItems().remove(entry.getKey());
+						System.err.println("ERROR: Cost Object '" + value.getKey() + "' in shop for '" + character.getName() + "'s " + entry.getKey() + " item' doesn't exist in game objects! Removed from shop.");
 					}
 				}
         		
@@ -145,6 +155,9 @@ public class WorldFactory {
         		}
         		if (jsonLoc.requiresDoorFixed != null) {
         			location.setRequiresDoorFixed(jsonLoc.requiresDoorFixed);
+        		}
+        		if (jsonLoc.winOnEnter != null && jsonLoc.winOnEnter) {
+        		    location.setWinOnEnter(true);
         		}
         		
         		// Add objects to location
@@ -201,7 +214,7 @@ public class WorldFactory {
         		}
         	}
         	
-        	// Store starting location, turn limit, start message, starting inventory, and tickets required
+        	// Store starting location, turn limit, start message, and starting inventory
         	this.startLocationName = data.startingLocation;
         	this.turnLimit = data.turnLimit;
         	this.startMessage = data.startMessage != null ? data.startMessage : "";
@@ -211,9 +224,6 @@ public class WorldFactory {
         		this.startingInventory.clear();
         		this.startingInventory.addAll(data.startingInventory);
         	}
-        	
-        	// Load tickets required to win
-        	this.ticketsRequiredToWin = data.ticketsRequiredToWin;
         	
         	// Convert use rules
         	for (JsonUseRule jsonRule : data.useRules) {
@@ -372,14 +382,6 @@ public class WorldFactory {
         return startMessage;
     }
 
-    /**
-     * Returns the number of tickets required to win the game.
-     *
-     * @return tickets required to win, or null if not specified
-     */
-    public Integer getTicketsRequiredToWin() {
-        return ticketsRequiredToWin;
-    }
     
     // Inner classes for JSON parsing - match JSON structure exactly
     private static class JsonGameData {
@@ -387,7 +389,6 @@ public class WorldFactory {
         Integer turnLimit;
         String startMessage;  // optional start message
         List<String> startingInventory;  // optional starting inventory
-        Integer ticketsRequiredToWin;  // optional tickets required to win
         List<JsonLocation> locations;
         List<JsonGameObject> objects;
         List<JsonCharacter> characters;
@@ -405,6 +406,7 @@ public class WorldFactory {
         boolean isEnding;
         Boolean lockExits;
         Boolean requiresDoorFixed;
+        Boolean winOnEnter;
     }
     
     private static class JsonGameObject {
@@ -413,7 +415,8 @@ public class WorldFactory {
         List<String> attributes;
         boolean canPickUp;
         List<String> contains;
-		boolean pickUpTicketWinCondition;
+        Boolean winOnPickup;
+        Boolean winOnPurchase;
     }
     
     private static class JsonCharacter {
@@ -423,7 +426,7 @@ public class WorldFactory {
         List<String> wants;
         List<String> gives;
         String location;
-        Map<String, Integer> shopItems;  // optional map of item names to ticket costs
+        Map<String, Map.Entry<String, Integer>> shopItems;
     }
     
     private static class JsonConnection {
@@ -446,8 +449,6 @@ public class WorldFactory {
         List<String> givesToPlayer;
         boolean gameEnding;
     }
-    
-
 }
 
 

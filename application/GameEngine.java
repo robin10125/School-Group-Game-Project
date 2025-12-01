@@ -5,6 +5,7 @@ import domain.Character;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * File: GameEngine.java
@@ -23,7 +24,6 @@ public class GameEngine {
     private final GameState state;
     private final List<UseRule> useRules;
     private final List<GiveRule> giveRules;
-    private final Integer ticketsRequiredToWin;
 
     /**
      * Constructs a GameEngine using data loaded from a file.
@@ -37,7 +37,6 @@ public class GameEngine {
         this.world = factory.buildFromFile(dataPath);
         this.useRules = factory.getUseRules();
         this.giveRules = factory.getGiveRules();
-        this.ticketsRequiredToWin = factory.getTicketsRequiredToWin();
         this.state = new GameState(
                 world.getLocation(factory.getStartLocationName()),
                 factory.getStartingInventory(),
@@ -62,7 +61,6 @@ public class GameEngine {
         this.useRules = useRules;
         this.giveRules = giveRules;
         this.state = state;
-        this.ticketsRequiredToWin = 40;  // Example for test cases.
     }
 
     public static GameEngine getInstance() {
@@ -93,52 +91,24 @@ public class GameEngine {
             return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
         }
 
-        final GameObject gameWinningObject = this.findGameWinningObject();
-        final Location newLocation = connection.getDestination();
+        Location newLocation = connection.getDestination();
         state.setCurrentLocation(newLocation);
-        
-        // If entering end location, check ticket count and warn if insufficient
-        if (gameWinningObject != null && newLocation.isEnding()) {
-            int playerTickets = state.getTickets();
-            int needed = ticketsRequiredToWin != null ? ticketsRequiredToWin : 0;
 
-            String message;
-            if (playerTickets < needed) {
-                // Player doesn't have enough tickets - warn them but don't fail yet
-                // They can still try to pick up the trophy, which will trigger the failure
-                message = "You enter the " + newLocation.getName() + " with only " + playerTickets + " tickets. You need at least " + needed + " tickets to claim the " + gameWinningObject.getName() + ".";
-            } else {
-                // Player has enough tickets - they can claim the trophy
-                message = "You enter the " + newLocation.getName() + " with " + playerTickets + " tickets. You have enough to claim the " + gameWinningObject.getName() + "!";
-            }
-            return checkEnd(new CommandResult(true, message, false, true));
-        }
-
-        if (gameWinningObject == null && newLocation.isEnding()) {
-            state.finish(true, "ERROR: There is no game winning object!");
-            return new CommandResult(true, "ERROR: There is no game winning object!", true, true, true);
+        // Check if entering this location should end the game
+        boolean endGame = newLocation.isWinOnEnter();
+        if (endGame) {
+            state.finish(true, "Congratulations, you have won!");
         }
 
         CommandResult success = new CommandResult(
         		true,
                 "You move to " + connection.getDestination().getName(),
-                false, 
-                true
+                endGame, 
+                true,
+                endGame
                 );
         
         return checkEnd(success);
-    }
-
-    public GameObject findGameWinningObject() {
-        for (Location location : this.world.getLocations()) {
-            for (GameObject object : location.getObjects()) {
-                if (object.isPickUpTicketWinCondition()) {
-                    return object;
-                }
-            }
-        }
-
-        return null;
     }
 
     /**
@@ -150,7 +120,7 @@ public class GameEngine {
     public CommandResult drop(GameObject obj) {
         state.incrementTurns();
 
-        if (!state.getInventory().getItems().contains(obj)) {
+        if (!state.getInventory().contains(obj)) {
             return checkEnd(new CommandResult(false, "You don't have that item.", false, false));
         }
 
@@ -165,18 +135,16 @@ public class GameEngine {
      * @return CommandResult showing inventory items
      */
     public CommandResult inventory() {
-        List<GameObject> items = state.getInventory().getItems();
-        StringBuilder msg = new StringBuilder("You are carrying:\n");
+        String msg = state.getInventory().listItemsForDisplay();
+        return new CommandResult(true, "You are carrying:\n" + msg, false, false);
+    }
 
-        if (items.isEmpty()) {
-            msg.append("Nothing.");
-        } else {
-            for (GameObject o : items) {
-                msg.append("- ").append(o.getName()).append("\n");
-            }
-        }
-
-        return new CommandResult(true, msg.toString(), false, false);
+    /**
+     * Get the world object
+     * @return world object
+     */
+    public World getWorld() {
+        return this.world;
     }
 
     /**
@@ -213,8 +181,8 @@ public class GameEngine {
             if (rule.matches(subject, target)) {
                 
             	//determine source of items
-            	boolean subjectInInv = state.getInventory().getItems().contains(subject);
-                boolean targetInInv = state.getInventory().getItems().contains(target);
+            	boolean subjectInInv = state.getInventory().contains(subject);
+                boolean targetInInv = state.getInventory().contains(target);
                 
             	List<GameObject> produced = rule.getProducts();
                 for (GameObject obj : produced) {
@@ -313,48 +281,23 @@ public class GameEngine {
     	
     	//check if object is fixed
     	if (obj.isFixed()) return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
-
-        // Special handling for Golden Apple Trophy - win condition
-        if (obj.isPickUpTicketWinCondition()) {
-            int playerTickets = state.getTickets();
-            boolean won = ticketsRequiredToWin != null && playerTickets >= ticketsRequiredToWin;
-            
-            if (won) {
-                // Player has enough tickets - allow pickup and win
-                state.getCurrentLocation().removeObject(obj);
-                state.getInventory().add(obj);
-                String winMessage = "Congratulations! You have " + playerTickets + " tickets, which is enough to win! You pick up the " + obj.getName() + " and claim victory!";
-                state.finish(true, winMessage);
-                return checkEnd(new CommandResult(true, winMessage, true, true, true));
-            } else {
-                // Player doesn't have enough tickets - fail
-                int needed = ticketsRequiredToWin != null ? ticketsRequiredToWin : 0;
-                String failMessage = "GAME OVER: You have " + playerTickets + " tickets, but you needed at least " + needed + " to claim the " + obj.getName() + ". You have failed to win the contest.";
-                state.finish(false, failMessage);
-                return checkEnd(new CommandResult(false, failMessage, true, true, false));
-            }
-        }
-
-        // Handle ticket objects - convert to ticket count
-        if (obj.getName().contains(" Tickets")) {
-            try {
-                int amount = Integer.parseInt(obj.getName().replace(" Tickets", ""));
-                state.getCurrentLocation().removeObject(obj);
-                state.setTickets(state.getTickets() + amount);
-                return checkEnd(new CommandResult(true, "You found tickets! (+" + amount + " tickets)", false, true));
-            // Name didn't contain a number, so just add the object to player's inventory.
-            } catch (NumberFormatException _) {}
-        }
     	
     	//move object to inventory
     	state.getCurrentLocation().removeObject(obj);
     	state.getInventory().add(obj);
     	
-    	return checkEnd(new CommandResult(true, "You pick up " + obj.getName(), false, true));
+    	// Check if picking up this object should end the game
+    	boolean endGame = obj.isWinOnPickup();
+
+    	if (endGame) {
+    	    state.finish(true, "Congratulations, you have won!");
+    	}
+    	
+    	return checkEnd(new CommandResult(true, "You pick up " + obj.getName(), endGame, true, endGame));
     }
 
     /**
-     * Buys an item from a character's shop using tickets.
+     * Buys an item from a character's shop using object-to-object exchange.
      *
      * @param itemName the name of the item to buy
      * @param seller   the character selling the item
@@ -373,33 +316,45 @@ public class GameEngine {
             return checkEnd(new CommandResult(false, seller.getName() + " is not here.", false, false));
         }
 
-        // Get the cost from the shop
-        Integer cost = seller.getItemCost(itemName);
+        // Get the cost from the shop (format: "quantity objectName")
+        Map.Entry<GameObject, Integer> cost = seller.getItemCost(itemName);
+
         if (cost == null) {
             return checkEnd(new CommandResult(false, seller.getName() + " doesn't sell " + itemName + ".", false, false));
         }
 
-        // Check if player has enough tickets
-        int playerTickets = state.getTickets();
+        final GameObject requiredObject = cost.getKey();
+        int requiredQuantity = cost.getValue();
 
-        if (playerTickets < cost) {
-            return checkEnd(new CommandResult(false, "You don't have enough tickets. " + itemName + " costs " + cost + " tickets, but you only have " + playerTickets + ".", false, false));
+        if (requiredObject == null) {
+            return checkEnd(new CommandResult(false, "Payment object not found in the world.", false, false));
         }
 
-        // Find the item in the world
+        // Check if player has enough of the required object
+        int playerQuantity = state.getInventory().getQuantity(requiredObject);
+        if (playerQuantity < requiredQuantity) {
+            return checkEnd(new CommandResult(false, "You don't have enough " + requiredObject.getName() + ". " + itemName + " costs " + requiredQuantity + "x " + requiredObject.getName() + ", but you only have " + playerQuantity + ".", false, false));
+        }
+
+        // Find the item being purchased in the world
         final GameObject item = world.getObject(itemName);
 
         if (item == null) {
             return checkEnd(new CommandResult(false, "Item " + itemName + " not found in the world.", false, false));
         }
 
-        // Remove tickets equal to the cost
-        state.setTickets(state.getTickets() - cost);
+        // Remove the required quantity of payment objects from inventory
+        state.getInventory().remove(requiredObject, requiredQuantity);
 
         // Add item to inventory
         state.getInventory().add(item);
 
-        return checkEnd(new CommandResult(true, "You bought " + itemName + " for " + cost + " tickets from " + seller.getName() + ".", false, true));
+        // Check if purchasing this object should end the game
+        if (item.isWinOnPurchase()) {
+            state.finish(true, "Congratulations, you have won!");
+        }
+
+        return checkEnd(new CommandResult(true, "You bought " + itemName + " for " + requiredQuantity + "x " + requiredObject.getName() + " from " + seller.getName() + ".", false, true));
     }
 
     /**
