@@ -20,7 +20,8 @@ public class GameObject {
     private final List<String> attributes = new ArrayList<>();
     private final List<GameObject> contained = new ArrayList<>();
     private final boolean fixed;
-    private Integer ticketCost;  // null if not purchasable, otherwise the cost in tickets
+    private boolean winOnPickup = false;
+    private boolean winOnPurchase = false;
 
     /**
      * Constructs a new game object.
@@ -30,22 +31,9 @@ public class GameObject {
      * @param fixed       {@code true} if the object cannot be moved
      */
     public GameObject(String name, String description, boolean fixed) {
-        this(name, description, fixed, null);
-    }
-
-    /**
-     * Constructs a new game object with ticket cost.
-     *
-     * @param name        the unique name of the object
-     * @param description a description of the object
-     * @param fixed       {@code true} if the object cannot be moved
-     * @param ticketCost  the cost in tickets (null if not purchasable)
-     */
-    public GameObject(String name, String description, boolean fixed, Integer ticketCost) {
         this.name = name;
         this.description = description;
         this.fixed = fixed;
-        this.ticketCost = ticketCost;
     }
 
     /**
@@ -134,29 +122,37 @@ public class GameObject {
     }
 
     /**
-     * Returns the ticket cost of this object, or null if it's not purchasable.
+     * Checks if picking up this object should end the game.
      *
-     * @return the ticket cost, or null if not purchasable
+     * @return true if picking up this object ends the game, false otherwise
      */
-    public Integer getTicketCost() {
-        return ticketCost;
+    public boolean isWinOnPickup() {
+        return winOnPickup;
     }
+     /**
+      * Checks if purchasing this object should end the game.
+      *
+      * @return true if picking up this object ends the game, false otherwise
+      */
+     public boolean isWinOnPurchase() {
+         return winOnPurchase;
+     }
 
     /**
-     * Sets the ticket cost for this object.
+     * Sets whether picking up this object should end the game.
      *
-     * @param ticketCost the cost in tickets, or null if not purchasable
+     * @param winOnPickup true if picking up this object should end the game, false otherwise
      */
-    public void setTicketCost(Integer ticketCost) {
-        this.ticketCost = ticketCost;
+    public void setWinOnPickup(boolean winOnPickup) {
+        this.winOnPickup = winOnPickup;
     }
 
-    /**
-     * Checks if this object is purchasable (has a ticket cost).
-     *
-     * @return {@code true} if the object has a ticket cost, {@code false} otherwise
-     */
-    public boolean isPurchasable() {
-        return ticketCost != null && ticketCost > 0;
-    }
+     /**
+      * Sets whether picking up this object should end the game.
+      *
+      * @param winOnPurchase true if picking up this object should end the game, false otherwise
+      */
+     public void setWinOnPurchase(boolean winOnPurchase) {
+         this.winOnPurchase = winOnPurchase;
+     }
 }

@@ -1,5 +1,7 @@
 package domain;
 
+import application.GameEngine;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -21,7 +23,7 @@ public class Character extends GameObject {
     private final List<String> phrases;
     private final List<String> wanted;
     private int dialogueIndex;
-    private final Map<String, Integer> shopItems;  // Map of item name to ticket cost
+    private final Map<String, Map.Entry<String, Integer>> shopItems;  // Map of item name to cost sub key is Object required name and sub value is Object required quantity.
     /**
      * Constructs a new character.
      *
@@ -40,9 +42,9 @@ public class Character extends GameObject {
      * @param wanted        list of attributes this character wants
      * @param name	 		the name of the character
      * @param description	the description of the character
-     * @param shopItems     map of item names to ticket costs (null if not a shopkeeper)
+     * @param shopItems     map of item names to cost (format: "quantity objectName", null if not a shopkeeper)
      */
-    public Character(List<String> phrases, List<String> wanted, String name, String description, Map<String, Integer> shopItems) {
+    public Character(List<String> phrases, List<String> wanted, String name, String description, Map<String, Map.Entry<String, Integer>> shopItems) {
         
     	super(name, description, true);
     	
@@ -88,12 +90,42 @@ public class Character extends GameObject {
     }
 
     /**
-     * Returns the shop items this character sells (item name to ticket cost).
+     * Returns the shop items this character sells (item name to cost).
      *
-     * @return a map of item names to ticket costs
+     * @return a map of item name to cost: sub key is GameObject required name and sub value is GameObject required quantity.
      */
-    public Map<String, Integer> getShopItems() {
-        return this.shopItems;
+    public Map<String, Map.Entry<String, Integer>> getShopItems() {
+        return new HashMap<>(this.shopItems);
+    }
+
+    /**
+     * Returns the shop items this character sells (item GameObject to cost GameObject).
+     *
+     * @return a map of item GameObject to cost: sub key is GameObject required GameObject and sub value is GameObject required quantity.
+     */
+    public Map<GameObject, Map.Entry<GameObject, Integer>> getShopItemsObjects() {
+        final Map<GameObject, Map.Entry<GameObject, Integer>> toReturn = new HashMap<>();
+
+        for (Map.Entry<String, Map.Entry<String, Integer>> entry : this.shopItems.entrySet()) {
+            final GameObject toPurchaseObject = GameEngine.getInstance().getWorld().getObject(entry.getKey());
+
+            if (toPurchaseObject == null) {
+                System.err.println("ERROR: To purchase GameObject: " + entry.getKey() + " not found!");
+                continue;
+            }
+
+            final Map.Entry<String, Integer> value = entry.getValue();
+            final GameObject costObject = GameEngine.getInstance().getWorld().getObject(value.getKey());
+
+            if (costObject == null) {
+                System.err.println("ERROR: Cost GameObject: " + value.getKey() + " not found!");
+                continue;
+            }
+
+            toReturn.put(toPurchaseObject, Map.entry(costObject, value.getValue()));
+        }
+
+        return toReturn;
     }
 
     /**
@@ -106,13 +138,41 @@ public class Character extends GameObject {
     }
 
     /**
-     * Gets the ticket cost for a specific item from this character's shop.
+     * Gets the cost for a specific item from this character's shop.
      *
      * @param itemName the name of the item
-     * @return the ticket cost, or null if the item is not sold by this character
+     * @return the cost Map.Entry, (where key is GameObject needed and value is quantity of that object needed), or null if the item is not sold by this character
      */
-    public Integer getItemCost(String itemName) {
-        return shopItems.get(itemName);
+    public Map.Entry<GameObject, Integer> getItemCost(String itemName) {
+        final GameObject gameObject = GameEngine.getInstance().getWorld().getObject(itemName);
+
+        if (gameObject == null) {
+            System.err.println("ERROR: Cost GameObject: " + itemName + " not found!");
+            return null;
+        }
+
+        return this.getItemCost(gameObject);
     }
-    
+
+    /**
+     * Gets the cost for a specific item from this character's shop.
+     *
+     * @param gameObject the GameObject item
+     * @return the cost Map.Entry, (where key is GameObject needed and value is quantity of that object needed), or null if the item is not sold by this character
+     */
+    public Map.Entry<GameObject, Integer> getItemCost(GameObject gameObject) {
+        if (!this.shopItems.containsKey(gameObject.getName())) {
+            return null;
+        }
+
+        final Map.Entry<String, Integer> entry = this.shopItems.get(gameObject.getName());
+        final GameObject costObject = GameEngine.getInstance().getWorld().getObject(entry.getKey());
+
+        if (costObject == null) {
+            System.err.println("ERROR: Cost GameObject: " + entry.getKey() + " not found!");
+            return null;
+        }
+
+        return Map.entry(costObject, entry.getValue());
+    }
 }
