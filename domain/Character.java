@@ -44,7 +44,7 @@ public class Character extends GameObject {
      */
     public Character(List<String> phrases, List<String> wanted, String name, String description, Map<String, Integer> shopItems) {
         
-    	super(name, description, null, true);
+    	super(name, description, true);
     	
     	//init empty list if lists are empty
     	this.phrases = phrases != null ? phrases : new ArrayList<>();

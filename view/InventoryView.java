@@ -17,7 +17,7 @@ import java.util.List;
  * 
  */
 /**
- * 
+ * Displays the contents of the player's inventory.
  */
 public class InventoryView extends JPanel {
 

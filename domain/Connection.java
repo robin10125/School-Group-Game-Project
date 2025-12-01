@@ -30,7 +30,7 @@ public class Connection extends GameObject{
     		String label
     		){
         
-    	super(name, description, null, true);
+    	super(name, description, true);
     	
         this.destinationName = destinationName;
         this.label = label;
