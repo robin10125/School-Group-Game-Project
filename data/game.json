@@ -8,7 +8,7 @@
       "name": "Market Entrance Gate",
       "description": "The Entrance to the Market. Large stone archway with bright banners overhead. Talk to Bob who's at a small booth, and buy a pass to get 10 Tickets, a map and the ability to enter the Market.",
       "picture": "data/market_entrance.png",
-      "objects": ["Ticket", "Map"],
+      "objects": [],
       "characters": ["Bob"],
       "connections": [
         { "label": "up", "target": "Market Main Square", "description": "Enter the market through the archway to reach the main square." }
@@ -108,7 +108,7 @@
       "name": "Storage Barn",
       "description": "A large, slightly dusty wooden barn used by market staff to store inventory. There's many barrels for different vendors, but none of them are labelled. Barn is kinda messy like someone moved stuff around in a hurry. You walk deeper inside to look around, the door handle suddenly snaps off, falling to the floor and now you're stuck inside the storage barn. You must search the barn, find the items in the barrels or around them to find a way to repair or replace the broken handle and escape.",
       "picture": "data/storage_barn.png",
-      "objects": ["Broken Door Handle", "Replacement Handle", "Metal Lever", "Locked Storage Cabinet"],
+      "objects": ["Broken Door Handle", "Metal Lever", "Locked Storage Cabinet", "Storage Barrel 1", "Storage Barrel 2", "Storage Barrel 3"],
       "characters": [],
       "connections": [
         { "label": "up", "target": "Stage Plaza", "description": "Go up to the Stage Plaza (once you've fixed the door)." },
@@ -234,14 +234,14 @@
     },
     {
       "name": "Oil Can",
-      "description": "A can of lubricating oil. Perfect for unrusting locks. Costs 6 tickets at Hank's stand.",
+      "description": "A can of lubricating oil. Perfect for unrusting locks. Costs 4 tickets at Hank's stand.",
       "attributes": ["oil"],
       "canPickUp": true,
       "contains": []
     },
     {
       "name": "Small Wrench",
-      "description": "A small wrench useful for repairs. Costs 1 ticket at Hank's stand.",
+      "description": "A small wrench useful for repairs. Costs 3 tickets at Hank's stand.",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -255,7 +255,7 @@
     },
     {
       "name": "Repair Kit",
-      "description": "A complete repair kit with various tools. Costs 4 tickets at Hank's stand.",
+      "description": "A complete repair kit with various tools. Costs 6 tickets at Hank's stand.",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -307,7 +307,7 @@
       "description": "A donation chest containing 9 tickets. It's currently blocked by bees.",
       "attributes": [],
       "canPickUp": false,
-      "contains": ["Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket"]
+      "contains": {"Ticket": 9}
     },
     {
       "name": "Broken Door Handle",
@@ -336,6 +336,27 @@
       "attributes": ["locked"],
       "canPickUp": false,
       "contains": []
+    },
+    {
+      "name": "Storage Barrel 1",
+      "description": "A heavy wooden storage barrel. You might be able to lift it to see what's underneath.",
+      "attributes": ["barrel", "ticketSource"],
+      "canPickUp": false,
+      "contains": []
+    },
+    {
+      "name": "Storage Barrel 2",
+      "description": "A heavy wooden storage barrel. Maybe something's hidden beneath it.",
+      "attributes": ["barrel", "ticketSource"],
+      "canPickUp": false,
+      "contains": []
+    },
+    {
+      "name": "Storage Barrel 3",
+      "description": "A heavy wooden storage barrel. Worth a look underneath.",
+      "attributes": ["barrel", "ticketSource"],
+      "canPickUp": false,
+      "contains": ["Replacement Handle"]
     },
     {
       "name": "Golden Apple Trophy",
@@ -416,16 +437,16 @@
       "responses": [
         "Welcome to my hardware stand! Everything here costs tickets.",
         "I've got oil cans, wrenches, shears, and repair kits - all for tickets!",
-        "The oil can costs 6 tickets and is perfect for unrusting locks."
+        "The oil can costs 4 tickets and is perfect for unrusting locks."
       ],
       "wants": [],
       "gives": [],
       "location": "Tools and Hardware Stand",
       "shopItems": {
-        "Oil Can": {"item": "Ticket", "amount": 6},
-        "Small Wrench": {"item": "Ticket", "amount": 1},
+        "Oil Can": {"item": "Ticket", "amount": 4},
+        "Small Wrench": {"item": "Ticket", "amount": 3},
         "Garden Shears": {"item": "Ticket", "amount": 3},
-        "Repair Kit": {"item": "Ticket", "amount": 4}
+        "Repair Kit": {"item": "Ticket", "amount": 6}
       }
     },
     {
