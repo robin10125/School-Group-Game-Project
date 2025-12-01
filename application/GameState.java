@@ -20,7 +20,6 @@ public class GameState {
     private String currentLocationName;
     private final Inventory inventory;
     private final Map<String, Location> allLocations = new HashMap<>();
-    private int tickets = 0;
     private int turnsTaken = 0;
     private final int turnLimit;
     private boolean finished = false;
@@ -47,7 +46,7 @@ public class GameState {
         this.currentLocationName = startLocation.getName();
         this.turnLimit = turnLimit;
         this.lastOutput = startMessage;
-        this.inventory = new Inventory(this);
+        this.inventory = new Inventory();
 
         if (allLocations == null || allLocations.isEmpty()) {
             return;
@@ -190,23 +189,6 @@ public class GameState {
         return lastOutput;
     }
 
-     /**
-      * Returns the amount of tickets the player has.
-      *
-      * @return ticket amount
-      */
-    public int getTickets() {
-        return this.tickets;
-    }
-
-     /**
-      * Updates the player's ticket amount.
-      *
-      * @param tickets amount of tickets
-      */
-    public void setTickets(int tickets) {
-        this.tickets = tickets;
-    }
 
     /**
      * Updates the last output message.

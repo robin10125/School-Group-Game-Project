@@ -102,10 +102,17 @@ public class WorldFactory {
         	
         	// Convert characters from JSON to domain objects
         	for (JsonCharacter jsonChar : data.characters) {
-        		// Build shop items map from shopItems field (format: "itemName" -> "quantity objectName")
-        		Map<String, Map.Entry<String, Integer>> shopItems = new HashMap<>();
-        		if (jsonChar.shopItems != null) {
-                    shopItems.putAll(jsonChar.shopItems);
+        		// Build shop items map from shopItems field
+        		final Map<String, Map.Entry<String, Integer>> shopItems = new HashMap<>();
+
+        		if (jsonChar.shopItems != null && !jsonChar.shopItems.isEmpty()) {
+        		    for (Map.Entry<String, JsonShopCost> entry : jsonChar.shopItems.entrySet()) {
+        		        String itemName = entry.getKey();
+        		        JsonShopCost cost = entry.getValue();
+        		        if (cost != null && cost.key != null && cost.value != null) {
+        		            shopItems.put(itemName, Map.entry(cost.key, cost.value));
+        		        }
+        		    }
         		}
         		
         		final Character character = new Character(
@@ -426,7 +433,12 @@ public class WorldFactory {
         List<String> wants;
         List<String> gives;
         String location;
-        Map<String, Map.Entry<String, Integer>> shopItems;
+        Map<String, JsonShopCost> shopItems;  // optional - if null or empty, no shop
+    }
+    
+    private static class JsonShopCost {
+        String key;
+        Integer value;
     }
     
     private static class JsonConnection {
