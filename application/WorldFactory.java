@@ -28,6 +28,7 @@ public class WorldFactory {
     private final List<String> startingInventory = new ArrayList<>();
     private Integer turnLimit;
     private String startMessage;
+    private Integer ticketsRequiredToWin;
 
     /**
      * Loads world data from a file and constructs a World.
@@ -114,6 +115,14 @@ public class WorldFactory {
         			jsonLoc.isEnding
         		);
         		
+        		// Set location-specific flags
+        		if (jsonLoc.lockExits != null) {
+        			location.setLockExits(jsonLoc.lockExits);
+        		}
+        		if (jsonLoc.requiresDoorFixed != null) {
+        			location.setRequiresDoorFixed(jsonLoc.requiresDoorFixed);
+        		}
+        		
         		// Add objects to location
         		if (jsonLoc.objects != null) {
         			for (String objName : jsonLoc.objects) {
@@ -168,10 +177,19 @@ public class WorldFactory {
         		}
         	}
         	
-        	// Store starting location, turn limit, and start message
+        	// Store starting location, turn limit, start message, starting inventory, and tickets required
         	this.startLocationName = data.startingLocation;
         	this.turnLimit = data.turnLimit;
         	this.startMessage = data.startMessage != null ? data.startMessage : "";
+        	
+        	// Load starting inventory
+        	if (data.startingInventory != null) {
+        		this.startingInventory.clear();
+        		this.startingInventory.addAll(data.startingInventory);
+        	}
+        	
+        	// Load tickets required to win
+        	this.ticketsRequiredToWin = data.ticketsRequiredToWin;
         	
         	// Convert use rules
         	for (JsonUseRule jsonRule : data.useRules) {
@@ -329,12 +347,23 @@ public class WorldFactory {
     public String getStartMessage() {
         return startMessage;
     }
+
+    /**
+     * Returns the number of tickets required to win the game.
+     *
+     * @return tickets required to win, or null if not specified
+     */
+    public Integer getTicketsRequiredToWin() {
+        return ticketsRequiredToWin;
+    }
     
     // Inner classes for JSON parsing - match JSON structure exactly
     private static class JsonGameData {
         String startingLocation;
         Integer turnLimit;
         String startMessage;  // optional start message
+        List<String> startingInventory;  // optional starting inventory
+        Integer ticketsRequiredToWin;  // optional tickets required to win
         List<JsonLocation> locations;
         List<JsonGameObject> objects;
         List<JsonCharacter> characters;
@@ -350,6 +379,8 @@ public class WorldFactory {
         List<String> characters;
         List<JsonConnection> connections;
         boolean isEnding;
+        Boolean lockExits;
+        Boolean requiresDoorFixed;
     }
     
     private static class JsonGameObject {

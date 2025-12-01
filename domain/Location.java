@@ -21,6 +21,8 @@ public class Location {
     private String imagePath;
     private boolean starting;
     private boolean ending;
+    private boolean lockExits = false;
+    private boolean requiresDoorFixed = false;
     private List<GameObject> objects = new ArrayList<>();
     private List<Connection> connections = new ArrayList<>();
     private List<Character> characters = new ArrayList<>();
@@ -221,6 +223,42 @@ public class Location {
      */
     public void removeConnection(Connection connection) {
         connections.remove(connection);
+    }
+
+    /**
+     * Indicates whether exits from this location should be locked (prevented from leaving).
+     *
+     * @return {@code true} if exits are locked, {@code false} otherwise
+     */
+    public boolean isLockExits() {
+        return lockExits;
+    }
+
+    /**
+     * Sets whether exits from this location should be locked.
+     *
+     * @param lockExits {@code true} to lock exits, {@code false} otherwise
+     */
+    public void setLockExits(boolean lockExits) {
+        this.lockExits = lockExits;
+    }
+
+    /**
+     * Indicates whether this location requires a door to be fixed before exits are accessible.
+     *
+     * @return {@code true} if door must be fixed, {@code false} otherwise
+     */
+    public boolean isRequiresDoorFixed() {
+        return requiresDoorFixed;
+    }
+
+    /**
+     * Sets whether this location requires a door to be fixed.
+     *
+     * @param requiresDoorFixed {@code true} if door must be fixed, {@code false} otherwise
+     */
+    public void setRequiresDoorFixed(boolean requiresDoorFixed) {
+        this.requiresDoorFixed = requiresDoorFixed;
     }
     
     
