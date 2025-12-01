@@ -28,6 +28,7 @@ public class MainWindow extends JFrame {
     private MessagePanel messagePanel;
     private CommandPanel commandPanel;
     private TurnCounterView turnCounterView;
+    private MenuView menuView;
 
     /**
      * Constructs the main application window and initializes
@@ -53,6 +54,8 @@ public class MainWindow extends JFrame {
         messagePanel = new MessagePanel();
         commandPanel = new CommandPanel();
         turnCounterView = new TurnCounterView();
+        menuView = new MenuView();
+        this.setJMenuBar(menuView);
     }
 
     /**
@@ -121,12 +124,56 @@ public class MainWindow extends JFrame {
     }
 
     /**
-     * Returns the command panel, allowing the controller to attach
-     * event listeners.
+     * Returns the command panel, allowing the controller to attach event listeners.
      *
      * @return the CommandPanel instance
      */
     public CommandPanel getCommandPanel() {
         return commandPanel;
+    }
+    
+    /**
+     * Returns the location view, allowing the controller to attach event listeners
+     *
+     * @return the LocatioView instance
+     */
+    public LocationView getLocationView() {
+        return locationView;
+    }
+    
+    /**
+     * Returns the message panel, allowing the controller to attach event listeners.
+     *
+     * @return the MessagePanel instance
+     */
+    public MessagePanel getMesssagePanel() {
+        return messagePanel;
+    }
+    
+    /**
+     * Returns the inventory view, allowing the controller to attach event listeners.
+     *
+     * @return the InventoryView instance
+     */
+    public InventoryView getInventoryView() {
+        return inventoryView;
+    }
+    
+    /**
+     * Returns the turn counter view, allowing the controller to attach event listeners.
+     *
+     * @return the TurnCounterView instance
+     */
+    public TurnCounterView getTurnCounterView() {
+        return turnCounterView;
+    }
+    
+    /**
+     * Returns the menu view, allowing the controller to attach event listeners.
+     *
+     * @return the MenuView instance
+     */
+    public MenuView getMenuView() {
+        return menuView;
     }
 }

@@ -63,11 +63,19 @@ public class InventoryView extends JPanel {
     }
 
     /**
-     * Returns the currently selected item name, or null if no selection exists.
+     * Returns the currently selected item name, or null if no selection exists
      *
      * @return the selected item name, or null
      */
     public String getSelectedItemName() {
         return itemList.getSelectedValue();
+    }
+    
+    /**
+     * Returns the JList component, used by Controller to attach mouse listeners
+     * @return the JList of items
+     */
+    public JList<String> getItemList() {
+        return itemList;
     }
 }
