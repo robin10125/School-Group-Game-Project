@@ -100,8 +100,8 @@ public class LogicTester {
         System.out.println("Test 3: Use Rules (Unlocking)...");
 
         // Setup Objects
-        GameObject key = new GameObject("Key", "Shiny", null, false);
-        GameObject door = new GameObject("Door", "Locked", null, true);
+        GameObject key = new GameObject("Key", "Shiny", false);
+        GameObject door = new GameObject("Door", "Locked", true);
         
         // Setup Location
         Location room = new Location("Room", "Desc", null, true, false);
@@ -157,8 +157,8 @@ public class LogicTester {
         cell.addConnection(exit);
 
         // 2. SETUP: The Objects
-        GameObject key = new GameObject("Brass Key", "Shiny.", null, false);
-        GameObject door = new GameObject("Cell Door", "Locked.", null, true);
+        GameObject key = new GameObject("Brass Key", "Shiny.", false);
+        GameObject door = new GameObject("Cell Door", "Locked.", true);
         
         // 3. SETUP: The Rule
         // This update instruction says: "Find connection labeled 'North' and set locked = false"

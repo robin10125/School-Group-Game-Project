@@ -60,7 +60,6 @@ public class WorldFactory {
         		final GameObject gameObject = new GameObject(
         			jsonGameObject.name,
         			jsonGameObject.description,
-        			jsonGameObject.picture,
         			!jsonGameObject.canPickUp // fixed = !canPickUp
         		);
         		
@@ -386,7 +385,6 @@ public class WorldFactory {
     private static class JsonGameObject {
         String name;
         String description;
-        String picture;  // optional image path
         List<String> attributes;
         boolean canPickUp;
         List<String> contains;

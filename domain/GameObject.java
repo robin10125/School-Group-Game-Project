@@ -11,13 +11,12 @@ import java.util.List;
  * 
  */
  /**  
- * GameObjects implements objects taht can be placed in locations, carried in inventories, or
+ * GameObjects implements objects that can be placed in locations, carried in inventories, or
  * contained inside other game objects.
  */
 public class GameObject {
     private final String name;
     private final String description;
-    private final String imagePath;
     private final List<String> attributes = new ArrayList<>();
     private final List<GameObject> contained = new ArrayList<>();
     private final boolean fixed;
@@ -30,10 +29,9 @@ public class GameObject {
      * @param imagePath   a path to an image of the object
      * @param fixed       {@code true} if the object cannot be moved
      */
-    public GameObject(String name, String description, String imagePath, boolean fixed) {
+    public GameObject(String name, String description, boolean fixed) {
         this.name = name;
         this.description = description;
-        this.imagePath = imagePath;
         this.fixed = fixed;
     }
 
@@ -53,15 +51,6 @@ public class GameObject {
      */
     public String getDescription() {
         return description;
-    }
-
-    /**
-     * Returns the image path for this game object.
-     *
-     * @return the image path, or {@code null} if none
-     */
-    public String getImagePath() {
-        return imagePath;
     }
 
     /**
