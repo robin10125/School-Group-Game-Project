@@ -21,6 +21,7 @@ public class GameObject {
     private final List<String> attributes = new ArrayList<>();
     private final List<GameObject> contained = new ArrayList<>();
     private final boolean fixed;
+    private Integer ticketCost;  // null if not purchasable, otherwise the cost in tickets
 
     /**
      * Constructs a new game object.
@@ -31,10 +32,24 @@ public class GameObject {
      * @param fixed       {@code true} if the object cannot be moved
      */
     public GameObject(String name, String description, String imagePath, boolean fixed) {
+        this(name, description, imagePath, fixed, null);
+    }
+
+    /**
+     * Constructs a new game object with ticket cost.
+     *
+     * @param name        the unique name of the object
+     * @param description a description of the object
+     * @param imagePath   a path to an image of the object
+     * @param fixed       {@code true} if the object cannot be moved
+     * @param ticketCost  the cost in tickets (null if not purchasable)
+     */
+    public GameObject(String name, String description, String imagePath, boolean fixed, Integer ticketCost) {
         this.name = name;
         this.description = description;
         this.imagePath = imagePath;
         this.fixed = fixed;
+        this.ticketCost = ticketCost;
     }
 
     /**
@@ -129,5 +144,32 @@ public class GameObject {
      */
     public boolean isPickable() {
         return !fixed;
+    }
+
+    /**
+     * Returns the ticket cost of this object, or null if it's not purchasable.
+     *
+     * @return the ticket cost, or null if not purchasable
+     */
+    public Integer getTicketCost() {
+        return ticketCost;
+    }
+
+    /**
+     * Sets the ticket cost for this object.
+     *
+     * @param ticketCost the cost in tickets, or null if not purchasable
+     */
+    public void setTicketCost(Integer ticketCost) {
+        this.ticketCost = ticketCost;
+    }
+
+    /**
+     * Checks if this object is purchasable (has a ticket cost).
+     *
+     * @return {@code true} if the object has a ticket cost, {@code false} otherwise
+     */
+    public boolean isPurchasable() {
+        return ticketCost != null && ticketCost > 0;
     }
 }

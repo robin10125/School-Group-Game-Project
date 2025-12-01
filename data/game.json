@@ -442,7 +442,13 @@
       ],
       "wants": [],
       "gives": [],
-      "location": "Tools and Hardware Stand"
+      "location": "Tools and Hardware Stand",
+      "shopItems": {
+        "Oil Can": 6,
+        "Small Wrench": 1,
+        "Garden Shears": 3,
+        "Repair Kit": 4
+      }
     },
     {
       "name": "Sophie the Sweetmaker",
@@ -454,7 +460,13 @@
       ],
       "wants": [],
       "gives": [],
-      "location": "Candy Land"
+      "location": "Candy Land",
+      "shopItems": {
+        "Candy Apple": 3,
+        "Caramel Syrup Bottle": 2,
+        "Chocolate Bars": 2,
+        "Lollipops": 3
+      }
     },
     {
       "name": "Mara",

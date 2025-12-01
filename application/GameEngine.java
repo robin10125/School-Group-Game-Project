@@ -3,6 +3,7 @@ package application;
 import domain.*;
 import domain.Character;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -16,22 +17,27 @@ import java.util.List;
  * [class description]
  */
 public class GameEngine {
+    private static GameEngine instance = null;
 
     private final World world;
     private final GameState state;
     private final List<UseRule> useRules;
     private final List<GiveRule> giveRules;
-    
+    private final Integer ticketsRequiredToWin;
+
     /**
      * Constructs a GameEngine using data loaded from a file.
      *
      * @param dataPath path to the world data file
      */
     public GameEngine(String dataPath) {
+        instance = this;
+
         WorldFactory factory = new WorldFactory();
         this.world = factory.buildFromFile(dataPath);
         this.useRules = factory.getUseRules();
         this.giveRules = factory.getGiveRules();
+        this.ticketsRequiredToWin = factory.getTicketsRequiredToWin();
         this.state = new GameState(
                 world.getLocation(factory.getStartLocationName()),
                 factory.getStartingInventory(),
@@ -50,12 +56,19 @@ public class GameEngine {
      * @param state     The pre-configured game state
      */
     public GameEngine(World world, List<UseRule> useRules, List<GiveRule> giveRules, GameState state) {
+        instance = this;
+
         this.world = world;
         this.useRules = useRules;
         this.giveRules = giveRules;
         this.state = state;
+        this.ticketsRequiredToWin = 40;  // Example for test cases.
     }
-    
+
+    public static GameEngine getInstance() {
+        return instance;
+    }
+
     private CommandResult checkEnd(CommandResult result) {
     	
     	if (state.hasTurnLimitReached() && !result.isGameFinished()) {
@@ -83,9 +96,23 @@ public class GameEngine {
         Location newLocation = connection.getDestination();
         state.setCurrentLocation(newLocation);
         if (newLocation.isEnding()) {
-        	String endMessage = newLocation.getDescription();
-        	state.finish(true, endMessage);
-        	return new CommandResult(true, endMessage, true, true, true);
+        	// Check win condition based on tickets
+        	int playerTickets = state.getTickets();
+        	boolean won = false;
+        	
+        	String endMessage;
+
+        	if (ticketsRequiredToWin != null && playerTickets >= ticketsRequiredToWin) {
+                won = true;
+
+        		endMessage = "Congratulations! You have " + playerTickets + " tickets, which is enough to win! " + newLocation.getDescription();
+        	} else {
+        		int needed = ticketsRequiredToWin != null ? ticketsRequiredToWin : 0;
+        		endMessage = "GAME OVER: You only have " + playerTickets + " tickets, but you need at least " + needed + " to win. " + newLocation.getDescription();
+        	}
+        	
+        	state.finish(won, endMessage);
+        	return new CommandResult(won, endMessage, true, true, won);
         }
         
         CommandResult success = new CommandResult(
@@ -256,6 +283,55 @@ public class GameEngine {
     	state.getInventory().add(obj);
     	
     	return checkEnd(new CommandResult(true, "You pick up " + obj.getName(), false, true));
+    }
+
+    /**
+     * Buys an item from a character's shop using tickets.
+     *
+     * @param itemName the name of the item to buy
+     * @param seller   the character selling the item
+     * @return result summary
+     */
+    public CommandResult buy(String itemName, Character seller) {
+        state.incrementTurns();
+
+        // Check if character is a shopkeeper
+        if (!seller.isShopkeeper()) {
+            return checkEnd(new CommandResult(false, seller.getName() + " doesn't sell anything.", false, false));
+        }
+
+        // Check if character is in current location
+        if (!state.getCurrentLocation().getCharacters().contains(seller)) {
+            return checkEnd(new CommandResult(false, seller.getName() + " is not here.", false, false));
+        }
+
+        // Get the cost from the shop
+        Integer cost = seller.getItemCost(itemName);
+        if (cost == null) {
+            return checkEnd(new CommandResult(false, seller.getName() + " doesn't sell " + itemName + ".", false, false));
+        }
+
+        // Check if player has enough tickets
+        int playerTickets = state.getTickets();
+
+        if (playerTickets < cost) {
+            return checkEnd(new CommandResult(false, "You don't have enough tickets. " + itemName + " costs " + cost + " tickets, but you only have " + playerTickets + ".", false, false));
+        }
+
+        // Find the item in the world
+        final GameObject item = world.getObject(itemName);
+
+        if (item == null) {
+            return checkEnd(new CommandResult(false, "Item " + itemName + " not found in the world.", false, false));
+        }
+
+        // Remove tickets equal to the cost
+        state.setTickets(state.getTickets() - cost);
+
+        // Add item to inventory
+        state.getInventory().add(item);
+
+        return checkEnd(new CommandResult(true, "You bought " + itemName + " for " + cost + " tickets from " + seller.getName() + ".", false, true));
     }
 
     /**
