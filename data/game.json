@@ -8,7 +8,7 @@
     {
       "name": "Market Entrance Gate",
       "description": "The Entrance to the Market. Large stone archway with bright banners overhead. Talk to Bob who's at a small booth, and buy a pass to get 10 Tickets, a map and the ability to enter the Market.",
-      "picture": "market_entrance.jpg",
+      "picture": "market_entrance.png",
       "objects": ["10 Tickets", "Map"],
       "characters": ["Bob"],
       "connections": [
@@ -19,7 +19,7 @@
     {
       "name": "Market Main Square",
       "description": "An open plaza considered the heart of the Market with a central stone fountain. There is a lost child looking for his mother. She last saw her mom in the Dairy and Livestock Corner, and asks you to bring her to her mom. The mom will reward you with 5 tickets for the lost child.",
-      "picture": "market_main_square.jpg",
+      "picture": "market_main_square.png",
       "objects": [],
       "characters": ["Lost Child"],
       "connections": [
@@ -32,7 +32,7 @@
     {
       "name": "Fresh Produce Row",
       "description": "Stalls with carrots, apple, berries, peppers. Farmers greet you warmly.",
-      "picture": "fresh_produce_row.jpg",
+      "picture": "fresh_produce_row.png",
       "objects": ["Crate of Carrots", "Crate of Apples", "Crate of Berries", "Crate of Peppers"],
       "characters": [],
       "connections": [
@@ -44,7 +44,7 @@
     {
       "name": "Dairy and Livestock Corner",
       "description": "Goats, sheep and cows are found here. Fresh milk jugs found around. Gus the Rancher is struggling with a broken milking machine. He claims he can fix it if you find a Rope Coil. Gus will say he last saw it in the Fresh Produce Row. You must find the Rope Coil (it's under peppers crate in Location 3), pick it up and give it to him to progress to the next area. He rewards you with 6 more tickets.",
-      "picture": "dairy_livestock_corner.jpg",
+      "picture": "dairy_livestock_corner.png",
       "objects": ["Broken Milking Machine", "Milk Jugs"],
       "characters": ["Gus the Rancher", "Child's Mother"],
       "connections": [
@@ -56,7 +56,7 @@
     {
       "name": "Arts and Crafts Lane",
       "description": "Colorful lane of artisan tents selling pots, candles, wood carvings and cloth goods. You talk to Juniper and she claims she has stuff that's locked behind a shed behind her but the lock's all rusted, she wants you to go to the Tools area, buy some oil, come back and unrust the lock. Once you unlock the Shed. She gives you 10 tickets and a key you don't know what the use is for.",
-      "picture": "arts_crafts_lane.jpg",
+      "picture": "arts_crafts_lane.png",
       "objects": ["Handmade Pottery", "Baskets", "Candles", "Rusted Shed Lock"],
       "characters": ["Juniper"],
       "connections": [
@@ -69,7 +69,7 @@
     {
       "name": "Tools and Hardware Stand",
       "description": "Metal-roofed booth run by older vendor named Hank. Tools hang from wooden racks. Hank only accepts tickets as payment.",
-      "picture": "tools_hardware_stand.jpg",
+      "picture": "tools_hardware_stand.png",
       "objects": ["Oil Can", "Small Wrench", "Garden Shears", "Repair Kit"],
       "characters": ["Hank"],
       "connections": [
@@ -81,7 +81,7 @@
     {
       "name": "Candy Land",
       "description": "Colorful stands packed with sweets, smoothies and more. Sophie the Sweetmaker works there and she sells sweets.",
-      "picture": "candy_land.jpg",
+      "picture": "candy_land.png",
       "objects": ["Candy Apple", "Caramel Syrup Bottle", "Lollipops", "Chocolate Bars"],
       "characters": ["Sophie the Sweetmaker"],
       "connections": [
@@ -94,7 +94,7 @@
     {
       "name": "Picnic Grove",
       "description": "Peaceful shaded park with wooden picnic tables and tall trees. Distressed woman named Mara, she's explaining that her Honeycomb Basket attracted bees that swarmed and blocked access to the Donation Chest behind the trees. She wants you to help lure the bees away by dropping something sweet on the beehive cluster. (Something from Sweets Lands)",
-      "picture": "picnic_grove.jpg",
+      "picture": "picnic_grove.png",
       "objects": ["Bee Cluster", "Donation Chest"],
       "characters": ["Mara"],
       "connections": [
@@ -108,7 +108,7 @@
     {
       "name": "Storage Barn",
       "description": "A large, slightly dusty wooden barn used by market staff to store inventory. There's many barrels for different vendors, but none of them are labelled. Barn is kinda messy like someone moved stuff around in a hurry. You walk deeper inside to look around, the door handle suddenly snaps off, falling to the floor and now you're stuck inside the storage barn. You must search the barn, find the items in the barrels or around them to find a way to repair or replace the broken handle and escape.",
-      "picture": "storage_barn.jpg",
+      "picture": "storage_barn.png",
       "objects": ["Broken Door Handle", "Replacement Handle", "Metal Lever", "Locked Storage Cabinet"],
       "characters": [],
       "connections": [
@@ -122,7 +122,7 @@
     {
       "name": "Stage Plaza",
       "description": "Colorful festival stage for Boqueria Ticket Contest - A competition to see who can earn the most tickets through helping vendors, solving market tasks, and shopping smart. Once you enter, you are unable to leave. The way to have the most tickets is by completing all tasks. To win, you must have at least 40 tickets. Kyle will have 39 tickets. If you win, you gain the Golden Apple Trophy and a \"WIN\" screen will pop up. If you lose, a \"LOSE\" screen will pop up.",
-      "picture": "stage_plaza.jpg",
+      "picture": "stage_plaza.png",
       "objects": ["Golden Apple Trophy"],
       "characters": [],
       "connections": [
