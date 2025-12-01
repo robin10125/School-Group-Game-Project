@@ -136,7 +136,6 @@
     {
       "name": "Ticket",
       "description": "Market tickets - the currency of the Grand Boqueria Market. Use these to purchase items and participate in the contest.",
-      "picture": "tickets.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -144,7 +143,6 @@
     {
       "name": "Map",
       "description": "A detailed map of the Grand Boqueria Market showing all locations and vendor stalls.",
-      "picture": "map.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -152,7 +150,6 @@
     {
       "name": "Crate of Carrots",
       "description": "A wooden crate filled with fresh, crisp carrots. Costs 3 tickets.",
-      "picture": "carrot_crate.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -160,7 +157,6 @@
     {
       "name": "Crate of Apples",
       "description": "A wooden crate filled with red, juicy apples. Costs 3 tickets.",
-      "picture": "apple_crate.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -168,7 +164,6 @@
     {
       "name": "Crate of Berries",
       "description": "A wooden crate filled with fresh berries. Costs 3 tickets.",
-      "picture": "berry_crate.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -176,7 +171,6 @@
     {
       "name": "Crate of Peppers",
       "description": "A wooden crate filled with colorful peppers. Costs 3 tickets. The Rope Coil is hidden underneath this crate.",
-      "picture": "pepper_crate.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": ["Rope Coil"]
@@ -184,7 +178,6 @@
     {
       "name": "Rope Coil",
       "description": "A sturdy coil of rope. Gus the Rancher needs this to fix his broken milking machine.",
-      "picture": "rope_coil.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -192,7 +185,6 @@
     {
       "name": "Broken Milking Machine",
       "description": "A broken milking machine that needs a rope coil to be fixed. It's currently non-functional.",
-      "picture": "broken_milking_machine.jpg",
       "attributes": ["broken"],
       "canPickUp": false,
       "contains": []
@@ -200,7 +192,6 @@
     {
       "name": "Milk Jugs",
       "description": "Fresh milk jugs from the dairy. Costs 3 tickets.",
-      "picture": "milk_jugs.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -208,7 +199,6 @@
     {
       "name": "Handmade Pottery",
       "description": "Beautiful handmade pottery crafted by local artisans. Costs 5 tickets.",
-      "picture": "pottery.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -216,7 +206,6 @@
     {
       "name": "Baskets",
       "description": "Woven baskets made by skilled craftspeople. Costs 3 tickets.",
-      "picture": "baskets.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -224,7 +213,6 @@
     {
       "name": "Candles",
       "description": "Handcrafted candles with pleasant scents. Costs 3 tickets.",
-      "picture": "candles.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -232,7 +220,6 @@
     {
       "name": "Rusted Shed Lock",
       "description": "A heavily rusted lock on Juniper's shed. It needs oil to be unrusted and unlocked.",
-      "picture": "rusted_lock.jpg",
       "attributes": ["rusted"],
       "canPickUp": false,
       "contains": []
@@ -240,7 +227,6 @@
     {
       "name": "Oil Can",
       "description": "A can of lubricating oil. Perfect for unrusting locks. Costs 6 tickets at Hank's stand.",
-      "picture": "oil_can.jpg",
       "attributes": ["oil"],
       "canPickUp": true,
       "contains": []
@@ -248,7 +234,6 @@
     {
       "name": "Small Wrench",
       "description": "A small wrench useful for repairs. Costs 1 ticket at Hank's stand.",
-      "picture": "wrench.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -256,7 +241,6 @@
     {
       "name": "Garden Shears",
       "description": "Sharp garden shears for cutting. Costs 3 tickets at Hank's stand.",
-      "picture": "garden_shears.jpg",
       "attributes": ["sharp"],
       "canPickUp": true,
       "contains": []
@@ -264,7 +248,6 @@
     {
       "name": "Repair Kit",
       "description": "A complete repair kit with various tools. Costs 4 tickets at Hank's stand.",
-      "picture": "repair_kit.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -272,7 +255,6 @@
     {
       "name": "Key",
       "description": "A mysterious key given by Juniper. You're not sure what it's for, but it might be useful somewhere.",
-      "picture": "key.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -280,7 +262,6 @@
     {
       "name": "Candy Apple",
       "description": "A delicious candy-coated apple. Costs 3 tickets. Sweet enough to attract bees.",
-      "picture": "candy_apple.jpg",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": []
@@ -288,7 +269,6 @@
     {
       "name": "Caramel Syrup Bottle",
       "description": "A bottle of sweet caramel syrup. Costs 2 tickets. Very sweet and sticky.",
-      "picture": "caramel_syrup.jpg",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": []
@@ -296,7 +276,6 @@
     {
       "name": "Lollipops",
       "description": "Colorful lollipops in various flavors. Costs vary. Sweet treats.",
-      "picture": "lollipops.jpg",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": []
@@ -304,7 +283,6 @@
     {
       "name": "Chocolate Bars",
       "description": "Rich chocolate bars. Costs 2 tickets. Sweet and delicious.",
-      "picture": "chocolate_bars.jpg",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": []
@@ -312,7 +290,6 @@
     {
       "name": "Bee Cluster",
       "description": "A large cluster of bees blocking access to the donation chest. They're attracted to sweet things.",
-      "picture": "bee_cluster.jpg",
       "attributes": [],
       "canPickUp": false,
       "contains": []
@@ -320,7 +297,6 @@
     {
       "name": "Donation Chest",
       "description": "A donation chest containing 9 tickets. It's currently blocked by bees.",
-      "picture": "donation_chest.jpg",
       "attributes": [],
       "canPickUp": false,
       "contains": ["Ticket"]
@@ -328,7 +304,6 @@
     {
       "name": "Broken Door Handle",
       "description": "A broken door handle that snapped off. You need to replace it to escape the storage barn.",
-      "picture": "broken_handle.jpg",
       "attributes": ["broken"],
       "canPickUp": false,
       "contains": []
@@ -336,7 +311,6 @@
     {
       "name": "Replacement Handle",
       "description": "A replacement door handle that can fix the broken one in the storage barn.",
-      "picture": "replacement_handle.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -344,7 +318,6 @@
     {
       "name": "Metal Lever",
       "description": "A metal lever that might be useful for repairs or opening things.",
-      "picture": "metal_lever.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
@@ -352,7 +325,6 @@
     {
       "name": "Locked Storage Cabinet",
       "description": "A locked storage cabinet. It requires a key to open.",
-      "picture": "locked_cabinet.jpg",
       "attributes": ["locked"],
       "canPickUp": false,
       "contains": []
@@ -360,7 +332,6 @@
     {
       "name": "Golden Apple Trophy",
       "description": "The legendary Golden Apple Trophy! The ultimate prize for winning the Grand Boqueria Market contest.",
-      "picture": "golden_apple_trophy.jpg",
       "attributes": [],
       "canPickUp": true,
       "contains": []
