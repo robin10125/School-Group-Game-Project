@@ -8,7 +8,7 @@
       "name": "Market Entrance Gate",
       "description": "The Entrance to the Market. Large stone archway with bright banners overhead. Talk to Bob who's at a small booth, and buy a pass to get 10 Tickets, a map and the ability to enter the Market.",
       "picture": "market_entrance.jpg",
-      "objects": ["10 Tickets", "Map"],
+      "objects": ["Ticket", "Map"],
       "characters": ["Bob"],
       "connections": [
         { "label": "up", "target": "Market Main Square", "description": "Enter the market through the archway to reach the main square." }
@@ -134,8 +134,8 @@
   ],
   "objects": [
     {
-      "name": "10 Tickets",
-      "description": "Ten market tickets - the currency of the Grand Boqueria Market. Use these to purchase items and participate in the contest.",
+      "name": "Ticket",
+      "description": "Market tickets - the currency of the Grand Boqueria Market. Use these to purchase items and participate in the contest.",
       "picture": "tickets.jpg",
       "attributes": [],
       "canPickUp": true,
@@ -278,38 +278,6 @@
       "contains": []
     },
     {
-      "name": "6 Tickets",
-      "description": "Six market tickets - currency for the Grand Boqueria Market.",
-      "picture": "tickets.jpg",
-      "attributes": [],
-      "canPickUp": true,
-      "contains": []
-    },
-    {
-      "name": "5 Tickets",
-      "description": "Five market tickets - currency for the Grand Boqueria Market.",
-      "picture": "tickets.jpg",
-      "attributes": [],
-      "canPickUp": true,
-      "contains": []
-    },
-    {
-      "name": "10 Tickets",
-      "description": "Ten market tickets - currency for the Grand Boqueria Market.",
-      "picture": "tickets.jpg",
-      "attributes": [],
-      "canPickUp": true,
-      "contains": []
-    },
-    {
-      "name": "9 Tickets",
-      "description": "Nine market tickets - currency for the Grand Boqueria Market.",
-      "picture": "tickets.jpg",
-      "attributes": [],
-      "canPickUp": true,
-      "contains": []
-    },
-    {
       "name": "Candy Apple",
       "description": "A delicious candy-coated apple. Costs 3 tickets. Sweet enough to attract bees.",
       "picture": "candy_apple.jpg",
@@ -355,7 +323,7 @@
       "picture": "donation_chest.jpg",
       "attributes": [],
       "canPickUp": false,
-      "contains": ["9 Tickets"]
+      "contains": ["Ticket"]
     },
     {
       "name": "Broken Door Handle",
@@ -390,14 +358,6 @@
       "contains": []
     },
     {
-      "name": "4 Tickets",
-      "description": "A stash of extra tickets found in the storage cabinet.",
-      "picture": "tickets.jpg",
-      "attributes": [],
-      "canPickUp": true,
-      "contains": []
-    },
-    {
       "name": "Golden Apple Trophy",
       "description": "The legendary Golden Apple Trophy! The ultimate prize for winning the Grand Boqueria Market contest.",
       "picture": "golden_apple_trophy.jpg",
@@ -416,7 +376,7 @@
         "Good luck in the contest! You'll need at least 40 tickets to win."
       ],
       "wants": [],
-      "gives": ["10 Tickets", "Map"],
+      "gives": ["Ticket", "Map"],
       "location": "Market Entrance Gate"
     },
     {
@@ -440,7 +400,7 @@
         "If you find the rope coil and bring it to me, I'll reward you with 6 tickets!"
       ],
       "wants": ["Rope Coil"],
-      "gives": ["6 Tickets"],
+      "gives": ["Ticket"],
       "location": "Dairy and Livestock Corner"
     },
     {
@@ -451,7 +411,7 @@
         "Thank you for bringing her back!"
       ],
       "wants": ["Lost Child"],
-      "gives": ["5 Tickets"],
+      "gives": ["Ticket"],
       "location": "Dairy and Livestock Corner"
     },
     {
@@ -463,7 +423,7 @@
         "Hank at the Tools and Hardware Stand sells oil cans."
       ],
       "wants": ["Oil Can"],
-      "gives": ["10 Tickets", "Key"],
+      "gives": ["Ticket", "Key"],
       "location": "Arts and Crafts Lane"
     },
     {
@@ -478,10 +438,10 @@
       "gives": [],
       "location": "Tools and Hardware Stand",
       "shopItems": {
-        "Oil Can": 6,
-        "Small Wrench": 1,
-        "Garden Shears": 3,
-        "Repair Kit": 4
+        "Oil Can": {"item": "Ticket", "amount": 6},
+        "Small Wrench": {"item": "Ticket", "amount": 1},
+        "Garden Shears": {"item": "Ticket", "amount": 3},
+        "Repair Kit": {"item": "Ticket", "amount": 4}
       }
     },
     {
@@ -496,10 +456,10 @@
       "gives": [],
       "location": "Candy Land",
       "shopItems": {
-        "Candy Apple": 3,
-        "Caramel Syrup Bottle": 2,
-        "Chocolate Bars": 2,
-        "Lollipops": 3
+        "Candy Apple": {"item": "Ticket", "amount": 3},
+        "Caramel Syrup Bottle": {"item": "Ticket", "amount": 2},
+        "Chocolate Bars": {"item": "Ticket", "amount": 2},
+        "Lollipops": {"item": "Ticket", "amount": 3}
       }
     },
     {
@@ -550,36 +510,36 @@
       "object": "Key",
       "with": "Locked Storage Cabinet",
       "text": "You unlock the cabinet and find a stash of extra tickets.",
-      "produces": ["Some Tickets"]
+      "produces": ["Ticket"]
     }
   ],
   "giveRules": [
     {
       "character": "Bob",
-      "object": "10 Tickets",
+      "object": "Ticket",
       "text": "Bob greets you warmly. 'Welcome to the Grand Boqueria Market! Here's your pass - it includes 10 tickets and a map to help you navigate. Good luck in the contest!' He hands you 10 tickets and a map.",
-      "givesToPlayer": ["10 Tickets", "Map"],
+      "givesToPlayer": {"Ticket": 10, "Map": 1},
       "gameEnding": false
     },
     {
       "character": "Child's Mother",
       "object": "Lost Child",
       "text": "You bring the lost child to her mother. The mother is overjoyed! 'Thank you so much for bringing my daughter back!' she exclaims. 'Here are 5 tickets as a reward!'",
-      "givesToPlayer": ["5 Tickets"],
+      "givesToPlayer": {"Ticket": 5},
       "gameEnding": false
     },
     {
       "character": "Gus the Rancher",
       "object": "Rope Coil",
       "text": "Gus takes the rope coil with a big smile. 'Perfect! This is exactly what I needed!' He quickly fixes the milking machine. 'Here are 6 tickets as promised. Thank you for your help!'",
-      "givesToPlayer": ["6 Tickets"],
+      "givesToPlayer": {"Ticket": 6},
       "gameEnding": false
     },
     {
       "character": "Juniper",
       "object": "Oil Can",
       "text": "Juniper watches as you use the oil to unlock the shed. 'Wonderful! The shed is open now!' she exclaims. 'Here are 10 tickets and a special key - I'm not sure what it's for, but it might be useful!' She hands you 10 tickets and a mysterious key.",
-      "givesToPlayer": ["10 Tickets", "Key"],
+      "givesToPlayer": {"Ticket": 10, "Key": 1},
       "gameEnding": false
     }
   ]

@@ -1,7 +1,7 @@
 package domain;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * File: GetRule.java
@@ -19,7 +19,7 @@ public class GiveRule {
     private Selector offeredSelector;
     private String narration;
     private boolean endGame;
-    private List<GameObject> reward = new ArrayList<>();
+    private Map<GameObject, Integer> rewards = new HashMap<>(); // Map of reward objects to quantities
 
     /**
      * Constructs a new get rule.
@@ -27,21 +27,21 @@ public class GiveRule {
      * @param characterName   the name of the character the rule applies to
      * @param offeredSelector selector describing the offered object
      * @param narration       narration to display when the rule fires
-     * @param reward          list of reward objects granted to the player
+     * @param rewards         map of reward objects to quantities granted to the player
      */
     public GiveRule(
     		String characterName, 
     		Selector offeredSelector,
             String narration, 
             boolean endGame, 
-            List<GameObject> reward
+            Map<GameObject, Integer> rewards
             ) {
         this.characterName = characterName;
         this.offeredSelector = offeredSelector;
         this.narration = narration;
         this.endGame = endGame;
-        if (reward != null) {
-            this.reward.addAll(reward);
+        if (rewards != null) {
+            this.rewards.putAll(rewards);
         }
     }
 
@@ -83,12 +83,12 @@ public class GiveRule {
 
 
     /**
-     * Returns the list of reward objects granted when this rule fires.
+     * Returns the map of reward objects to quantities granted when this rule fires.
      *
-     * @return a list of reward objects
+     * @return a map of reward objects to quantities
      */
-    public List<GameObject> getRewards() {
-        return new ArrayList<>(reward);
+    public Map<GameObject, Integer> getRewards() {
+        return new HashMap<>(rewards);
     }
 
     /**

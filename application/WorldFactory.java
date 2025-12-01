@@ -109,8 +109,8 @@ public class WorldFactory {
         		    for (Map.Entry<String, JsonShopCost> entry : jsonChar.shopItems.entrySet()) {
         		        String itemName = entry.getKey();
         		        JsonShopCost cost = entry.getValue();
-        		        if (cost != null && cost.key != null && cost.value != null) {
-        		            shopItems.put(itemName, Map.entry(cost.key, cost.value));
+        		        if (cost != null && cost.item != null && cost.amount != null) {
+        		            shopItems.put(itemName, Map.entry(cost.item, cost.amount));
         		        }
         		    }
         		}
@@ -306,17 +306,22 @@ public class WorldFactory {
         			offeredSelector = new AttributeSelector("__ANY__");
         		}
         		
-        		// Convert givesToPlayer to objects
-        		final List<GameObject> rewards = new ArrayList<>();
+        		// Convert givesToPlayer to objects with quantities
+        		final Map<GameObject, Integer> rewards = new HashMap<>();
 
         		if (jsonRule.givesToPlayer != null) {
-        			for (String objName : jsonRule.givesToPlayer) {
-        				final GameObject obj = objectMap.get(objName);
+					final Map<String, Integer> rewardsMap = jsonRule.givesToPlayer;
 
-        				if (obj != null) {
-        					rewards.add(obj);
-        				}
-        			}
+					for (Map.Entry<String, Integer> entry : rewardsMap.entrySet()) {
+						final GameObject gameObject = objectMap.get(entry.getKey());
+
+						if (gameObject == null) {
+							System.err.println("ERROR: Game Object " + entry.getKey() + " was not found in givesToPlayer for " + jsonRule.character + ".");
+							continue;
+						}
+
+                        rewards.put(gameObject, entry.getValue());
+                    }
         		}
         		
         		final GiveRule rule = new GiveRule(
@@ -437,8 +442,8 @@ public class WorldFactory {
     }
     
     private static class JsonShopCost {
-        String key;
-        Integer value;
+        String item;
+        Integer amount;
     }
     
     private static class JsonConnection {
@@ -458,7 +463,7 @@ public class WorldFactory {
         String character;
         String object;  // nullable
         String text;
-        List<String> givesToPlayer;
+        Map<String, Integer> givesToPlayer;
         boolean gameEnding;
     }
 }

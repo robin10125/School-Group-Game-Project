@@ -231,8 +231,8 @@ public class GameEngine {
         // Check for giveRules with object: null (interaction rules that fire on talk)
         for (GiveRule rule : giveRules) {
             if (rule.appliesTo(npc)) {
-                for (GameObject obj : rule.getRewards()) {
-                    state.getInventory().add(obj);
+                for (Map.Entry<GameObject, Integer> entry : rule.getRewards().entrySet()) {
+                    state.getInventory().add(entry.getKey(), entry.getValue());
                 }
 
                 boolean endGame = rule.endsGame();
@@ -260,8 +260,8 @@ public class GameEngine {
         for (GiveRule rule : giveRules) {
             if (rule.matches(target, item)) {
             	state.getInventory().remove(item);
-                for (GameObject obj : rule.getRewards()) {
-                    state.getInventory().add(obj);
+                for (Map.Entry<GameObject, Integer> entry : rule.getRewards().entrySet()) {
+                    state.getInventory().add(entry.getKey(), entry.getValue());
                 }
             	boolean endGame = rule.endsGame();
             	if (endGame) {
