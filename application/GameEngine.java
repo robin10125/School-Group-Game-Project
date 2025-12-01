@@ -155,19 +155,19 @@ public class GameEngine {
      */
     public CommandResult examine(GameObject obj) {
     	
-    	String examine_text = obj.getDescription();
-    	List<GameObject> contents = new ArrayList<>obj.getContained();
+    	StringBuilder examine_text = new StringBuilder(obj.getDescription());
+    	List<GameObject> contents = new ArrayList<>(obj.getContained());
 
     	if (!contents.isEmpty()) {
-    		examine_text += "\nContains: ";
+    		examine_text.append("\nContains: ");
     		for (GameObject inner : contents){
-    			examine_text += "\n" + inner.getName();
+    			examine_text.append("\n").append(inner.getName());
                 state.getCurrentLocation().addObject(inner);
     		}
             obj.getContained().clear();
     		
     	}
-        return new CommandResult(true, examine_text, false, false);
+        return new CommandResult(true, examine_text.toString(), false, false);
     }
 
     /**
