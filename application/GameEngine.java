@@ -4,6 +4,7 @@ import domain.*;
 import domain.Character;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -125,7 +126,7 @@ public class GameEngine {
         }
 
         state.getInventory().remove(obj);
-        state.getCurrentLocation().addObject(obj);
+        state.getCurrentLocation().addObject(obj, 1);
         return checkEnd(new CommandResult(true, "You dropped " + obj.getName(), false, true));
     }
 
@@ -160,9 +161,22 @@ public class GameEngine {
 
     	if (!contents.isEmpty()) {
     		examine_text.append("\nContains: ");
-    		for (GameObject inner : contents){
-    			examine_text.append("\n").append(inner.getName());
-                state.getCurrentLocation().addObject(inner);
+    		// Count quantities of each object type
+    		Map<GameObject, Integer> quantityMap = new HashMap<>();
+    		for (GameObject inner : contents) {
+    			quantityMap.put(inner, quantityMap.getOrDefault(inner, 0) + 1);
+    		}
+    		
+    		for (Map.Entry<GameObject, Integer> entry : quantityMap.entrySet()) {
+    			GameObject inner = entry.getKey();
+    			int quantity = entry.getValue();
+    			if (quantity > 1) {
+    				examine_text.append("\n").append(inner.getName()).append(" (x").append(quantity).append(")");
+    			} else {
+    				examine_text.append("\n").append(inner.getName());
+    			}
+
+                state.getCurrentLocation().addObject(inner, entry.getValue());
     		}
             obj.getContained().clear();
     		
@@ -189,7 +203,7 @@ public class GameEngine {
                 
             	List<GameObject> produced = rule.getProducts();
                 for (GameObject obj : produced) {
-                	state.getCurrentLocation().addObject(obj);
+                	state.getCurrentLocation().addObject(obj, 1);
                 }
                 
                 List<Character> characters = rule.getCharacters();

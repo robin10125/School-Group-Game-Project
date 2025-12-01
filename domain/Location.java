@@ -1,7 +1,9 @@
 package domain;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * File: Location.java
@@ -24,7 +26,7 @@ public class Location {
     private boolean winOnEnter = false;
     private boolean lockExits = false;
     private boolean requiresDoorFixed = false;
-    private List<GameObject> objects = new ArrayList<>();
+    private Map<GameObject, Integer> objects = new HashMap<>();
     private List<Connection> connections = new ArrayList<>();
     private List<Character> characters = new ArrayList<>();
 
@@ -100,11 +102,11 @@ public class Location {
     /**
      * Gets an object in the location by name.
      *
-     * @param obj the object to check for
+     * @param name the object name to check for
      * @return {@code true} if the object is contained here, {@code false} otherwise
      */
     public GameObject getObject(String name) {
-        for (GameObject obj : objects) {
+        for (GameObject obj : objects.keySet()) {
             if (obj.getName().equalsIgnoreCase(name)) {
                 return obj;
             }
@@ -115,7 +117,7 @@ public class Location {
     /**
      * Checks whether this location currently contains the given connection.
      *
-     * @param obj the object to check for
+     * @param label the object to check for
      * @return {@code true} if the connection is contained here, {@code false} otherwise
      */
     public Connection getConnection(String label) {
@@ -130,7 +132,7 @@ public class Location {
     /**
      * Checks whether this location currently contains the given connection.
      *
-     * @param String name the name of the character
+     * @param name the name of the character
      * @return the character object with the given name
      */
     public Character getCharacter(String name) {
@@ -141,16 +143,18 @@ public class Location {
         }
         return null;
     }
-    /**
-     * Adds a game object to this location.
-     *
-     * @param obj the object to add
-     */
-    public void addObject(GameObject obj) {
-        if (obj != null && !objects.contains(obj)) {
-            objects.add(obj);
-        }
-    }
+
+     /**
+      * Adds a game object to this location.
+      *
+      * @param obj the object to add
+      * @param amount the quantity to add
+      */
+     public void addObject(GameObject obj, int amount) {
+         if (obj != null && !objects.containsKey(obj)) {
+             objects.put(obj, amount);
+         }
+     }
 
     /**
      * Removes a game object from this location.
@@ -167,7 +171,7 @@ public class Location {
      * @return a list of objects at this location
      */
     public List<GameObject> getObjects() {
-        return new ArrayList<>(objects);
+        return new ArrayList<>(objects.keySet()); // TODO: Implement a hashmap option for quantities
     }
     
     /**

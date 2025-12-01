@@ -91,7 +91,7 @@ public class GameObject {
      * @param obj the object to add
      */
     public void addContained(GameObject obj) {
-        if (obj != null && !contained.contains(obj)) {
+        if (obj != null) {
             contained.add(obj);
         }
     }

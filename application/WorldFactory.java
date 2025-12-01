@@ -99,11 +99,20 @@ public class WorldFactory {
 
 				final GameObject parent = objectMap.get(jsonGameObject.name);
 
-				for (String containedName : jsonGameObject.contains) {
+				if (parent == null) {
+					continue;
+				}
+
+				// Process contains map (object name key to quantity value)
+				for (Map.Entry<String, Integer> entry : jsonGameObject.contains.entrySet()) {
+					String containedName = entry.getKey();
+					int quantity = entry.getValue() != null ? entry.getValue() : 1;
 					final GameObject contained = objectMap.get(containedName);
 
-					if (contained != null && parent != null) {
-						parent.addContained(contained);
+					if (contained != null) {
+						for (int i = 0; i < quantity; i++) {
+							parent.addContained(contained);
+						}
 					}
 				}
         	}
@@ -181,7 +190,7 @@ public class WorldFactory {
         				final GameObject obj = objectMap.get(objName);
 
         				if (obj != null) {
-        					location.addObject(obj);
+        					location.addObject(obj, 1);
         				}
         			}
         		}
@@ -434,7 +443,7 @@ public class WorldFactory {
         String description;
         List<String> attributes;
         boolean canPickUp;
-        List<String> contains;
+        Map<String, Integer> contains;
         Boolean winOnPickup;
         Boolean winOnPurchase;
         JsonRequires requires;
