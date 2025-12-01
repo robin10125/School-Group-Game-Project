@@ -15,7 +15,7 @@ import java.awt.event.ActionListener;
  * 
  */
 /** 
- * 
+ * This class provides a panel of commands for the user to interact with
  */
 public class CommandPanel extends JPanel {
 
