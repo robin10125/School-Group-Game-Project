@@ -17,10 +17,10 @@ import java.util.List;
  */
 public class GameEngine {
 
-    private World world;
-    private GameState state;
-    private List<UseRule> useRules;
-    private List<GiveRule> giveRules;
+    private final World world;
+    private final GameState state;
+    private final List<UseRule> useRules;
+    private final List<GiveRule> giveRules;
     
     /**
      * Constructs a GameEngine using data loaded from a file.
@@ -36,7 +36,8 @@ public class GameEngine {
                 world.getLocation(factory.getStartLocationName()),
                 factory.getStartingInventory(),
                 factory.getTurnLimit(),
-                factory.getStartMessage()
+                factory.getStartMessage(),
+                world.getLocations()
         );
     }
     
@@ -58,8 +59,8 @@ public class GameEngine {
     private CommandResult checkEnd(CommandResult result) {
     	
     	if (state.hasTurnLimitReached() && !result.isGameFinished()) {
-            state.finish("GAME OVER: You have run out of turns!");
-            return new CommandResult(false, state.getFinishMessage(), true, true);
+            state.finish(false, "GAME OVER: You have run out of turns!");
+            return new CommandResult(false, state.getFinishMessage(), true, true, false);
         }
     	
         return result;
@@ -83,8 +84,8 @@ public class GameEngine {
         state.setCurrentLocation(newLocation);
         if (newLocation.isEnding()) {
         	String endMessage = newLocation.getDescription();
-        	state.finish(endMessage);
-        	return new CommandResult(true, endMessage, true, true);
+        	state.finish(true, endMessage);
+        	return new CommandResult(true, endMessage, true, true, true);
         }
         
         CommandResult success = new CommandResult(
@@ -234,8 +235,8 @@ public class GameEngine {
             		state.getInventory().add(obj);
             	}
             	boolean endGame = rule.endsGame();
-            	if (endGame) state.finish("Congradulations, you have won!"); //TODO: custom rule specific message
-                return checkEnd(new CommandResult(true, rule.getNarration(), endGame, true));
+            	if (endGame) state.finish(true, "Congratulations, you have won!"); //TODO: custom rule specific message
+                return checkEnd(new CommandResult(true, rule.getNarration(), endGame, true, endGame));
             }
         }
         return checkEnd(new CommandResult(false, "They don't want that.", false, false));

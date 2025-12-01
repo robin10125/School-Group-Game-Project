@@ -15,8 +15,7 @@ import java.util.List;
  * Inventory implements an inventory acts like a simple container for game objects and supports basic lookup and modification operations.
  */
 public class Inventory {
-
-    private List<GameObject> items = new ArrayList<>();
+    private final List<GameObject> items = new ArrayList<>();
 
     /**
      * Returns all items currently in this inventory.
@@ -61,5 +60,41 @@ public class Inventory {
      */
     public void remove(GameObject obj) {
         items.remove(obj);
+    }
+
+    /**
+     * Retrieves an item from the inventory by name.
+     *
+     * @param name the name of the item to retrieve
+     * @return the GameObject with the given name, or null if not found
+     */
+    public GameObject getItemByName(String name) {
+        for (GameObject obj : this.items) {
+            if (obj.getName().equalsIgnoreCase(name)) {
+                return obj;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Lists items in the inventory for display purposes.
+     * If the items list is empty, then return "Nothing".
+     *
+     * @return a formatted string listing all items in the inventory
+     */
+    public String listItemsForDisplay() {
+        if (this.items.isEmpty()) {
+            return "Nothing.";
+        }
+
+        String toReturn = "";
+
+        for (GameObject obj : items) {
+            toReturn += "- " + obj.getName() + "\n";
+        }
+
+        return toReturn;
     }
 }

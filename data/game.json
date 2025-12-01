@@ -2,6 +2,8 @@
   "startingLocation": "Market Entrance Gate",
   "turnLimit": 40,
   "startMessage": "Welcome to the legendary annual Grand Boqueria Market! Your goal is to win the Golden Apple Trophy by collecting the most tickets. Help vendors, solve puzzles, and shop smart to earn tickets. You need at least 40 tickets to win, and you have 40 turns to do it. Good luck!",
+  "startingInventory": [],
+  "ticketsRequiredToWin": 40,
   "locations": [
     {
       "name": "Market Entrance Gate",
@@ -114,7 +116,8 @@
         { "label": "right", "target": "Picnic Grove", "description": "Exit right to the Picnic Grove (once you've fixed the door)." },
         { "label": "down", "target": "Fresh Produce Row", "description": "Go down to Fresh Produce Row (once you've fixed the door)." }
       ],
-      "isEnding": false
+      "isEnding": false,
+      "requiresDoorFixed": true
     },
     {
       "name": "Stage Plaza",
@@ -126,7 +129,8 @@
         { "label": "down", "target": "Storage Barn", "description": "Exit down to the Storage Barn." },
         { "label": "right", "target": "Candy Land", "description": "Go right to Candy Land." }
       ],
-      "isEnding": true
+      "isEnding": true,
+      "lockExits": true
     }
   ],
   "objects": [
@@ -176,7 +180,7 @@
       "picture": "pepper_crate.jpg",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": ["Rope Coil"]
     },
     {
       "name": "Rope Coil",
@@ -344,7 +348,7 @@
       "picture": "donation_chest.jpg",
       "attributes": [],
       "canPickUp": false,
-      "contains": []
+      "contains": ["9 Tickets"]
     },
     {
       "name": "Broken Door Handle",
@@ -481,19 +485,19 @@
     {
       "object": "sweet",
       "with": "Bee Cluster",
-      "text": "You drop something sweet near the bee cluster. The bees are immediately attracted to it and swarm away from the donation chest! The path is now clear.",
+      "text": "You drop something sweet near the bee cluster. The bees are immediately attracted to it and swarm away from the donation chest! The bee cluster disappears as the bees follow the sweet treat, and the path to the donation chest is now clear.",
       "produces": []
     },
     {
       "object": "Replacement Handle",
       "with": "Broken Door Handle",
-      "text": "You replace the broken door handle with the replacement handle. The door now works perfectly, and you can escape the storage barn!",
+      "text": "You replace the broken door handle with the replacement handle. The door is now fixed and works perfectly! You can now escape the storage barn and all exits are accessible.",
       "produces": []
     },
     {
       "object": "Repair Kit",
       "with": "Broken Door Handle",
-      "text": "You use the repair kit to fix the broken door handle. The door now works perfectly, and you can escape the storage barn!",
+      "text": "You use the repair kit to fix the broken door handle. The door is now fixed and works perfectly! You can now escape the storage barn and all exits are accessible.",
       "produces": []
     }
   ],

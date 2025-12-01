@@ -98,8 +98,7 @@ public class GiveRule {
      * @return {@code true} if the rule is defined for this character
      */
     public boolean appliesTo(Character c) {
-        // You might later add a getName method to Character.
-        return c != null && characterName != null;
+        return c != null && characterName != null && characterName.equalsIgnoreCase(c.getName());
     }
 
     /**
@@ -110,5 +109,16 @@ public class GiveRule {
      */
     public boolean matches(GameObject offered) {
         return offeredSelector.matches(offered);
+    }
+
+    /**
+     * Determines whether this rule matches the given character and item.
+     *
+     * @param c the character being offered an object
+     * @param item the object being offered
+     * @return {@code true} if the rule applies to the character and the item matches
+     */
+    public boolean matches(Character c, GameObject item) {
+        return appliesTo(c) && matches(item);
     }
 }

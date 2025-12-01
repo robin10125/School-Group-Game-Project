@@ -38,7 +38,7 @@ public class LogicTester {
         Location end = new Location("End", "Desc", null, false, false);
         north.setDestination(end); // Wire it manually for the test
         
-        GameState state = new GameState(start, new ArrayList<>(), 0, "");
+        GameState state = new GameState(start, new ArrayList<>(), 0, "", Arrays.asList(start, end));
         // Note: Use the testing constructor we discussed previously
         GameEngine engine = new GameEngine(new World(), new ArrayList<>(), new ArrayList<>(), state);
 
@@ -84,7 +84,7 @@ public class LogicTester {
         World world = new World();
         world.addLocation(hall);
         world.addLocation(kitchen);
-        GameState state = new GameState(hall, new ArrayList<>(), 10, "Welcome");
+        GameState state = new GameState(hall, new ArrayList<>(), 10, "Welcome", Arrays.asList(hall, kitchen));
         GameEngine engine = new GameEngine(world, new ArrayList<>(), new ArrayList<>(), state);
 
         // Act: Move North
@@ -115,7 +115,7 @@ public class LogicTester {
         // room.getConnections().add(exit); <--- assuming this works for the test
 
         // Setup Rule: Key + Door = Unlock "North"
-        ConnectionUpdate unlockAction = new ConnectionUpdate("North", false); // locked = false
+//        ConnectionUpdate unlockAction = new ConnectionUpdate("North", false); // locked = false
         // Note: I'm using the constructor structure we discussed in previous turns
         UseRule rule = new UseRule(
             new NameSelector("Key"), 
@@ -128,7 +128,7 @@ public class LogicTester {
         );
 
         // Setup Engine
-        GameState state = new GameState(room, new ArrayList<>(), 10, "Start");
+        GameState state = new GameState(room, new ArrayList<>(), 10, "Start", Arrays.asList(room));
         state.getInventory().add(key); // Give player the key
         GameEngine engine = new GameEngine(new World(), List.of(rule), new ArrayList<>(), state);
 
@@ -162,7 +162,7 @@ public class LogicTester {
         
         // 3. SETUP: The Rule
         // This update instruction says: "Find connection labeled 'North' and set locked = false"
-        ConnectionUpdate unlockAction = new ConnectionUpdate("North", false);
+//        ConnectionUpdate unlockAction = new ConnectionUpdate("North", false);
         
         UseRule unlockRule = new UseRule(
             new NameSelector("Brass Key"), 
@@ -174,7 +174,7 @@ public class LogicTester {
         );
 
         // 4. SETUP: The Engine
-        GameState state = new GameState(cell, new ArrayList<>(), 10, "Start");
+        GameState state = new GameState(cell, new ArrayList<>(), 10, "Start", Arrays.asList(cell));
         state.getInventory().add(key); // Player has key
         cell.addObject(door);          // Door is in the room
         
@@ -217,7 +217,7 @@ public class LogicTester {
     	winPath.setDestination(end);
         start.addConnection(winPath);
         
-        GameState state = new GameState(start, new ArrayList<>(), 10, "Welcome");
+        GameState state = new GameState(start, new ArrayList<>(), 10, "Welcome", Arrays.asList(start, end));
         // Use the testing constructor
         GameEngine engine = new GameEngine(new World(), new ArrayList<>(), new ArrayList<>(), state);
         CommandResult result = engine.go(winPath);
