@@ -1,5 +1,7 @@
 package domain;
 
+import application.GameState;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +17,12 @@ import java.util.List;
  * Inventory implements an inventory acts like a simple container for game objects and supports basic lookup and modification operations.
  */
 public class Inventory {
+    private final GameState gameState;
     private final List<GameObject> items = new ArrayList<>();
+
+    public Inventory(GameState gameState) {
+        this.gameState = gameState;
+    }
 
     /**
      * Returns all items currently in this inventory.
@@ -48,8 +55,21 @@ public class Inventory {
      * @param obj the object to add
      */
     public void add(GameObject obj) {
-        if (obj != null && !items.contains(obj)) {
-            items.add(obj);
+        if (obj == null) {
+            return;
+        }
+
+        if (obj.getName().contains(" Tickets")) {
+            try {
+                int amount = Integer.parseInt(obj.getName().replace(" Tickets", ""));
+
+                this.gameState.setTickets(this.gameState.getTickets() + amount);
+            // Name didn't contain a number, so just add the object to player's inventory.
+            } catch (NumberFormatException _) {}
+        }
+
+        if (!this.items.contains(obj)) {
+            this.items.add(obj);
         }
     }
 
@@ -89,12 +109,12 @@ public class Inventory {
             return "Nothing.";
         }
 
-        String toReturn = "";
+        StringBuilder toReturn = new StringBuilder();
 
         for (GameObject obj : items) {
-            toReturn += "- " + obj.getName() + "\n";
+            toReturn.append("- ").append(obj.getName()).append("\n");
         }
 
-        return toReturn;
+        return toReturn.toString();
     }
 }
