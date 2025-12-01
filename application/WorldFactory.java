@@ -79,6 +79,14 @@ public class WorldFactory {
 					gameObject.setWinOnPurchase(true);
 				}
 
+				// Set requirements if configured
+				if (jsonGameObject.requires != null) {
+					if (jsonGameObject.requires.objectName != null && jsonGameObject.requires.minCount != null) {
+						gameObject.setRequiresObjectName(jsonGameObject.requires.objectName);
+						gameObject.setRequiresMinCount(jsonGameObject.requires.minCount);
+					}
+				}
+
         		objectMap.put(jsonGameObject.name, gameObject);
         		world.addObject(gameObject);
         	}
@@ -429,6 +437,12 @@ public class WorldFactory {
         List<String> contains;
         Boolean winOnPickup;
         Boolean winOnPurchase;
+        JsonRequires requires;
+    }
+    
+    private static class JsonRequires {
+        String objectName;
+        Integer minCount;
     }
     
     private static class JsonCharacter {

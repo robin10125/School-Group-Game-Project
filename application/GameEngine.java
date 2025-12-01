@@ -283,7 +283,24 @@ public class GameEngine {
     	if(!state.getCurrentLocation().getObjects().contains(obj)) return checkEnd(new CommandResult(false, "That object isn't here.", false, false));
     	
     	//check if object is fixed
-    	if (obj.isFixed()) return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
+    	if (!obj.isPickable()) {
+            return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
+        }
+    	
+    	// Check if object has requirements
+    	if (obj.hasRequirements()) {
+    	    GameObject requiredObj = world.getObject(obj.getRequiresObjectName());
+
+            if (requiredObj == null) {
+    	        return checkEnd(new CommandResult(false, "Required object " + obj.getRequiresObjectName() + " not found in world.", false, false));
+    	    }
+
+    	    int playerQuantity = state.getInventory().getQuantity(requiredObj);
+
+            if (playerQuantity < obj.getRequiresMinCount()) {
+    	        return checkEnd(new CommandResult(false, "You need at least " + obj.getRequiresMinCount() + " " + obj.getRequiresObjectName() + " to pick up " + obj.getName() + ". You only have " + playerQuantity + ".", false, false));
+    	    }
+    	}
     	
     	//move object to inventory
     	state.getCurrentLocation().removeObject(obj);

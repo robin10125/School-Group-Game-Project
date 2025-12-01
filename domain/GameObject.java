@@ -22,6 +22,8 @@ public class GameObject {
     private final boolean fixed;
     private boolean winOnPickup = false;
     private boolean winOnPurchase = false;
+    private String requiresObjectName = null;
+    private Integer requiresMinCount = null;
 
     /**
      * Constructs a new game object.
@@ -148,11 +150,56 @@ public class GameObject {
     }
 
      /**
-      * Sets whether picking up this object should end the game.
+      * Sets whether purchasing this object should end the game.
       *
-      * @param winOnPurchase true if picking up this object should end the game, false otherwise
+      * @param winOnPurchase true if purchasing this object should end the game, false otherwise
       */
      public void setWinOnPurchase(boolean winOnPurchase) {
          this.winOnPurchase = winOnPurchase;
      }
+
+    /**
+     * Gets the name of the object required to pick up this object.
+     *
+     * @return the required object name, or null if no requirement
+     */
+    public String getRequiresObjectName() {
+        return requiresObjectName;
+    }
+
+    /**
+     * Sets the name of the object required to pick up this object.
+     *
+     * @param requiresObjectName the required object name, or null if no requirement
+     */
+    public void setRequiresObjectName(String requiresObjectName) {
+        this.requiresObjectName = requiresObjectName;
+    }
+
+    /**
+     * Gets the minimum quantity of the required object needed.
+     *
+     * @return the minimum count, or null if no requirement
+     */
+    public Integer getRequiresMinCount() {
+        return requiresMinCount;
+    }
+
+    /**
+     * Sets the minimum quantity of the required object needed.
+     *
+     * @param requiresMinCount the minimum count, or null if no requirement
+     */
+    public void setRequiresMinCount(Integer requiresMinCount) {
+        this.requiresMinCount = requiresMinCount;
+    }
+
+    /**
+     * Checks if this object has pickup requirements.
+     *
+     * @return true if requirements are set, false otherwise
+     */
+    public boolean hasRequirements() {
+        return requiresObjectName != null && requiresMinCount != null;
+    }
 }

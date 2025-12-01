@@ -150,6 +150,14 @@
       "contains": []
     },
     {
+      "name": "Lost Child",
+      "description": "The lost child stays close to you as you guide her back to her mother.",
+      "picture": "lost_child.jpg",
+      "attributes": [],
+      "canPickUp": true,
+      "contains": []
+    },
+    {
       "name": "Crate of Carrots",
       "description": "A wooden crate filled with fresh, crisp carrots. Costs 3 tickets.",
       "picture": "carrot_crate.jpg",
@@ -323,7 +331,7 @@
       "picture": "donation_chest.jpg",
       "attributes": [],
       "canPickUp": false,
-      "contains": ["Ticket"]
+      "contains": ["Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket", "Ticket"]
     },
     {
       "name": "Broken Door Handle",
@@ -363,6 +371,10 @@
       "picture": "golden_apple_trophy.jpg",
       "attributes": [],
       "canPickUp": true,
+      "requires": {
+        "objectName": "Ticket",
+        "minCount": 40
+      },
       "contains": []
     }
   ],
