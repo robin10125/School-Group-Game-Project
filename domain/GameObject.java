@@ -20,6 +20,7 @@ public class GameObject {
     private final List<String> attributes = new ArrayList<>();
     private final List<GameObject> contained = new ArrayList<>();
     private final boolean fixed;
+    private boolean pickUpTicketWinCondition;
     private Integer ticketCost;  // null if not purchasable, otherwise the cost in tickets
 
     /**
@@ -46,6 +47,7 @@ public class GameObject {
         this.description = description;
         this.fixed = fixed;
         this.ticketCost = ticketCost;
+        this.pickUpTicketWinCondition = false;
     }
 
     /**
@@ -132,6 +134,27 @@ public class GameObject {
     public boolean isPickable() {
         return !fixed;
     }
+
+
+     /**
+      * Indicates whether this is the object that has the GameEngine.ticketsRequiredToWin condition.
+      * If this is true, and this object is picked up by the player, then the game ends.
+      *
+      * @return true if this is the game winning object, false otherwise.
+      */
+     public boolean isPickUpTicketWinCondition() {
+         return this.pickUpTicketWinCondition;
+     }
+
+     /**
+      * Sets whether this is the object that has the GameEngine.ticketsRequiredToWin condition.
+      * If this is true, and this object is picked up by the player, then the game ends.
+      *
+      * @param pickUpTicketWinCondition true if this is the game winning object, false otherwise.
+      */
+     public void setPickUpTicketWinCondition(boolean pickUpTicketWinCondition) {
+         this.pickUpTicketWinCondition = pickUpTicketWinCondition;
+     }
 
     /**
      * Returns the ticket cost of this object, or null if it's not purchasable.

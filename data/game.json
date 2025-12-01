@@ -400,10 +400,11 @@
     },
     {
       "name": "Golden Apple Trophy",
-      "description": "The legendary Golden Apple Trophy! The ultimate prize for winning the Grand Boqueria Market contest. You can only obtain this if you have at least 40 tickets when you reach the Stage Plaza.",
+      "description": "The legendary Golden Apple Trophy! The ultimate prize for winning the Grand Boqueria Market contest. You can only pick this up if you have at least 40 tickets. If you try to take it without enough tickets, you will fail.",
       "picture": "golden_apple_trophy.jpg",
       "attributes": [],
       "canPickUp": true,
+      "pickupTicketWinCondition": true,
       "contains": []
     }
   ],

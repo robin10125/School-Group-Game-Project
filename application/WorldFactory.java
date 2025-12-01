@@ -63,14 +63,19 @@ public class WorldFactory {
         			!jsonGameObject.canPickUp, // fixed = !canPickUp
         			0 // FOr now, we will update ticket cost when we scan characters.
         		);
-        		
+
+
+				if (jsonGameObject.pickUpTicketWinCondition) {
+					gameObject.setPickUpTicketWinCondition(true);
+				}
+
         		// Add attributes
         		if (jsonGameObject.attributes != null) {
         			for (String attr : jsonGameObject.attributes) {
         				gameObject.addAttribute(attr);
         			}
         		}
-        		
+
         		objectMap.put(jsonGameObject.name, gameObject);
         		world.addObject(gameObject);
         	}
@@ -408,7 +413,7 @@ public class WorldFactory {
         List<String> attributes;
         boolean canPickUp;
         List<String> contains;
-        Integer ticketCost;  // optional explicit ticket cost
+		boolean pickUpTicketWinCondition;
     }
     
     private static class JsonCharacter {

@@ -92,29 +92,33 @@ public class GameEngine {
         if (connection.getDestination() == null) {
             return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
         }
-        
-        Location newLocation = connection.getDestination();
+
+        final GameObject gameWinningObject = this.findGameWinningObject();
+        final Location newLocation = connection.getDestination();
         state.setCurrentLocation(newLocation);
-        if (newLocation.isEnding()) {
-        	// Check win condition based on tickets
-        	int playerTickets = state.getTickets();
-        	boolean won = false;
-        	
-        	String endMessage;
-
-        	if (ticketsRequiredToWin != null && playerTickets >= ticketsRequiredToWin) {
-                won = true;
-
-        		endMessage = "Congratulations! You have " + playerTickets + " tickets, which is enough to win! " + newLocation.getDescription();
-        	} else {
-        		int needed = ticketsRequiredToWin != null ? ticketsRequiredToWin : 0;
-        		endMessage = "GAME OVER: You only have " + playerTickets + " tickets, but you need at least " + needed + " to win. " + newLocation.getDescription();
-        	}
-        	
-        	state.finish(won, endMessage);
-        	return new CommandResult(won, endMessage, true, true, won);
-        }
         
+        // If entering end location, check ticket count and warn if insufficient
+        if (gameWinningObject != null && newLocation.isEnding()) {
+            int playerTickets = state.getTickets();
+            int needed = ticketsRequiredToWin != null ? ticketsRequiredToWin : 0;
+
+            String message;
+            if (playerTickets < needed) {
+                // Player doesn't have enough tickets - warn them but don't fail yet
+                // They can still try to pick up the trophy, which will trigger the failure
+                message = "You enter the " + newLocation.getName() + " with only " + playerTickets + " tickets. You need at least " + needed + " tickets to claim the " + gameWinningObject.getName() + ".";
+            } else {
+                // Player has enough tickets - they can claim the trophy
+                message = "You enter the " + newLocation.getName() + " with " + playerTickets + " tickets. You have enough to claim the " + gameWinningObject.getName() + "!";
+            }
+            return checkEnd(new CommandResult(true, message, false, true));
+        }
+
+        if (gameWinningObject == null && newLocation.isEnding()) {
+            state.finish(true, "ERROR: There is no game winning object!");
+            return new CommandResult(true, "ERROR: There is no game winning object!", true, true, true);
+        }
+
         CommandResult success = new CommandResult(
         		true,
                 "You move to " + connection.getDestination().getName(),
@@ -123,6 +127,18 @@ public class GameEngine {
                 );
         
         return checkEnd(success);
+    }
+
+    public GameObject findGameWinningObject() {
+        for (Location location : this.world.getLocations()) {
+            for (GameObject object : location.getObjects()) {
+                if (object.isPickUpTicketWinCondition()) {
+                    return object;
+                }
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -298,14 +314,33 @@ public class GameEngine {
     	//check if object is fixed
     	if (obj.isFixed()) return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
 
-        state.getCurrentLocation().removeObject(obj);
+        // Special handling for Golden Apple Trophy - win condition
+        if (obj.isPickUpTicketWinCondition()) {
+            int playerTickets = state.getTickets();
+            boolean won = ticketsRequiredToWin != null && playerTickets >= ticketsRequiredToWin;
+            
+            if (won) {
+                // Player has enough tickets - allow pickup and win
+                state.getCurrentLocation().removeObject(obj);
+                state.getInventory().add(obj);
+                String winMessage = "Congratulations! You have " + playerTickets + " tickets, which is enough to win! You pick up the " + obj.getName() + " and claim victory!";
+                state.finish(true, winMessage);
+                return checkEnd(new CommandResult(true, winMessage, true, true, true));
+            } else {
+                // Player doesn't have enough tickets - fail
+                int needed = ticketsRequiredToWin != null ? ticketsRequiredToWin : 0;
+                String failMessage = "GAME OVER: You have " + playerTickets + " tickets, but you needed at least " + needed + " to claim the " + obj.getName() + ". You have failed to win the contest.";
+                state.finish(false, failMessage);
+                return checkEnd(new CommandResult(false, failMessage, true, true, false));
+            }
+        }
 
+        // Handle ticket objects - convert to ticket count
         if (obj.getName().contains(" Tickets")) {
             try {
                 int amount = Integer.parseInt(obj.getName().replace(" Tickets", ""));
-
+                state.getCurrentLocation().removeObject(obj);
                 state.setTickets(state.getTickets() + amount);
-
                 return checkEnd(new CommandResult(true, "You found tickets! (+" + amount + " tickets)", false, true));
             // Name didn't contain a number, so just add the object to player's inventory.
             } catch (NumberFormatException _) {}
