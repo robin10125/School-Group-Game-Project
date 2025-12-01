@@ -17,7 +17,6 @@ import java.util.List;
 public class GameObject {
     private final String name;
     private final String description;
-    private final String imagePath;
     private final List<String> attributes = new ArrayList<>();
     private final List<GameObject> contained = new ArrayList<>();
     private final boolean fixed;
@@ -28,11 +27,10 @@ public class GameObject {
      *
      * @param name        the unique name of the object
      * @param description a description of the object
-     * @param imagePath   a path to an image of the object
      * @param fixed       {@code true} if the object cannot be moved
      */
-    public GameObject(String name, String description, String imagePath, boolean fixed) {
-        this(name, description, imagePath, fixed, null);
+    public GameObject(String name, String description, boolean fixed) {
+        this(name, description, fixed, null);
     }
 
     /**
@@ -40,14 +38,12 @@ public class GameObject {
      *
      * @param name        the unique name of the object
      * @param description a description of the object
-     * @param imagePath   a path to an image of the object
      * @param fixed       {@code true} if the object cannot be moved
      * @param ticketCost  the cost in tickets (null if not purchasable)
      */
-    public GameObject(String name, String description, String imagePath, boolean fixed, Integer ticketCost) {
+    public GameObject(String name, String description, boolean fixed, Integer ticketCost) {
         this.name = name;
         this.description = description;
-        this.imagePath = imagePath;
         this.fixed = fixed;
         this.ticketCost = ticketCost;
     }
@@ -68,15 +64,6 @@ public class GameObject {
      */
     public String getDescription() {
         return description;
-    }
-
-    /**
-     * Returns the image path for this game object.
-     *
-     * @return the image path, or {@code null} if none
-     */
-    public String getImagePath() {
-        return imagePath;
     }
 
     /**
