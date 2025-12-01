@@ -202,7 +202,7 @@ public class GameEngine {
                 
             	List<GameObject> produced = rule.getProducts();
                 for (GameObject obj : produced) {
-                	state.getCurrentLocation().addObject(obj); 
+                	state.getCurrentLocation().addObject(obj);
                 }
                 
                 List<Character> characters = rule.getCharacters();
@@ -236,12 +236,30 @@ public class GameEngine {
 
     /**
      * Talks to a character.
+     * Also checks for giveRules with object: null that should fire on talk.
      *
      * @param npc the NPC to talk to
-     * @return phrase or default message
+     * @return phrase or default message, or giveRule result if applicable
      */
     public CommandResult talk(Character npc) {
         state.incrementTurns();
+
+        // Check for giveRules with object: null (interaction rules that fire on talk)
+        for (GiveRule rule : giveRules) {
+            if (rule.appliesTo(npc)) {
+                for (GameObject obj : rule.getRewards()) {
+                    state.getInventory().add(obj);
+                }
+
+                boolean endGame = rule.endsGame();
+                if (endGame) {
+                    state.finish(true, "Congratulations, you have won!");
+                }
+                return checkEnd(new CommandResult(true, rule.getNarration(), endGame, true, endGame));
+            }
+        }
+
+        // Normal talk - return character's phrase
         return checkEnd(new CommandResult(true, npc.getPhrase(), false, false));
     }
 
@@ -256,13 +274,15 @@ public class GameEngine {
         state.incrementTurns();
 
         for (GiveRule rule : giveRules) {
-            if (rule.appliesTo(target) && rule.matches(item)) {
+            if (rule.matches(target, item)) {
             	state.getInventory().remove(item);
-            	for (GameObject obj : rule.getRewards()) {
-            		state.getInventory().add(obj);
-            	}
+                for (GameObject obj : rule.getRewards()) {
+                    state.getInventory().add(obj);
+                }
             	boolean endGame = rule.endsGame();
-            	if (endGame) state.finish(true, "Congratulations, you have won!"); //TODO: custom rule specific message
+            	if (endGame) {
+                    state.finish(true, "Congratulations, you have won!"); //TODO: custom rule specific message
+                }
                 return checkEnd(new CommandResult(true, rule.getNarration(), endGame, true, endGame));
             }
         }
@@ -277,6 +297,19 @@ public class GameEngine {
     	
     	//check if object is fixed
     	if (obj.isFixed()) return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
+
+        state.getCurrentLocation().removeObject(obj);
+
+        if (obj.getName().contains(" Tickets")) {
+            try {
+                int amount = Integer.parseInt(obj.getName().replace(" Tickets", ""));
+
+                state.setTickets(state.getTickets() + amount);
+
+                return checkEnd(new CommandResult(true, "You found tickets! (+" + amount + " tickets)", false, true));
+            // Name didn't contain a number, so just add the object to player's inventory.
+            } catch (NumberFormatException _) {}
+        }
     	
     	//move object to inventory
     	state.getCurrentLocation().removeObject(obj);
