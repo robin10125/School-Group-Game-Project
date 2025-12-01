@@ -60,7 +60,8 @@ public class WorldFactory {
         		final GameObject gameObject = new GameObject(
         			jsonGameObject.name,
         			jsonGameObject.description,
-        			!jsonGameObject.canPickUp // fixed = !canPickUp
+        			!jsonGameObject.canPickUp, // fixed = !canPickUp
+        			0 // FOr now, we will update ticket cost when we scan characters.
         		);
         		
         		// Add attributes
@@ -93,12 +94,31 @@ public class WorldFactory {
         	
         	// Convert characters from JSON to domain objects
         	for (JsonCharacter jsonChar : data.characters) {
+        		// Build shop items map from shopItems field
+        		Map<String, Integer> shopItems = new HashMap<>();
+        		if (jsonChar.shopItems != null) {
+                    shopItems.putAll(jsonChar.shopItems);
+        		}
+        		
         		final Character character = new Character(
         			jsonChar.responses != null ? jsonChar.responses : new ArrayList<>(),
         			jsonChar.wants != null ? jsonChar.wants : new ArrayList<>(),
         			jsonChar.name,
-        			jsonChar.description
+        			jsonChar.description,
+        			shopItems.isEmpty() ? null : shopItems
         		);
+
+				// Scan to see if its a valid
+				for (Map.Entry<String, Integer> entry : new HashMap<>(shopItems).entrySet()) {
+					final GameObject gameObject = world.getObject(entry.getKey());
+
+					if (gameObject != null) {
+						gameObject.setTicketCost(entry.getValue());
+					} else {
+						character.getShopItems().remove(entry.getKey());
+						System.err.println("Object '" + entry.getKey() + "' in shop for '" + character.getName() + "' doesn't exist in game objects! Removed from shop.");
+					}
+				}
         		
         		characterMap.put(jsonChar.name, character);
         		world.addObject(character);
@@ -388,6 +408,7 @@ public class WorldFactory {
         List<String> attributes;
         boolean canPickUp;
         List<String> contains;
+        Integer ticketCost;  // optional explicit ticket cost
     }
     
     private static class JsonCharacter {
@@ -397,6 +418,7 @@ public class WorldFactory {
         List<String> wants;
         List<String> gives;
         String location;
+        Map<String, Integer> shopItems;  // optional map of item names to ticket costs
     }
     
     private static class JsonConnection {
