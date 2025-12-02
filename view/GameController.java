@@ -30,7 +30,9 @@ import javax.swing.SwingUtilities;
  * 
  */
 /**
- * 
+ * This class mediates between the userInterface and the GameEngine. It handles
+ * all UI input, executes the corresponding game commands, and updates the MainWindow
+ * based on the current GameState.
  */
 public class GameController {
 

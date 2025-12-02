@@ -18,7 +18,9 @@ import com.google.gson.Gson;
  * 
  */
 /** 
- *TODO make description of class
+ * WorldFactory parses a JSON game data file and builds the in-memory World model, including the locations, objects
+ * characters, and interaction rules. It also exposes metadata such as the starting location, turn limit, starting
+ * inventory, and opening message for use by the GameEngine.
  */
 public class WorldFactory {
 
