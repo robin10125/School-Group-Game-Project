@@ -17,6 +17,7 @@ import java.util.List;
  * Robin Hylands 
  * Alex Nguyen
  * Hassan Dakhil
+ * Eyad Nasser
  */
 /** 
  * This class provides a panel of commands for the user to interact with
