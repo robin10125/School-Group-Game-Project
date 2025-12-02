@@ -56,7 +56,7 @@
     },
     {
       "name": "Arts and Crafts Lane",
-      "description": "Colorful lane of artisan tents selling pots, candles, wood carvings and cloth goods. You talk to Juniper and she claims she has stuff that's locked behind a shed behind her but the lock's all rusted, she wants you to go to the Tools area, buy some oil, come back and unrust the lock. Once you unlock the Shed. She gives you 10 tickets and a key you don't know what the use is for.",
+      "description": "Colorful lane of artisan tents selling pots, candles, wood carvings and cloth goods. You talk to Juniper and she claims she has stuff that's locked behind a shed behind her but the lock's all rusted, she wants you to go to the Tools area, grab oil, come back and unrust the lock. Once you unlock the Shed. She gives you 10 tickets.",
       "picture": "data/arts_crafts_lane.png",
       "objects": ["Handmade Pottery", "Baskets", "Candles", "Rusted Shed Lock"],
       "characters": ["Juniper"],
@@ -258,7 +258,7 @@
     },
     {
       "name": "Repair Kit",
-      "description": "A complete repair kit with various tools. Costs 6 tickets at Hank's stand.",
+      "description": "A complete repair kit with various tools. Can be found at Hank's stand.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
@@ -279,14 +279,14 @@
     },
     {
       "name": "Lollipops",
-      "description": "Colorful lollipops in various flavors. Costs vary. Sweet treats.",
+      "description": "Colorful lollipops in various flavors. Sweet treats.",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Chocolate Bars",
-      "description": "Rich chocolate bars. Costs 2 tickets. Sweet and delicious.",
+      "description": "Rich chocolate bars. Sweet and delicious.",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": {}
@@ -431,9 +431,9 @@
       "name": "Hank",
       "description": "An older vendor at the Tools and Hardware Stand.",
       "responses": [
-        "Welcome to my hardware stand! Everything here costs tickets.",
+        "Welcome to my hardware stand! Everything here is useful!",
         "I've got oil cans, wrenches, shears, and repair kits - all for tickets!",
-        "The oil can costs 4 tickets and is perfect for unrusting locks."
+        "The oil is perfect for unrusting locks."
       ],
       "wants": [],
       "gives": [],
