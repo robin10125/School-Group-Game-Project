@@ -9,7 +9,8 @@ import java.util.*;
  * Description: Holds all mutable state of the running game, including current location, inventory, turns taken, and finished status.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */ 
  /** 
  * GameState stores all mutable, data for the running game. It tracks player's current location, inventory contents,

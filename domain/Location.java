@@ -10,7 +10,7 @@ import java.util.Map;
  * Description: Represents a specific place in the game world that can contain objects and be visited by the player.
  * Authors: 
  * Robin Hylands 
- * 
+ * Hassan Dakhil
  */
  /**  
  * Location implements a location with a name, a textual description, an image path, and flags

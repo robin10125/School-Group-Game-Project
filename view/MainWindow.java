@@ -19,7 +19,8 @@ import java.awt.Font;
  * Hosts all subviews such as location, inventory, messages, commands, and turn counter.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */
 /** 
  * The MainWindow is responsible for arranging and updating the various view

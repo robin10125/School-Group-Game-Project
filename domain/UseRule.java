@@ -10,7 +10,8 @@ import java.util.Map;
  * Description: Encodes the rule for using one game object on another, including the narration and resulting products.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */
  /** 
  * UseRule defines what happens when one object is used on another. It specifies which subject and target objects

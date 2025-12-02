@@ -14,7 +14,8 @@ import com.google.gson.Gson;
  * File: WorldFactory.java
  * Description: Responsible for loading world data, constructing all domain-layer objects, and returning a fully initialized World instance.
  * Authors: 
- * Robin Hylands 
+ * Robin Hylands
+ * Hassan Dakhil
  * 
  */
 /** 

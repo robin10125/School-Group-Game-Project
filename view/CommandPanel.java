@@ -15,7 +15,8 @@ import java.util.List;
  * Description: Provides controls for the player to issue commands to the game, such as entering text or clicking buttons.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */
 /** 
  * This class provides a panel of commands for the user to interact with

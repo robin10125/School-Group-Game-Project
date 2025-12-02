@@ -27,7 +27,8 @@ import java.io.File;
  * Description: Displays the current location, including its name and description, and optionally an image in the future.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */
 /** 
  * The LocationView is a simple Swing panel that updates whenever the

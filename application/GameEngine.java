@@ -13,7 +13,8 @@ import java.util.Map;
  * Description: Coordinates gameplay by applying commands to the game world and updating the GameState. Acts as the central application-layer controller.
  * Authors: 
  * Robin Hylands
- *  
+ * Alex Nguyen
+ * Hassan Dakhil
  */
 /**
  * GameEngine serves as the core application-layer controller that drives all gameplay logic. It receives high-level

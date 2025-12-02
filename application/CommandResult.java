@@ -5,7 +5,8 @@ package application;
  * Description: Represents the result of a command execution, containing status flags, message output, and whether the GameState changed.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */
 
  /**

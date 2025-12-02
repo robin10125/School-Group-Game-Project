@@ -12,7 +12,7 @@ import java.util.Map;
  * Description: Represents the collection of objects currently carried by the player or another character.
  * Authors: 
  * Robin Hylands 
- * 
+ * Hassan Dakhil
  */
 
  /**  

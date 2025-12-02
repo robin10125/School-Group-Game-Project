@@ -15,7 +15,8 @@ import java.util.function.Consumer;
  * Description: Displays a dedicated window showing the player's inventory with a better view of items.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */
 /**
  * InventoryWindow provides a dedicated GUI window for viewing inventory items in detail.

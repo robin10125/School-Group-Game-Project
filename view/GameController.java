@@ -28,7 +28,8 @@ import javax.swing.SwingUtilities;
  * Receives user input from the UI and invokes methods on the GameEngine, then refreshes the MainWindow with updated GameState and messages.
  * Authors: 
  * Robin Hylands 
- * 
+ * Alex Nguyen
+ * Hassan Dakhil
  */
 /**
  * This class mediates between the userInterface and the GameEngine. It handles

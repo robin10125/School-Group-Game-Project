@@ -18,7 +18,7 @@ import java.util.List;
  * Description: Displays the contents of the player's inventory in a list form.
  * Authors: 
  * Robin Hylands 
- * 
+ * Hassan Dakhil
  */
 /**
  * Displays the contents of the player's inventory.
