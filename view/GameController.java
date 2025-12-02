@@ -16,6 +16,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.JButton;
 import javax.swing.JList;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 import javax.swing.SwingUtilities;
 
@@ -35,6 +36,9 @@ public class GameController {
 
     private GameEngine engine;
     private MainWindow mainWindow;
+    
+    //state management
+    private String pendingVerb = null;      // e.g., "PICK UP", "DROP", "USE"
     private GameObject pendingSubject = null;
 
     /**
@@ -44,7 +48,9 @@ public class GameController {
      * @param mainWindow the main UI window to update after commands
      */
     public GameController(GameEngine engine, MainWindow mainWindow) {
-        this.engine = engine;
+        
+    	System.err.println(">>> CONTROLLER CONSTRUCTED <<<");
+    	this.engine = engine;
         this.mainWindow = mainWindow;
     }
 
@@ -54,90 +60,62 @@ public class GameController {
      */
     public void initializeGame() {
     	
-    	wireSystemListeners();
-    	wireNavigationListeners();
-        wireObjectListeners();
+    	System.err.println("INITIALIZE GAME STARTED");
+    
+    	wireCommandListeners(); //Detect clicks on commands
+    	wireSystemListeners(); //detect menu clicks
+    	wireNavigationListeners(); //detect clicks on connections
+        wireListListeners(); // Detects clicks on Inventory/Location items
+        wireBackgroundListeners(); //detect clicks on empty space
         GameState state = engine.getState();
         mainWindow.refresh(state);
         mainWindow.displayMessage(state.getLastOutput());
+        
+        System.err.println(">>> INITIALIZE GAME FINISHED <<<");
     }
     
     /**
-     * Helper method to find an object in the player's inventory by name.
-     * * @param name the name of the object to find
-     * @return the GameObject if found, or null
+     * This sets the state to wait for a target.
      */
-    private GameObject findObjectInInventory(String name) {
-        if (name == null) return null;
-
-        //Get list of objects from the engine
-        for (GameObject obj : engine.getState().getInventory().getItems()) {
-            if (obj.getName().equalsIgnoreCase(name)) {
-                return obj;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Attaches listeners to the command panel and other interactive
-     * controls in the window.
-     */
-    private void wireObjectListeners() {
+    private void wireCommandListeners() {
+        
+    	System.err.println("   -> Wiring Command Buttons...");
     	
-    	//Listener for Inventory Items (Source of Drop, Use, Examine)
-        mainWindow.getInventoryView().getItemList().addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (SwingUtilities.isRightMouseButton(e)) {
-                    
-                	//Select the item under the mouse
-                    JList<String> list = (JList<String>) e.getSource();
-                    int row = list.locationToIndex(e.getPoint());
-                    list.setSelectedIndex(row);
-                    
-                    //get the object Name
-                    String selectedName = list.getSelectedValue();
-                    // Helper method to find object in inventory
-                    GameObject obj = findObjectInInventory(selectedName); 
-                    
-                    if (obj != null) {
-                        showInventoryPopup(e.getComponent(), e.getX(), e.getY(), obj);
-                    }
-                }
+    	if (mainWindow.getCommandPanel() == null) {
+            System.err.println("   !!! ERROR: CommandPanel is NULL !!!");
+            return;
+        }
+    	
+    	ActionListener listener = e -> {
+        	
+        	String action = e.getActionCommand(); // "PICKUP", "DROP", "USE", etc
+        	System.out.println("DEBUG: Clicked " + action);
+        	pendingVerb = action;
+            pendingSubject = null; // Reset any previous partial commands
+            
+            mainWindow.getCommandPanel().highlightButton(action); //highlight button
+            
+            // Give feedback to user
+            switch (action) {
+                case "PICKUP": mainWindow.displayMessage("Select an item to pick up."); break;
+                case "DROP": mainWindow.displayMessage("Select an item to drop."); break;
+                case "EXAMINE": mainWindow.displayMessage("Select an object to examine."); break;
+                case "TALK": mainWindow.displayMessage("Select a character to talk to."); break;
+                case "USE": mainWindow.displayMessage("Select the first item to use."); break;
+                case "GIVE": mainWindow.displayMessage("Select the item you want to give."); break;
             }
-        });
-     //Listener for Room Objects (Source of Take, Use, Examine)
-        mainWindow.getLocationView().getRoomObjectsList().addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (SwingUtilities.isRightMouseButton(e)) {
-                    JList<String> list = (JList<String>) e.getSource();
-                    int row = list.locationToIndex(e.getPoint());
-                    list.setSelectedIndex(row);
-
-                    String selectedName = list.getSelectedValue();
-                    // Helper to find object in room
-                    GameObject obj = findObjectInLocation(selectedName);
-
-                    if (obj != null) {
-                        showRoomPopup(e.getComponent(), e.getX(), e.getY(), obj);
-                    }
-                } else if (SwingUtilities.isLeftMouseButton(e) && pendingSubject != null) {
-                    // Handle "Use [Pending] on [Clicked]"
-                    String selectedName = ((JList<String>) e.getSource()).getSelectedValue();
-                    GameObject target = findObjectInLocation(selectedName);
-                    if (target != null) {
-                        executeUse(pendingSubject, target);
-                        pendingSubject = null; // Reset
-                        mainWindow.displayMessage("Action complete.");
-                    }
-                }
-            }
-        });
+        };
+     // Safety check
+        if (mainWindow.getCommandPanel() != null) {
+            mainWindow.getCommandPanel().setCommandListener(listener);
+        } else {
+            System.err.println("CRITICAL ERROR: CommandPanel is null!");
+        }
     }
-    
+
     private void wireNavigationListeners() {
+    	
+    	System.err.println("   -> Wiring nav Lists...");
     	ActionListener navigationListener = e -> {
             JButton button = (JButton) e.getSource();
             
@@ -173,7 +151,165 @@ public class GameController {
             System.exit(0);
         });
     }
+    
+    /**
+     * User clicks a Target in a List.
+     * Capture the click and pass the object to the processing logic.
+     */
+    private void wireListListeners() {
+    	System.err.println("   -> Wiring list Lists...");
+        
+        // Inventory
+        mainWindow.getInventoryView().getItemList().addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                handleListClick((JList<String>)e.getSource(), e, true);
+            }
+        });
 
+        // Location
+        mainWindow.getLocationView().getRoomObjectsList().addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                handleListClick((JList<String>)e.getSource(), e, false);
+            }
+        });
+    }
+    
+    /**
+     * handles click of list item
+     * @param list			list of clickables
+     * @param e				click event
+     * @param isInventory	whether inventory is clicked
+     */ 
+    private void handleListClick(JList<String> list, MouseEvent e, boolean isInventory) {
+        int index = list.locationToIndex(e.getPoint());
+        // Check if click is actually on an item item
+        if (index >= 0 && list.getCellBounds(index, index).contains(e.getPoint())) {
+            String name = list.getModel().getElementAt(index);
+            System.err.println("LIST CLICKED: " + name); // Debug print
+            
+            GameObject obj = isInventory ? findObjectInInventory(name) : findObjectInLocation(name);
+            if (obj != null) processTargetSelection(obj);
+        } else {
+            // Reset if clicking whitespace
+            resetState();
+        }
+        list.clearSelection();
+   }
+    
+    /**
+     * Sets listener for empty space that resets when clicked
+     */
+    private void wireBackgroundListeners() {
+        MouseAdapter resetListener = new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                // User clicked the background panel, implying they want to cancel
+                if (pendingVerb != null) {
+                    mainWindow.displayMessage("Action cancelled.");
+                    resetState();
+                }
+            }
+        };
+
+        // Attach to the main panels where a user might click "empty space"
+        mainWindow.getLocationView().addMouseListener(resetListener);
+        mainWindow.getInventoryView().addMouseListener(resetListener);
+        // Note: You might need to click specifically on the gray area around the lists
+    }
+    
+    
+    /**
+     * Execute Logic based on pending Verb + selected Target.
+     */
+    private void processTargetSelection(GameObject target) {
+        if (pendingVerb == null) {
+            // No command button was pressed first
+            mainWindow.displayMessage("Click a command button (Pick up, Use, etc.) first.");
+            return;
+        }
+        
+        System.err.println("EXECUTING: " + pendingVerb + " on " + target.getName());
+
+        switch (pendingVerb) {
+            case "PICKUP":
+                executePickUp(target);
+                resetState();
+                break;
+
+            case "DROP":
+                executeDrop(target);
+                resetState();
+                break;
+
+            case "EXAMINE":
+                mainWindow.displayMessage(engine.examine(target).getMessage());
+                resetState();
+                break;
+
+            case "TALK":
+                if (target instanceof Character) {
+                    CommandResult res = engine.talk((Character) target);
+                    mainWindow.displayMessage(res.getMessage());
+                    if (res.hasStateChanged()) mainWindow.refresh(engine.getState());
+                } else {
+                    mainWindow.displayMessage("You can't talk to that.");
+                }
+                resetState();
+                break;
+
+            case "USE":
+                handleUseSequence(target);
+                break;
+                
+            case "GIVE":
+                handleGiveSequence(target);
+                break;
+        }
+    }
+    
+    /**
+     * Handles two-step GIVE logic.
+     */
+    private void handleGiveSequence(GameObject selection) {
+        if (pendingSubject == null) {
+            // Step 1: User selected the item
+            pendingSubject = selection;
+            mainWindow.displayMessage("Give " + selection.getName() + " to whom?");
+        } else {
+            // Step 2: User selected the character
+            if (selection instanceof Character) {
+                executeGive(pendingSubject, (Character) selection);
+            } else {
+                mainWindow.displayMessage("You can only give items to characters.");
+            }
+            resetState();
+        }
+    }
+    
+    /**
+     * Handles the specific two-step logic for "USE [Subject] -> [Target]".
+     */
+    private void handleUseSequence(GameObject selection) {
+        if (pendingSubject == null) {
+            // This is the first click (The item being used)
+            pendingSubject = selection;
+            mainWindow.displayMessage("Use " + selection.getName() + " with what?");
+        } else {
+            // This is the second click (The target)
+            executeUse(pendingSubject, selection);
+            resetState();
+        }
+    }
+    
+    /**
+     * Resets the controller to the "Idle" state.
+     */
+    private void resetState() {
+        pendingVerb = null;
+        pendingSubject = null;
+    }
 
     /**
      * Executes a "go" command using the given connection.
@@ -245,8 +381,28 @@ public class GameController {
         }
     }
     
+    
     /**
-     * Helper method to find an object in the current location by name.
+     * Helper method to find an object in the player's inventory by name.
+     * @param name the name of the object to find
+     * @return the GameObject if found, or null
+     */
+    private GameObject findObjectInInventory(String name) {
+        if (name == null) return null;
+
+        //Get list of objects from the engine
+        for (GameObject obj : engine.getState().getInventory().getItems()) {
+            if (obj.getName().equalsIgnoreCase(name)) {
+                return obj;
+            }
+        }
+        return null;
+    }
+    
+    
+    /**
+     * Helper method to find an object in the current location by name
+     * @param name the name of object
      */
     private GameObject findObjectInLocation(String name) {
         if (name == null) return null;
@@ -265,56 +421,5 @@ public class GameController {
         }
         return null;
     }
-    
-    private void showInventoryPopup(Component invoker, int x, int y, GameObject obj) {
-        JPopupMenu popup = new JPopupMenu();
-        
-        //examine
-        JMenuItem examine = new JMenuItem("Examine");
-        examine.addActionListener(e -> {
-            CommandResult res = engine.examine(obj);
-            mainWindow.displayMessage(res.getMessage());
-        });
 
-        //drop
-        JMenuItem drop = new JMenuItem("Drop");
-        drop.addActionListener(e -> executeDrop(obj));
-        
-        //use
-        JMenuItem use = new JMenuItem("Use with...");
-        use.addActionListener(e -> {
-            pendingSubject = obj;
-            mainWindow.displayMessage("Select a target to use " + obj.getName() + " on.");
-        });
-
-        popup.add(examine);
-        popup.add(use);
-        popup.add(drop);
-        popup.show(invoker, x, y);
-    }
-
-    private void showRoomPopup(Component invoker, int x, int y, GameObject obj) {
-        JPopupMenu popup = new JPopupMenu();
-
-        // EXAMINE
-        JMenuItem examine = new JMenuItem("Examine");
-        examine.addActionListener(e -> {
-            CommandResult res = engine.examine(obj);
-            mainWindow.displayMessage(res.getMessage());
-        });
-
-        // PickUp
-        JMenuItem pickUp = new JMenuItem("Pick Up");
-        pickUp.addActionListener(e -> executePickUp(obj)); 
-
-        popup.add(examine);
-        
-        // Only show pickUp if it's movable
-        if (!obj.isFixed()) {
-            popup.add(pickUp);
-        }
-        
-        popup.show(invoker, x, y);
-    }
-    
 }

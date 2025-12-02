@@ -3,8 +3,11 @@ package view;
 import application.GameState;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JSplitPane;
 import javax.swing.BorderFactory;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
 
 /**
@@ -41,6 +44,7 @@ public class MainWindow extends JFrame {
         initializeComponents();
         buildLayout();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setPreferredSize(new Dimension(1000, 700));
         pack();
         setLocationRelativeTo(null);
     }
@@ -65,12 +69,22 @@ public class MainWindow extends JFrame {
     private void buildLayout() {
         setLayout(new BorderLayout());
 
-        JPanel centerPanel = new JPanel(new GridLayout(1, 2));
-        centerPanel.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
-        centerPanel.add(locationView);
-        centerPanel.add(inventoryView);
+        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, locationView, inventoryView);
+        
+        // 1. Set the weight (0.75 means 75% of extra space goes to the Left/Top component)
+        splitPane.setResizeWeight(0.75);
+        
+        // 2. Remove the border/divider look to make it look seamless
+        splitPane.setDividerSize(5); 
+        splitPane.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
+        
+        // 3. Optional: Lock the divider so user can't drag it (remove if you want dragging)
+        splitPane.setEnabled(false);
 
-        add(centerPanel, BorderLayout.CENTER);
+        // Add the split pane to the center
+        add(splitPane, BorderLayout.CENTER);
+        // ----------------------
+
         add(messagePanel, BorderLayout.SOUTH);
         add(commandPanel, BorderLayout.NORTH);
         add(turnCounterView, BorderLayout.EAST);

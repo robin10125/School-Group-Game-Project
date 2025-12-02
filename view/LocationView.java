@@ -7,6 +7,7 @@ import domain.Character;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -14,6 +15,8 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import java.awt.BorderLayout;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+import java.io.File;
 
 /**
  * File: LocationView.java
@@ -29,19 +32,29 @@ import java.awt.event.ActionListener;
 public class LocationView extends JPanel {
 
     
-	private JLabel imageLabel;
+	private JPanel imagePanel;
+	private Image currentImage;
+	
 	private JLabel nameLabel;
     private JTextArea descriptionArea;
     
     private JPanel exitsPanel;
     private JList<String> roomObjectsList;
     private ActionListener navigationListener;
+    
+    private int hoveredIndex = -1;
+    
+    private final Color BTN_DEFAULT = Color.LIGHT_GRAY;
+    private final Color BTN_HOVER = Color.CYAN;
+    private final Color LIST_HOVER = new Color(230, 240, 255); 
+    
     /**
      * Constructs a new LocationView and initializes UI components.
      */
     public LocationView() {
         initializeComponents();
         buildLayout();
+        setupListHover();
     }
 
     /**
@@ -51,10 +64,24 @@ public class LocationView extends JPanel {
         
     	nameLabel = new JLabel("Location");
     	
-    	imageLabel = new JLabel();
-        imageLabel.setHorizontalAlignment(JLabel.CENTER);
-        imageLabel.setPreferredSize(new Dimension(400, 300)); // Set a fixed size
-        imageLabel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+    	imagePanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                if (currentImage != null) {
+                    // Draw the image scaled to the exact size of the panel
+                    g.drawImage(currentImage, 0, 0, getWidth(), getHeight(), this);
+                } else {
+                    // Placeholder if no image
+                    g.setColor(Color.LIGHT_GRAY);
+                    g.fillRect(0, 0, getWidth(), getHeight());
+                    g.setColor(Color.BLACK);
+                    g.drawString("[No Image]", getWidth()/2 - 30, getHeight()/2);
+                }
+            }
+        };
+        imagePanel.setPreferredSize(new Dimension(400, 300)); // Default size
+        imagePanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
         descriptionArea = new JTextArea(4, 30); // Reduced height
         descriptionArea.setEditable(false);
@@ -75,7 +102,7 @@ public class LocationView extends JPanel {
     	add(nameLabel, BorderLayout.NORTH);
         
     	JPanel centerPanel = new JPanel(new BorderLayout());
-        centerPanel.add(imageLabel, BorderLayout.CENTER);
+        centerPanel.add(imagePanel, BorderLayout.CENTER);
         centerPanel.add(new JScrollPane(descriptionArea), BorderLayout.SOUTH);
         add(centerPanel, BorderLayout.CENTER);
         
@@ -84,6 +111,50 @@ public class LocationView extends JPanel {
         bottomPanel.add(new JScrollPane(roomObjectsList), BorderLayout.CENTER); // Lists items in room
         add(bottomPanel, BorderLayout.SOUTH);
         
+    }
+    
+    /**
+     * Configures the JList to track mouse movement and render the hover color.
+     */
+    private void setupListHover() {
+        // Track mouse movement
+        roomObjectsList.addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                int index = roomObjectsList.locationToIndex(e.getPoint());
+                if (index != hoveredIndex) {
+                    hoveredIndex = index;
+                    roomObjectsList.repaint();
+                }
+            }
+        });
+
+        // Reset when mouse leaves
+        roomObjectsList.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseExited(MouseEvent e) {
+                hoveredIndex = -1;
+                roomObjectsList.repaint();
+            }
+        });
+
+        // Render the background color
+        roomObjectsList.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                
+                if (isSelected) {
+                    c.setBackground(Color.YELLOW);
+                } else if (index == hoveredIndex) {
+                    c.setBackground(LIST_HOVER);
+                } else {
+                    c.setBackground(Color.WHITE);
+                }
+                c.setForeground(Color.BLACK);
+                return c;
+            }
+        });
     }
     
     /**
@@ -106,13 +177,19 @@ public class LocationView extends JPanel {
         nameLabel.setText(location.getName());
         descriptionArea.setText(location.getDescription());
         
-        if (location.getImagePath() != null && !location.getImagePath().isEmpty()) {
+        String path = location.getImagePath();
+        currentImage = null; // Reset
+        
+        if (path != null && !path.isEmpty()) {
             //load image (using ImageIcon)
-            imageLabel.setIcon(new ImageIcon(location.getImagePath())); 
-        } else {
-            imageLabel.setIcon(null);
-            imageLabel.setText("[No Image]");
+        	ImageIcon icon = new ImageIcon(path);
+        	if (icon.getIconWidth() > 0) {
+                currentImage = icon.getImage();
+            } else {
+                System.err.println("Could not load image at: " + path);
+            }
         }
+        imagePanel.repaint();
         
         exitsPanel.removeAll();
         for (Connection conn : location.getConnections()) {
@@ -120,6 +197,16 @@ public class LocationView extends JPanel {
             // Store the connection object in the button so Controller can read it
             btn.putClientProperty("connection", conn); 
             btn.addActionListener(navigationListener);
+            
+            btn.setOpaque(true);
+            btn.setBorderPainted(false);
+            btn.setBackground(BTN_DEFAULT);
+            
+            btn.addMouseListener(new MouseAdapter() {
+                public void mouseEntered(MouseEvent e) { btn.setBackground(BTN_HOVER); }
+                public void mouseExited(MouseEvent e) { btn.setBackground(BTN_DEFAULT); }
+            });
+            
             exitsPanel.add(btn);
         }
         
