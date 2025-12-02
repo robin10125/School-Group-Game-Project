@@ -502,17 +502,34 @@ public class GameController {
         }
 
         if (result.isGameFinished()) {
-
-            if (result.isWon()) {
-                mainWindow.displayMessage("YOU WIN!\n" + result.getMessage());
-            } else {
-                mainWindow.displayMessage("YOU LOSE!\n" + result.getMessage());
-            }
             mainWindow.disableInput();
+
+            String title = result.isWon() ? "You Win!" : "Game Over";
+            String body = result.getMessage();
+            if (body == null || body.isEmpty()) {
+                body = result.isWon()
+                        ? "Congratulations, you win!!! Play Again?"
+                        : "GAME OVER! You have ran out of turns! Try again?";
+            }
+
+        // Show Restart / Exit options
+        Object[] options = {"Restart", "Exit"};
+        int choice = JOptionPane.showOptionDialog(mainWindow, body, title, JOptionPane.YES_NO_OPTION,
+                JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
+
+        if (choice == JOptionPane.YES_OPTION) {
+            // Restart the game: create a fresh engine & refresh UI
+            engine = new GameEngine("data/game.json");
+            mainWindow.reset();
+            mainWindow.refresh(engine.getState());
+            mainWindow.enableInput();
+        } else if (choice == JOptionPane.NO_OPTION) {
+            // Exit the app
+            System.exit(0);
         }
     }
-    
-    
+    }
+
     /**
      * Helper method to find an object in the player's inventory by name.
      * @param name the name of the object to find
