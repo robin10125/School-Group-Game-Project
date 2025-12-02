@@ -297,7 +297,7 @@ public class LocationView extends JPanel {
         rightSideExitsPanel.add(exitsTitle, BorderLayout.NORTH);
         
         // Create panel for square buttons
-        JPanel exitsButtonsPanel = new JPanel(new GridLayout(0, 2, 5, 5)); // 2 columns, auto rows
+        JPanel exitsButtonsPanel = new JPanel(new GridLayout(0, 1, 5, 5)); // 2 columns, auto rows
         exitsButtonsPanel.setBackground(Color.WHITE);
         exitsButtonsPanel.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(BORDER_COLOR, 1),
@@ -306,7 +306,23 @@ public class LocationView extends JPanel {
         
         // Create square buttons for each connection
         for (Connection conn : location.getConnections()) {
-            JButton exitBtn = new JButton(conn.getLabel());
+
+            // 1) Direction Label
+            String dir = conn.getLabel();
+            if (dir != null) {
+                dir = dir.toUpperCase();
+            } else {
+                dir = "";
+            }
+
+            // 2) Destination Name
+            Location dest = conn.getDestination();
+            String destName = (dest != null)
+                    ? dest.getName()
+                    : conn.getDestinationName();
+
+            // 3) Final Button Text
+            JButton exitBtn = new JButton(dir + " to " + destName);
             exitBtn.setFont(new Font("Arial", Font.PLAIN, 13));
             exitBtn.setOpaque(true);
             exitBtn.setBorderPainted(true);
@@ -368,14 +384,14 @@ public class LocationView extends JPanel {
         }
         roomObjectsList.setModel(model);
     }
-    
+
     /**
-     * TODO: Add comment
-     * 
+     * Returns display of all objects and NPCs in current location
+     *
      * @return
      */
     public JList<String> getRoomObjectsList() {
         return roomObjectsList;
     }
-    
+
 }

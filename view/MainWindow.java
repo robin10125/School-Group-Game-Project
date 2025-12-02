@@ -133,7 +133,7 @@ public class MainWindow extends JFrame {
     private void createExitButton() {
         exitButton = new JButton("Exit");
         exitButton.setFont(new Font("Arial", Font.BOLD, 18));
-        exitButton.setBackground(new Color(139, 69, 19)); // Reddish-brown
+        exitButton.setBackground(new Color(180, 10, 0, 255)); // Reddish-brown
         exitButton.setForeground(Color.WHITE);
         exitButton.setOpaque(true);
         exitButton.setBorderPainted(false);
