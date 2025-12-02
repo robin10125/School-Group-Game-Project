@@ -12,7 +12,8 @@ import javax.swing.JMenuItem;
  */
 
 /**
- * TODO: add javadoc class comment
+ * The MenuView class defines the top-left menu bar for the game. It provides core application menu options
+ * such as starting a new game and exiting the application.
  * 
  */
 public class MenuView extends JMenuBar {

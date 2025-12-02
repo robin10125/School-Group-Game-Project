@@ -16,7 +16,12 @@ import java.util.Map;
  *  
  */
 /**
- * [class description]
+ * GameEngine serves as the core application-layer controller that drives all gameplay logic. It receives high-level
+ * commands from the UI or parser, applies them to the underlying World model, and updates the GameState to reflect
+ * the player's actions. The Engine is responsible for many actions such as managing movement between locations and
+ * enforcing win/lose conditions,executing interactions such as using objects, examining items, talking to characters,
+ * giving items, picking up objects, and purchasing shop goods. It also applies the UseRule and GiveRule logic as well
+ * as tracks turn counts.
  */
 public class GameEngine {
     private static GameEngine instance = null;

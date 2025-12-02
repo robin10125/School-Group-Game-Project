@@ -11,7 +11,9 @@ import java.util.List;
  * 
  */
  /** 
- *[Specific description of userule]
+ * UseRule defines what happens when one object is used on another. It specifies which subject and target objects
+  * trigger the rule, the narration shown to the player, and any new objects, characters, or connections that should
+  * appear as a result.
  */
 public class UseRule {
 

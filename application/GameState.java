@@ -12,7 +12,9 @@ import java.util.*;
  * 
  */ 
  /** 
- * 
+ * GameState stores all mutable, data for the running game. It tracks player's current location, inventory contents,
+  * turn count, and whether the game has ended or been won. It acts as the central record of gameplay progress that the
+  * engine and UI update.
  */
 public class GameState {
 

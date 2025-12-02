@@ -8,7 +8,8 @@ package domain;
  */
  
 /** 
- * AttributeSelector [specific description]
+ * AttributeSelector matches objects based on whether they contain a specific attribute string. Used for rules that
+ * rely on object traits rather than exact names.
  */
 public class AttributeSelector extends Selector {
 

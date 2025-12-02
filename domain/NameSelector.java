@@ -8,7 +8,8 @@ package domain;
  * 
  */
  /**  
- * [specific description of NameSelector function]
+ * NameSelector matches a GameObject based solely on its name. It is used by rules to identify objects
+  * that must have an exact name match for the rule to apply.
  */
 public class NameSelector extends Selector {
 

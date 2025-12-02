@@ -11,7 +11,7 @@ import java.util.List;
  * 
  */
  /**  
- * GameObjects implements objects taht can be placed in locations, carried in inventories, or
+ * GameObject implements objects that can be placed in locations, carried in inventories, or
  * contained inside other game objects.
  */
 public class GameObject {

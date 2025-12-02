@@ -9,7 +9,9 @@ package application;
  */
 
  /**
- * [describe specifically]
+ * CommandResult represents the outcome of executing a player command. It takes in all information the UI needs to respond
+  * to an action, including the success or the failure of it, a message to display, and whether the game state changed
+  * and whether the game has been finished or won.
  */
 public class CommandResult {
 

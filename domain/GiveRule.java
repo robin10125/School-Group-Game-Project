@@ -4,14 +4,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * File: GetRule.java
+ * File: GiveRule.java
  * Description: Encodes the rule for giving an object to a character and receiving rewards in return.
  * Authors: 
  * Robin Hylands 
  * 
  */
  /**
- * GetRule implements a rule that is satisfied when a specific character is offered an object that matches the offered selector.
+ * GiveRule implements a rule that is satisfied when a specific character is offered an object that matches the offered selector.
  */
 public class GiveRule {
 
