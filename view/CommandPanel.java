@@ -27,7 +27,8 @@ public class CommandPanel extends JPanel {
     private JButton dropButton;
     private JButton talkButton;
     private JButton examineButton;
-    private JButton giveButton;    //
+    private JButton giveButton;    // NEW
+    private JButton useButton; // NEW
     
     private List<JButton> allButtons;
     
@@ -60,7 +61,8 @@ public class CommandPanel extends JPanel {
         dropButton = createButton("Drop", "DROP");
         talkButton = createButton("Talk", "TALK");
         examineButton = createButton("Examine", "EXAMINE");
-        giveButton = createButton("Give", "GIVE");   // 
+        giveButton = createButton("Give", "GIVE");   // NEW
+        useButton = createButton("Use", "USE"); // NEW
 
     }
     
@@ -142,14 +144,15 @@ public class CommandPanel extends JPanel {
     	menuTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
     	add(menuTitle, BorderLayout.NORTH);
     	
-    	JPanel buttonsPanel = new JPanel(new GridLayout(5, 1, 5, 5));
+    	JPanel buttonsPanel = new JPanel(new GridLayout(7, 1, 5, 5));
     	buttonsPanel.setBackground(PANEL_BG);
     	buttonsPanel.add(pickUpButton);
     	buttonsPanel.add(inventoryButton);
     	buttonsPanel.add(dropButton);
     	buttonsPanel.add(talkButton);
     	buttonsPanel.add(examineButton);
-        buttonsPanel.add(giveButton); //
+        buttonsPanel.add(useButton); // NEW
+        buttonsPanel.add(giveButton); // NEW
     	
     	add(buttonsPanel, BorderLayout.CENTER);
     }
