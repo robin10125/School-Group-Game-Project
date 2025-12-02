@@ -150,7 +150,7 @@ public class GameController {
     }
     
     /**
-     * TODO: add javadoc comment
+     * Sets up menu actions
      */
     private void wireSystemListeners() {
         // Access the view via getter
@@ -455,6 +455,12 @@ public class GameController {
         }
 
         if (result.isGameFinished()) {
+
+            if (result.isWon()) {
+                mainWindow.displayMessage("YOU WIN!\n" + result.getMessage());
+            } else {
+                mainWindow.displayMessage("YOU LOSE!\n" + result.getMessage());
+            }
             mainWindow.disableInput();
         }
     }
