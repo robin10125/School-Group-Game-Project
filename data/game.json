@@ -475,13 +475,31 @@
       "object": "Oil Can",
       "with": "Rusted Shed Lock",
       "text": "You pour the oil onto the rusted lock. The rust slowly dissolves, and with a click, the lock opens! The shed is now unlocked.",
-      "givesToPlayer": {}
+      "givesToPlayer": {"Ticket": 10}
     },
     {
-      "object": "sweet",
+      "object": "Lollipops",
       "with": "Bee Cluster",
       "text": "You drop something sweet near the bee cluster. The bees are immediately attracted to it and swarm away from the donation chest! The bee cluster disappears as the bees follow the sweet treat, and the path to the donation chest is now clear.",
-      "givesToPlayer": {}
+      "givesToPlayer": {"Ticket": 4}
+    },
+    {
+      "object": "Caramel Syrup Bottle",
+      "with": "Bee Cluster",
+      "text": "You drop something sweet near the bee cluster. The bees are immediately attracted to it and swarm away from the donation chest! The bee cluster disappears as the bees follow the sweet treat, and the path to the donation chest is now clear.",
+      "givesToPlayer": {"Ticket": 4}
+    },
+    {
+      "object": "Candy Apple",
+      "with": "Bee Cluster",
+      "text": "You drop something sweet near the bee cluster. The bees are immediately attracted to it and swarm away from the donation chest! The bee cluster disappears as the bees follow the sweet treat, and the path to the donation chest is now clear.",
+      "givesToPlayer": {"Ticket": 4}
+    },
+    {
+      "object": "Chocolate Bars",
+      "with": "Bee Cluster",
+      "text": "You drop something sweet near the bee cluster. The bees are immediately attracted to it and swarm away from the donation chest! The bee cluster disappears as the bees follow the sweet treat, and the path to the donation chest is now clear.",
+      "givesToPlayer": {"Ticket": 4}
     },
     {
       "object": "Metal Lever",
