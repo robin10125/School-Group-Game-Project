@@ -27,6 +27,7 @@ public class CommandPanel extends JPanel {
     private JButton dropButton;
     private JButton talkButton;
     private JButton examineButton;
+    private JButton giveButton;    //
     
     private List<JButton> allButtons;
     
@@ -59,6 +60,8 @@ public class CommandPanel extends JPanel {
         dropButton = createButton("Drop", "DROP");
         talkButton = createButton("Talk", "TALK");
         examineButton = createButton("Examine", "EXAMINE");
+        giveButton = createButton("Give", "GIVE");   // 
+
     }
     
     /**
@@ -146,6 +149,7 @@ public class CommandPanel extends JPanel {
     	buttonsPanel.add(dropButton);
     	buttonsPanel.add(talkButton);
     	buttonsPanel.add(examineButton);
+        buttonsPanel.add(giveButton); //
     	
     	add(buttonsPanel, BorderLayout.CENTER);
     }
