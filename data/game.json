@@ -26,7 +26,8 @@
         { "label": "left", "target": "Fresh Produce Row", "description": "Walk left to Fresh Produce Row where farmers sell fresh vegetables." },
         { "label": "right", "target": "Dairy and Livestock Corner", "description": "Go right to the Dairy and Livestock Corner where animals and milk are found." }
       ],
-      "isEnding": false
+      "isEnding": false,
+      "requiresItem": "Map"
     },
     {
       "name": "Fresh Produce Row",
@@ -521,7 +522,7 @@
   "giveRules": [
     {
       "character": "Bob",
-      "object": "Ticket",
+      "object": null,
       "text": "Bob greets you warmly. 'Welcome to the Grand Boqueria Market! Here's your pass - it includes 10 tickets and a map to help you navigate. Good luck in the contest!' He hands you 10 tickets and a map.",
       "givesToPlayer": {"Ticket": 10, "Map": 1},
       "gameEnding": false

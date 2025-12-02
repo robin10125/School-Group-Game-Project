@@ -185,6 +185,9 @@ public class WorldFactory {
         		if (jsonLoc.winOnEnter != null && jsonLoc.winOnEnter) {
         		    location.setWinOnEnter(true);
         		}
+        		if (jsonLoc.requiresItem != null && !jsonLoc.requiresItem.isEmpty()) {
+        		    location.setRequiresItem(jsonLoc.requiresItem);
+        		}
         		
         		// Add objects to location
         		if (jsonLoc.objects != null) {
@@ -438,6 +441,7 @@ public class WorldFactory {
         Boolean lockExits;
         Boolean requiresDoorFixed;
         Boolean winOnEnter;
+        String requiresItem;  // Name of item required in inventory to enter this location
     }
     
     private static class JsonGameObject {

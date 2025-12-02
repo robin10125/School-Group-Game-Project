@@ -68,6 +68,15 @@ public class Character extends GameObject {
     }
     
     /**
+     * Checks if all dialogue phrases have been exhausted.
+     *
+     * @return true if all phrases have been said, false otherwise
+     */
+    public boolean isDialogueComplete() {
+        return dialogueIndex >= phrases.size();
+    }
+    
+    /**
      * Checks if this character is interested in a specific object based on its attributes.
      */
     public boolean wants(GameObject item) {
