@@ -159,28 +159,28 @@
     },
     {
       "name": "Crate of Carrots",
-      "description": "A wooden crate filled with fresh, crisp carrots. Costs 3 tickets.",
+      "description": "A wooden crate filled with fresh, crisp carrots.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Crate of Apples",
-      "description": "A wooden crate filled with red, juicy apples. Costs 3 tickets.",
+      "description": "A wooden crate filled with red, juicy apples.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Crate of Berries",
-      "description": "A wooden crate filled with fresh berries. Costs 3 tickets.",
+      "description": "A wooden crate filled with fresh berries.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Crate of Peppers",
-      "description": "A wooden crate filled with colorful peppers. Costs 3 tickets. The Rope Coil is hidden underneath this crate.",
+      "description": "A wooden crate filled with colorful peppers. The Rope Coil is hidden underneath this crate.",
       "attributes": [],
       "canPickUp": true,
       "contains": {"Rope Coil": 1}
@@ -201,28 +201,28 @@
     },
     {
       "name": "Milk Jugs",
-      "description": "Fresh milk jugs from the dairy. Costs 3 tickets.",
+      "description": "Fresh milk jugs from the dairy.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Handmade Pottery",
-      "description": "Beautiful handmade pottery crafted by local artisans. Costs 5 tickets.",
+      "description": "Beautiful handmade pottery crafted by local artisans.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Baskets",
-      "description": "Woven baskets made by skilled craftspeople. Costs 3 tickets.",
+      "description": "Woven baskets made by skilled craftspeople.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Candles",
-      "description": "Handcrafted candles with pleasant scents. Costs 3 tickets.",
+      "description": "Handcrafted candles with pleasant scents.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
@@ -236,21 +236,21 @@
     },
     {
       "name": "Oil Can",
-      "description": "A can of lubricating oil. Perfect for unrusting locks. Costs 4 tickets at Hank's stand.",
+      "description": "A can of lubricating oil. Perfect for unrusting locks.",
       "attributes": ["oil"],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Small Wrench",
-      "description": "A small wrench useful for repairs. Costs 3 tickets at Hank's stand.",
+      "description": "A small wrench useful for repairs.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Garden Shears",
-      "description": "Sharp garden shears for cutting. Costs 3 tickets at Hank's stand.",
+      "description": "Sharp garden shears for cutting.",
       "attributes": ["sharp"],
       "canPickUp": true,
       "contains": {}
@@ -263,22 +263,15 @@
       "contains": {}
     },
     {
-      "name": "Key",
-      "description": "A mysterious key given by Juniper. You're not sure what it's for, but it might be useful somewhere.",
-      "attributes": [],
-      "canPickUp": true,
-      "contains": {}
-    },
-    {
       "name": "Candy Apple",
-      "description": "A delicious candy-coated apple. Costs 3 tickets. Sweet enough to attract bees.",
+      "description": "A delicious candy-coated apple. Sweet enough to attract bees.",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Caramel Syrup Bottle",
-      "description": "A bottle of sweet caramel syrup. Costs 2 tickets. Very sweet and sticky.",
+      "description": "A bottle of sweet caramel syrup. Very sweet and sticky.",
       "attributes": ["sweet"],
       "canPickUp": true,
       "contains": {}
