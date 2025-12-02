@@ -1,13 +1,9 @@
 package view;
 
 import application.GameState;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.JSplitPane;
-import javax.swing.BorderFactory;
-import javax.swing.UIManager;
-import javax.swing.JButton;
-import javax.swing.JLabel;
+
+import javax.swing.*;
+import javax.swing.border.Border;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -143,6 +139,19 @@ public class MainWindow extends JFrame {
     }
 
     /**
+     * Creates Panels for each subview
+     */
+    private JPanel createCard(JComponent inner) {
+    JPanel card = new JPanel(new BorderLayout());
+    card.setBackground(new Color(255, 255, 255));
+    card.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(226, 232, 240)),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+    ));
+    card.add(inner, BorderLayout.CENTER);
+    return card;
+    }
+
+    /**
      * Arranges the subviews within the main window using standard
      * Swing layout managers.
      */
@@ -175,7 +184,7 @@ public class MainWindow extends JFrame {
         // Center the command panel vertically to align with image
         JPanel commandWrapper = new JPanel(new BorderLayout());
         commandWrapper.setBackground(new Color(250, 245, 235));
-        commandWrapper.add(commandPanel, BorderLayout.NORTH);
+        commandWrapper.add(createCard(commandPanel), BorderLayout.NORTH);
         leftPanel.add(commandWrapper, BorderLayout.CENTER);
         mainContent.add(leftPanel, BorderLayout.WEST);
         
@@ -183,7 +192,7 @@ public class MainWindow extends JFrame {
         JPanel centerPanel = new JPanel(new BorderLayout());
         centerPanel.setBackground(new Color(250, 245, 235));
         centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        centerPanel.add(locationView, BorderLayout.CENTER);
+        centerPanel.add(createCard(locationView), BorderLayout.CENTER);
         mainContent.add(centerPanel, BorderLayout.CENTER);
         
         // Right panel - Inventory and Next Locations
@@ -195,12 +204,13 @@ public class MainWindow extends JFrame {
         // Create vertical split for inventory and exits
         JPanel inventoryWrapper = new JPanel(new BorderLayout());
         inventoryWrapper.setBackground(new Color(250, 245, 235));
-        inventoryWrapper.add(inventoryView, BorderLayout.CENTER);
+        inventoryWrapper.add(createCard(inventoryView), BorderLayout.CENTER);
         
         // Next Locations panel - get from LocationView
         JPanel exitsWrapper = locationView.getExitsPanelForRightSide();
-        
-        JSplitPane rightSplit = new JSplitPane(JSplitPane.VERTICAL_SPLIT, inventoryWrapper, exitsWrapper);
+        JPanel exitsCard = createCard(exitsWrapper);
+
+        JSplitPane rightSplit = new JSplitPane(JSplitPane.VERTICAL_SPLIT, inventoryWrapper, exitsCard);
         rightSplit.setResizeWeight(0.5);
         rightSplit.setDividerSize(3);
         rightSplit.setEnabled(false);
@@ -214,18 +224,16 @@ public class MainWindow extends JFrame {
         contentWrapper.setBackground(new Color(250, 245, 235));
         contentWrapper.add(descStrip, BorderLayout.NORTH);
         contentWrapper.add(mainContent, BorderLayout.CENTER);
-        
+        contentWrapper.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
         add(contentWrapper, BorderLayout.CENTER);
 
         // Bottom - Output Log and Exit button
         JPanel bottomPanel = new JPanel(new BorderLayout());
         bottomPanel.setBackground(new Color(250, 245, 235));
-        bottomPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        bottomPanel.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
         
-        JPanel logWrapper = new JPanel(new BorderLayout());
-        logWrapper.setBackground(new Color(250, 245, 235));
-        logWrapper.add(messagePanel, BorderLayout.CENTER);
-        bottomPanel.add(logWrapper, BorderLayout.CENTER);
+        JPanel logCard = createCard(messagePanel);
+        bottomPanel.add(logCard, BorderLayout.CENTER);
         
         JPanel exitWrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         exitWrapper.setBackground(new Color(250, 245, 235));
@@ -233,6 +241,7 @@ public class MainWindow extends JFrame {
         bottomPanel.add(exitWrapper, BorderLayout.EAST);
         
         add(bottomPanel, BorderLayout.SOUTH);
+
     }
 
     /**
@@ -249,7 +258,10 @@ public class MainWindow extends JFrame {
         // Update header - location name only (prefix is already in the label)
         if (state.getCurrentLocation() != null) {
             locationHeaderLabel.setText(state.getCurrentLocation().getName());
-            locationDescriptionLabel.setText(state.getCurrentLocation().getDescription());
+
+            String desc = state.getCurrentLocation().getDescription();
+
+            locationDescriptionLabel.setText("<html><div style='width: 1100px;'>" + desc + "</div></html>");
         }
         
         // Update turns in header
