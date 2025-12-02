@@ -1,7 +1,7 @@
 {
   "startingLocation": "Market Entrance Gate",
-  "turnLimit": 60,
-  "startMessage": "Welcome to the legendary annual Grand Boqueria Market! Your goal is to win the Golden Apple Trophy by collecting the most tickets. Help vendors, solve puzzles, and shop smart to earn tickets. You need at least 40 tickets to win, and you have 40 turns to do it. Good luck!",
+  "turnLimit": 75,
+  "startMessage": "Welcome to the legendary annual Grand Boqueria Market! Your goal is to win the Golden Apple Trophy by collecting the most tickets. Help vendors, solve puzzles, and shop smart to earn tickets. You need at least 40 tickets to win, and you have 75 turns to do it. Good luck!",
   "startingInventory": [],
   "locations": [
     {
