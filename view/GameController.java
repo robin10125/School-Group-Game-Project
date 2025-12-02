@@ -309,6 +309,7 @@ public class GameController {
     private void resetState() {
         pendingVerb = null;
         pendingSubject = null;
+        mainWindow.getCommandPanel().resetHighlights();
     }
 
     /**
