@@ -269,7 +269,11 @@ public class GameEngine {
 
         // Check for giveRules with object: null (interaction rules that fire on talk)
         for (GiveRule rule : giveRules) {
-            if (rule.appliesTo(npc)) {
+            if (rule.isTalkRule(npc)) {
+                // Mark rule as used to prevent repeated rewards
+                rule.markAsUsed();
+                
+                // Add rewards to inventory
                 for (Map.Entry<GameObject, Integer> entry : rule.getRewards().entrySet()) {
                     state.getInventory().add(entry.getKey(), entry.getValue());
                 }
@@ -298,6 +302,8 @@ public class GameEngine {
 
         for (GiveRule rule : giveRules) {
             if (rule.matches(target, item)) {
+                rule.markAsUsed();
+                
             	state.getInventory().remove(item);
                 for (Map.Entry<GameObject, Integer> entry : rule.getRewards().entrySet()) {
                     state.getInventory().add(entry.getKey(), entry.getValue());

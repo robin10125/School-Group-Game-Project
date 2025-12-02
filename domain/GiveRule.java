@@ -15,11 +15,12 @@ import java.util.Map;
  */
 public class GiveRule {
 
-    private String characterName;
-    private Selector offeredSelector;
-    private String narration;
-    private boolean endGame;
-    private Map<GameObject, Integer> rewards = new HashMap<>(); // Map of reward objects to quantities
+    private final String characterName;
+    private final Selector offeredSelector;
+    private final String narration;
+    private final boolean endGame;
+    private final Map<GameObject, Integer> rewards = new HashMap<>(); // Map of reward objects to quantities
+    private boolean used = false; // Track if this rule has been used (prevents repeated rewards)
 
     /**
      * Constructs a new get rule.
@@ -119,6 +120,45 @@ public class GiveRule {
      * @return {@code true} if the rule applies to the character and the item matches
      */
     public boolean matches(Character c, GameObject item) {
-        return appliesTo(c) && matches(item);
+        return !used && appliesTo(c) && matches(item);
+    }
+
+    /**
+     * Checks if this rule is a "talk rule" that fires when talking to the character
+     * without giving an item (i.e., when item is null).
+     * 
+     * @param c the character being talked to
+     * @return {@code true} if this rule should fire on talk (when item is null)
+     */
+    public boolean isTalkRule(Character c) {
+        if (!appliesTo(c) || used) {
+            return false;
+        }
+        // A talk rule is one where the selector matches null (no item given)
+        // Check if selector is an AttributeSelector with "__ANY__" (special marker for null)
+        if (offeredSelector instanceof AttributeSelector attrSel) {
+            return "__ANY__".equals(attrSel.getAttribute());
+        }
+        // Or if it's a NameSelector with empty string (also used as null marker)
+        if (offeredSelector instanceof NameSelector nameSel) {
+            return nameSel.getName() == null || nameSel.getName().isEmpty();
+        }
+        return false;
+    }
+
+    /**
+     * Marks this rule as used, preventing it from firing again.
+     */
+    public void markAsUsed() {
+        this.used = true;
+    }
+
+    /**
+     * Checks if this rule has been used.
+     * 
+     * @return {@code true} if the rule has been used, {@code false} otherwise
+     */
+    public boolean isUsed() {
+        return used;
     }
 }
