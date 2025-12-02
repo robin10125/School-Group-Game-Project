@@ -120,7 +120,7 @@
     },
     {
       "name": "Stage Plaza",
-      "description": "Colorful festival stage for Boqueria Ticket Contest - A competition to see who can earn the most tickets through helping vendors, solving market tasks, and shopping smart. Once you enter, you are unable to leave. The way to have the most tickets is by completing all tasks. To win, you must have at least 40 tickets. Kyle will have 39 tickets. If you win, you gain the Golden Apple Trophy and a \"WIN\" screen will pop up. If you lose, a \"LOSE\" screen will pop up.",
+      "description": "Colorful festival stage for Boqueria Ticket Contest - A competition to see who can earn the most tickets through helping vendors, solving market tasks, and shopping smart. Once you enter, you are unable to leave. The way to have the most tickets is by completing all tasks. To get the prestigious Golden Apple Trophy, you must have at least 40 tickets. ",
       "picture": "data/stage_plaza.png",
       "objects": ["Golden Apple Trophy"],
       "characters": [],
