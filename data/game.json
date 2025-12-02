@@ -1,6 +1,6 @@
 {
   "startingLocation": "Market Entrance Gate",
-  "turnLimit": 50,
+  "turnLimit": 60,
   "startMessage": "Welcome to the legendary annual Grand Boqueria Market! Your goal is to win the Golden Apple Trophy by collecting the most tickets. Help vendors, solve puzzles, and shop smart to earn tickets. You need at least 40 tickets to win, and you have 40 turns to do it. Good luck!",
   "startingInventory": [],
   "locations": [
@@ -24,7 +24,7 @@
       "connections": [
         { "label": "up", "target": "Picnic Grove", "description": "Head up to the peaceful Picnic Grove." },
         { "label": "left", "target": "Fresh Produce Row", "description": "Walk left to Fresh Produce Row where farmers sell fresh vegetables." },
-        { "label": "right", "target": "Dairy and Livestock Corner", "description": "Go right to the Dairy and Livestock Corner where animals and milk are found." }
+        { "label": "right", "target": "Dairy & Livestock Corner", "description": "Go right to the Dairy & Livestock Corner where animals and milk are found." }
       ],
       "isEnding": false,
       "requiresItem": "Map"
@@ -42,7 +42,7 @@
       "isEnding": false
     },
     {
-      "name": "Dairy and Livestock Corner",
+      "name": "Dairy & Livestock Corner",
       "description": "Goats, sheep and cows are found here. Fresh milk jugs found around. Gus the Rancher is struggling with a broken milking machine. He claims he can fix it if you find a Rope Coil. Gus will say he last saw it in the Fresh Produce Row. You must find the Rope Coil (it's under peppers crate in Location 3), pick it up and give it to him to progress to the next area. He rewards you with 6 more tickets.",
       "picture": "data/dairy_livestock_corner.png",
       "objects": ["Broken Milking Machine", "Milk Jugs"],
@@ -532,8 +532,8 @@
     {
       "character": "Juniper",
       "object": "Oil Can",
-      "text": "Juniper watches as you use the oil to unlock the shed. 'Wonderful! The shed is open now!' she exclaims. 'Here are 10 tickets and a special key - I'm not sure what it's for, but it might be useful!' She hands you 10 tickets and a mysterious key.",
-      "givesToPlayer": {"Ticket": 10, "Key": 1},
+      "text": "Juniper watches as you use the oil to unlock the shed. 'Wonderful! The shed is open now!' she exclaims.' Here are 10 tickets, Thank you so much!",
+      "givesToPlayer": {"Ticket": 10},
       "gameEnding": false
     }
   ]
