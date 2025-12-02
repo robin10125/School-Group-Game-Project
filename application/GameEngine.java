@@ -123,13 +123,7 @@ public class GameEngine {
             state.finish(true, "Congratulations, you have won!");
         }
 
-        CommandResult success = new CommandResult(
-        		true,
-                "You move to " + connection.getDestination().getName(),
-                endGame, 
-                true,
-                endGame
-                );
+        CommandResult success = new CommandResult(true, "You move to " + connection.getDestination().getName(), endGame, true, endGame);
         
         return checkEnd(success);
     }
@@ -402,66 +396,6 @@ public class GameEngine {
     	return checkEnd(new CommandResult(true, message, endGame, true, endGame));
     }
 
-    /**
-     * Buys an item from a character's shop using object-to-object exchange.
-     *
-     * @param itemName the name of the item to buy
-     * @param seller   the character selling the item
-     * @return result summary
-     */
-    public CommandResult buy(String itemName, Character seller) {
-        state.incrementTurns();
-
-        // Check if character is a shopkeeper
-        if (!seller.isShopkeeper()) {
-            return checkEnd(new CommandResult(false, seller.getName() + " doesn't sell anything.", false, false));
-        }
-
-        // Check if character is in current location
-        if (!state.getCurrentLocation().getCharacters().contains(seller)) {
-            return checkEnd(new CommandResult(false, seller.getName() + " is not here.", false, false));
-        }
-
-        // Get the cost from the shop (format: "quantity objectName")
-        Map.Entry<GameObject, Integer> cost = seller.getItemCost(itemName);
-
-        if (cost == null) {
-            return checkEnd(new CommandResult(false, seller.getName() + " doesn't sell " + itemName + ".", false, false));
-        }
-
-        final GameObject requiredObject = cost.getKey();
-        int requiredQuantity = cost.getValue();
-
-        if (requiredObject == null) {
-            return checkEnd(new CommandResult(false, "Payment object not found in the world.", false, false));
-        }
-
-        // Check if player has enough of the required object
-        int playerQuantity = state.getInventory().getQuantity(requiredObject);
-        if (playerQuantity < requiredQuantity) {
-            return checkEnd(new CommandResult(false, "You don't have enough " + requiredObject.getName() + ". " + itemName + " costs " + requiredQuantity + "x " + requiredObject.getName() + ", but you only have " + playerQuantity + ".", false, false));
-        }
-
-        // Find the item being purchased in the world
-        final GameObject item = world.getObject(itemName);
-
-        if (item == null) {
-            return checkEnd(new CommandResult(false, "Item " + itemName + " not found in the world.", false, false));
-        }
-
-        // Remove the required quantity of payment objects from inventory
-        state.getInventory().remove(requiredObject, requiredQuantity);
-
-        // Add item to inventory
-        state.getInventory().add(item);
-
-        // Check if purchasing this object should end the game
-        if (item.isWinOnPurchase()) {
-            state.finish(true, "Congratulations, you have won!");
-        }
-
-        return checkEnd(new CommandResult(true, "You bought " + itemName + " for " + requiredQuantity + "x " + requiredObject.getName() + " from " + seller.getName() + ".", false, true));
-    }
 
     /**
      * Returns the current GameState for UI refresh.

@@ -434,7 +434,7 @@
     },
     {
       "name": "Hank",
-      "description": "An older vendor at the Tools and Hardware Stand. He only accepts tickets as payment.",
+      "description": "An older vendor at the Tools and Hardware Stand.",
       "responses": [
         "Welcome to my hardware stand! Everything here costs tickets.",
         "I've got oil cans, wrenches, shears, and repair kits - all for tickets!",
@@ -442,13 +442,7 @@
       ],
       "wants": [],
       "gives": [],
-      "location": "Tools and Hardware Stand",
-      "shopItems": {
-        "Oil Can": {"item": "Ticket", "amount": 4},
-        "Small Wrench": {"item": "Ticket", "amount": 3},
-        "Garden Shears": {"item": "Ticket", "amount": 3},
-        "Repair Kit": {"item": "Ticket", "amount": 6}
-      }
+      "location": "Tools and Hardware Stand"
     },
     {
       "name": "Sophie the Sweetmaker",
@@ -460,13 +454,7 @@
       ],
       "wants": [],
       "gives": [],
-      "location": "Candy Land",
-      "shopItems": {
-        "Candy Apple": {"item": "Ticket", "amount": 3},
-        "Caramel Syrup Bottle": {"item": "Ticket", "amount": 2},
-        "Chocolate Bars": {"item": "Ticket", "amount": 2},
-        "Lollipops": {"item": "Ticket", "amount": 3}
-      }
+      "location": "Candy Land"
     },
     {
       "name": "Mara",

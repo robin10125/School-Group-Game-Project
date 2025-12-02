@@ -121,45 +121,12 @@ public class WorldFactory {
         	
         	// Convert characters from JSON to domain objects
         	for (JsonCharacter jsonChar : data.characters) {
-        		// Build shop items map from shopItems field
-        		final Map<String, Map.Entry<String, Integer>> shopItems = new HashMap<>();
-
-        		if (jsonChar.shopItems != null && !jsonChar.shopItems.isEmpty()) {
-        		    for (Map.Entry<String, JsonShopCost> entry : jsonChar.shopItems.entrySet()) {
-        		        String itemName = entry.getKey();
-        		        JsonShopCost cost = entry.getValue();
-        		        if (cost != null && cost.item != null && cost.amount != null) {
-        		            shopItems.put(itemName, Map.entry(cost.item, cost.amount));
-        		        }
-        		    }
-        		}
-        		
         		final Character character = new Character(
         			jsonChar.responses != null ? jsonChar.responses : new ArrayList<>(),
         			jsonChar.wants != null ? jsonChar.wants : new ArrayList<>(),
         			jsonChar.name,
-        			jsonChar.description,
-        			shopItems.isEmpty() ? null : shopItems
+        			jsonChar.description
         		);
-
-				// Validate shop items exist in the world
-				for (Map.Entry<String, Map.Entry<String, Integer>> entry : new HashMap<>(shopItems).entrySet()) {
-					final GameObject gameObject = world.getObject(entry.getKey());
-
-					if (gameObject == null) {
-						character.getShopItems().remove(entry.getKey());
-						System.err.println("ERROR: Object '" + entry.getKey() + "' in shop for '" + character.getName() + "' doesn't exist in game objects! Removed from shop.");
-						continue;
-					}
-
-					final Map.Entry<String, Integer> value = entry.getValue();
-					final GameObject costObject = world.getObject(value.getKey());
-
-					if (costObject == null) {
-						character.getShopItems().remove(entry.getKey());
-						System.err.println("ERROR: Cost Object '" + value.getKey() + "' in shop for '" + character.getName() + "'s " + entry.getKey() + " item' doesn't exist in game objects! Removed from shop.");
-					}
-				}
         		
         		characterMap.put(jsonChar.name, character);
         		world.addObject(character);
@@ -467,12 +434,6 @@ public class WorldFactory {
         List<String> wants;
         List<String> gives;
         String location;
-        Map<String, JsonShopCost> shopItems;  // optional - if null or empty, no shop
-    }
-    
-    private static class JsonShopCost {
-        String item;
-        Integer amount;
     }
     
     private static class JsonConnection {
