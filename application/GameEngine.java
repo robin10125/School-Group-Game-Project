@@ -106,15 +106,17 @@ public class GameEngine {
         boolean isUnlocked = state.isLocationUnlocked(newLocation.getName());
         
         // If location requires an item, check if player has it
-        if (!isUnlocked && requiredItem != null && !requiredItem.isEmpty()) {
+        if (!isUnlocked && requiredItem != null && !requiredItem.isEmpty() && !newLocation.isRequiresItemToLeave()) {
             GameObject requiredObj = world.getObject(requiredItem);
             if (requiredObj != null && state.getInventory().getQuantity(requiredObj) <= 0) {
                 return checkEnd(new CommandResult(false, "You need " + requiredItem + " to enter " + newLocation.getName() + ".", false, false));
             }
         }
 
-        if (currentLocation.isRequiresDoorFixed() && !currentLocation.isLockExits()) {
-            return checkEnd(new CommandResult(false, "This door needs to be fixed! Find a replacement item for it.", false, false));
+        if (currentLocation.getRequiresItem() != null) {
+            if (currentLocation.isRequiresItemToLeave() && !state.getInventory().contains(currentLocation.getRequiresItem())) {
+                return checkEnd(new CommandResult(false, "You need a " + currentLocation.getRequiresItem() + " to leave! Go find it.", false, false));
+            }
         }
 
         state.setCurrentLocation(newLocation);

@@ -24,8 +24,7 @@ public class Location {
     private boolean starting;
     private boolean ending;
     private boolean winOnEnter = false;
-    private boolean lockExits = false;
-    private boolean requiresDoorFixed = false;
+    private boolean requiresItemToLeave = false;
     private String requiresItem = null;
     private Map<GameObject, Integer> objects = new HashMap<>();
     private List<Connection> connections = new ArrayList<>();
@@ -271,30 +270,13 @@ public class Location {
     }
 
     /**
-     * Indicates whether exits from this location should be locked (prevented from leaving).
-     *
-     * @return {@code true} if exits are locked, {@code false} otherwise
-     */
-    public boolean isLockExits() {
-        return lockExits;
-    }
-
-    /**
-     * Sets whether exits from this location should be locked.
-     *
-     * @param lockExits {@code true} to lock exits, {@code false} otherwise
-     */
-    public void setLockExits(boolean lockExits) {
-        this.lockExits = lockExits;
-    }
-
-    /**
-     * Indicates whether this location requires a door to be fixed before exits are accessible.
+     * Indicates whether this location requires an object in inventory to leave it.
+     * If true, then the requireItem below is used to LEAVE the area. If false, then the requireItem below is used to ENTER the area.
      *
      * @return {@code true} if door must be fixed, {@code false} otherwise
      */
-    public boolean isRequiresDoorFixed() {
-        return requiresDoorFixed;
+    public boolean isRequiresItemToLeave() {
+        return requiresItemToLeave;
     }
 
     /**
@@ -302,8 +284,8 @@ public class Location {
      *
      * @param requiresDoorFixed {@code true} if door must be fixed, {@code false} otherwise
      */
-    public void setRequiresDoorFixed(boolean requiresDoorFixed) {
-        this.requiresDoorFixed = requiresDoorFixed;
+    public void setRequiresItemToLeave(boolean requiresDoorFixed) {
+        this.requiresItemToLeave = requiresDoorFixed;
     }
 
     /**

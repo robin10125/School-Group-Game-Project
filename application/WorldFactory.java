@@ -143,11 +143,8 @@ public class WorldFactory {
         		);
         		
         		// Set location-specific flags
-        		if (jsonLoc.lockExits != null) {
-        			location.setLockExits(jsonLoc.lockExits);
-        		}
-        		if (jsonLoc.requiresDoorFixed != null) {
-        			location.setRequiresDoorFixed(jsonLoc.requiresDoorFixed);
+        		if (jsonLoc.requiresItemToLeave != null) {
+        			location.setRequiresItemToLeave(jsonLoc.requiresItemToLeave);
         		}
         		if (jsonLoc.winOnEnter != null && jsonLoc.winOnEnter) {
         		    location.setWinOnEnter(true);
@@ -405,8 +402,7 @@ public class WorldFactory {
         List<String> characters;
         List<JsonConnection> connections;
         boolean isEnding;
-        Boolean lockExits;
-        Boolean requiresDoorFixed;
+        Boolean requiresItemToLeave;
         Boolean winOnEnter;
         String requiresItem;  // Name of item required in inventory to enter this location
     }

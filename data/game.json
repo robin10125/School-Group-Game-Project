@@ -110,7 +110,7 @@
       "name": "Storage Barn",
       "description": "A large, slightly dusty wooden barn used by market staff to store inventory. There's many barrels for different vendors, but none of them are labelled. Barn is kinda messy like someone moved stuff around in a hurry. You walk deeper inside to look around, the door handle suddenly snaps off, falling to the floor and now you're stuck inside the storage barn. You must search the barn, find the items in the barrels or around them to find a way to repair or replace the broken handle and escape.",
       "picture": "data/storage_barn.png",
-      "objects": ["Broken Door Handle", "Metal Lever", "Locked Storage Cabinet", "Storage Barrel 1", "Storage Barrel 2", "Storage Barrel 3"],
+      "objects": ["Broken Door Handle", "Locked Storage Cabinet", "Storage Barrel 1", "Storage Barrel 2", "Storage Barrel 3"],
       "characters": [],
       "connections": [
         { "label": "up", "target": "Stage Plaza", "description": "Go up to the Stage Plaza (once you've fixed the door)." },
@@ -118,7 +118,8 @@
         { "label": "down", "target": "Fresh Produce Row", "description": "Go down to Fresh Produce Row (once you've fixed the door)." }
       ],
       "isEnding": false,
-      "requiresDoorFixed": true
+      "requiresItem": "Replacement Handle",
+      "requiresItemToLeave": true
     },
     {
       "name": "Stage Plaza",
@@ -161,28 +162,28 @@
       "name": "Crate of Carrots",
       "description": "A wooden crate filled with fresh, crisp carrots.",
       "attributes": [],
-      "canPickUp": true,
+      "canPickUp": false,
       "contains": {}
     },
     {
       "name": "Crate of Apples",
       "description": "A wooden crate filled with red, juicy apples.",
       "attributes": [],
-      "canPickUp": true,
+      "canPickUp": false,
       "contains": {}
     },
     {
       "name": "Crate of Berries",
       "description": "A wooden crate filled with fresh berries.",
       "attributes": [],
-      "canPickUp": true,
+      "canPickUp": false,
       "contains": {}
     },
     {
       "name": "Crate of Peppers",
       "description": "A wooden crate filled with colorful peppers. The Rope Coil is hidden underneath this crate.",
       "attributes": [],
-      "canPickUp": true,
+      "canPickUp": false,
       "contains": {"Rope Coil": 1}
     },
     {
@@ -351,7 +352,7 @@
       "description": "A heavy wooden storage barrel. Worth a look underneath.",
       "attributes": ["barrel", "ticketSource"],
       "canPickUp": false,
-      "contains": {"Replacement Handle": 1}
+      "contains": {"Metal Lever": 1}
     },
     {
       "name": "Golden Apple Trophy",
@@ -483,10 +484,10 @@
       "produces": []
     },
     {
-      "object": "Replacement Handle",
+      "object": "Metal Lever",
       "with": "Broken Door Handle",
       "text": "You replace the broken door handle with the replacement handle. The door is now fixed and works perfectly! You can now escape the storage barn and all exits are accessible.",
-      "produces": []
+      "produces": ["Replacement Handle"]
     },
     {
       "object": "Repair Kit",
