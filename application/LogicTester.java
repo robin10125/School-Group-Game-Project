@@ -105,7 +105,7 @@ public class LogicTester {
         
         // Setup Location
         Location room = new Location("Room", "Desc", null, true, false);
-        room.addObject(door);
+        room.addObject(door, 1);
         
         // Setup Connection (Locked)
 //        Connection exit = new Connection("North", "Exit", "Outside", "North", false, false, true);
@@ -176,7 +176,7 @@ public class LogicTester {
         // 4. SETUP: The Engine
         GameState state = new GameState(cell, new ArrayList<>(), 10, "Start", Arrays.asList(cell));
         state.getInventory().add(key); // Player has key
-        cell.addObject(door);          // Door is in the room
+        cell.addObject(door, 1);          // Door is in the room
         
         // Use the testing constructor
         GameEngine engine = new GameEngine(new World(), List.of(unlockRule), new ArrayList<>(), state);

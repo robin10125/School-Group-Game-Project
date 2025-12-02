@@ -4,6 +4,7 @@ import domain.*;
 import domain.Character;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -125,7 +126,7 @@ public class GameEngine {
         }
 
         state.getInventory().remove(obj);
-        state.getCurrentLocation().addObject(obj);
+        state.getCurrentLocation().addObject(obj, 1);
         return checkEnd(new CommandResult(true, "You dropped " + obj.getName(), false, true));
     }
 
@@ -160,9 +161,22 @@ public class GameEngine {
 
     	if (!contents.isEmpty()) {
     		examine_text.append("\nContains: ");
-    		for (GameObject inner : contents){
-    			examine_text.append("\n").append(inner.getName());
-                state.getCurrentLocation().addObject(inner);
+    		// Count quantities of each object type
+    		Map<GameObject, Integer> quantityMap = new HashMap<>();
+    		for (GameObject inner : contents) {
+    			quantityMap.put(inner, quantityMap.getOrDefault(inner, 0) + 1);
+    		}
+    		
+    		for (Map.Entry<GameObject, Integer> entry : quantityMap.entrySet()) {
+    			GameObject inner = entry.getKey();
+    			int quantity = entry.getValue();
+    			if (quantity > 1) {
+    				examine_text.append("\n").append(inner.getName()).append(" (x").append(quantity).append(")");
+    			} else {
+    				examine_text.append("\n").append(inner.getName());
+    			}
+
+                state.getCurrentLocation().addObject(inner, entry.getValue());
     		}
             obj.getContained().clear();
     		
@@ -182,21 +196,40 @@ public class GameEngine {
 
         for (UseRule rule : useRules) {
             if (rule.matches(subject, target)) {
-                
-            	//determine source of items
-            	boolean subjectInInv = state.getInventory().contains(subject);
-                boolean targetInInv = state.getInventory().contains(target);
-                
-            	List<GameObject> produced = rule.getProducts();
-                for (GameObject obj : produced) {
-                	state.getCurrentLocation().addObject(obj);
+
+                //determine source of items
+                boolean subjectInInv = state.getInventory().contains(subject);
+                boolean targetInInv = (target != null) && state.getInventory().contains(target);
+
+                // Determines where results will go
+                boolean resultsToInventory = false;
+                if (subjectInInv) {
+                    if (target == null) {
+                        resultsToInventory = true;
+                    } else {
+                        if (targetInInv) {
+                            resultsToInventory = true;
+                        }
+                    }
                 }
-                
+
+                // Produced Objects
+                List <GameObject> produced = rule.getProducts();
+                for (GameObject obj : produced) {
+                	if (resultsToInventory) {
+                        state.getInventory().add(obj);
+                    } else {
+                        state.getCurrentLocation().addObject(obj);
+                    }
+                }
+
+                // Spawn any characters
                 List<Character> characters = rule.getCharacters();
                 for (Character character : characters) {
                 	state.getCurrentLocation().addCharacter(character);
                 }
-                
+
+                // Add any new connections
                 List<Connection> connections = rule.getConnections();
                 for (Connection connection : connections) {
                 	state.getCurrentLocation().addConnection(connection);
@@ -209,10 +242,13 @@ public class GameEngine {
                     state.getCurrentLocation().removeObject(subject);
                 }
 
-                if (targetInInv) {
-                    state.getInventory().remove(target);
-                } else {
-                    state.getCurrentLocation().removeObject(target);
+                // Remove target if there is one
+                if (target != null) {
+                    if (targetInInv) {
+                        state.getInventory().remove(target);
+                    } else {
+                        state.getCurrentLocation().removeObject(target);
+                    }
                 }
                 
             	return checkEnd(new CommandResult(true, rule.getNarration(), false, true));
@@ -283,7 +319,24 @@ public class GameEngine {
     	if(!state.getCurrentLocation().getObjects().contains(obj)) return checkEnd(new CommandResult(false, "That object isn't here.", false, false));
     	
     	//check if object is fixed
-    	if (obj.isFixed()) return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
+    	if (!obj.isPickable()) {
+            return checkEnd(new CommandResult(false, "You can't pick that up", false, false));
+        }
+    	
+    	// Check if object has requirements
+    	if (obj.hasRequirements()) {
+    	    GameObject requiredObj = world.getObject(obj.getRequiresObjectName());
+
+            if (requiredObj == null) {
+    	        return checkEnd(new CommandResult(false, "Required object " + obj.getRequiresObjectName() + " not found in world.", false, false));
+    	    }
+
+    	    int playerQuantity = state.getInventory().getQuantity(requiredObj);
+
+            if (playerQuantity < obj.getRequiresMinCount()) {
+    	        return checkEnd(new CommandResult(false, "You need at least " + obj.getRequiresMinCount() + " " + obj.getRequiresObjectName() + " to pick up " + obj.getName() + ". You only have " + playerQuantity + ".", false, false));
+    	    }
+    	}
     	
     	//move object to inventory
     	state.getCurrentLocation().removeObject(obj);
