@@ -138,14 +138,14 @@
       "description": "Market tickets - the currency of the Grand Boqueria Market. Use these to purchase items and participate in the contest.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Map",
       "description": "A detailed map of the Grand Boqueria Market showing all locations and vendor stalls.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Lost Child",
@@ -153,210 +153,210 @@
       "picture": "lost_child.jpg",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Crate of Carrots",
       "description": "A wooden crate filled with fresh, crisp carrots. Costs 3 tickets.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Crate of Apples",
       "description": "A wooden crate filled with red, juicy apples. Costs 3 tickets.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Crate of Berries",
       "description": "A wooden crate filled with fresh berries. Costs 3 tickets.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Crate of Peppers",
       "description": "A wooden crate filled with colorful peppers. Costs 3 tickets. The Rope Coil is hidden underneath this crate.",
       "attributes": [],
       "canPickUp": true,
-      "contains": ["Rope Coil"]
+      "contains": {"Rope Coil": 1}
     },
     {
       "name": "Rope Coil",
       "description": "A sturdy coil of rope. Gus the Rancher needs this to fix his broken milking machine.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Broken Milking Machine",
       "description": "A broken milking machine that needs a rope coil to be fixed. It's currently non-functional.",
       "attributes": ["broken"],
       "canPickUp": false,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Milk Jugs",
       "description": "Fresh milk jugs from the dairy. Costs 3 tickets.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Handmade Pottery",
       "description": "Beautiful handmade pottery crafted by local artisans. Costs 5 tickets.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Baskets",
       "description": "Woven baskets made by skilled craftspeople. Costs 3 tickets.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Candles",
       "description": "Handcrafted candles with pleasant scents. Costs 3 tickets.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Rusted Shed Lock",
       "description": "A heavily rusted lock on Juniper's shed. It needs oil to be unrusted and unlocked.",
       "attributes": ["rusted"],
       "canPickUp": false,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Oil Can",
       "description": "A can of lubricating oil. Perfect for unrusting locks. Costs 4 tickets at Hank's stand.",
       "attributes": ["oil"],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Small Wrench",
       "description": "A small wrench useful for repairs. Costs 3 tickets at Hank's stand.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Garden Shears",
       "description": "Sharp garden shears for cutting. Costs 3 tickets at Hank's stand.",
       "attributes": ["sharp"],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Repair Kit",
       "description": "A complete repair kit with various tools. Costs 6 tickets at Hank's stand.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Key",
       "description": "A mysterious key given by Juniper. You're not sure what it's for, but it might be useful somewhere.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Candy Apple",
       "description": "A delicious candy-coated apple. Costs 3 tickets. Sweet enough to attract bees.",
       "attributes": ["sweet"],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Caramel Syrup Bottle",
       "description": "A bottle of sweet caramel syrup. Costs 2 tickets. Very sweet and sticky.",
       "attributes": ["sweet"],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Lollipops",
       "description": "Colorful lollipops in various flavors. Costs vary. Sweet treats.",
       "attributes": ["sweet"],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Chocolate Bars",
       "description": "Rich chocolate bars. Costs 2 tickets. Sweet and delicious.",
       "attributes": ["sweet"],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Bee Cluster",
       "description": "A large cluster of bees blocking access to the donation chest. They're attracted to sweet things.",
       "attributes": [],
       "canPickUp": false,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Donation Chest",
       "description": "A donation chest containing 9 tickets. It's currently blocked by bees.",
       "attributes": [],
       "canPickUp": false,
-      "contains": {"Ticket": 9}
+      "contains": {}
     },
     {
       "name": "Broken Door Handle",
       "description": "A broken door handle that snapped off. You need to replace it to escape the storage barn.",
       "attributes": ["broken"],
       "canPickUp": false,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Replacement Handle",
       "description": "A replacement door handle that can fix the broken one in the storage barn.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Metal Lever",
       "description": "A metal lever that might be useful for repairs or opening things.",
       "attributes": [],
       "canPickUp": true,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Locked Storage Cabinet",
       "description": "A locked storage cabinet. It requires a key to open.",
       "attributes": ["locked"],
       "canPickUp": false,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Storage Barrel 1",
       "description": "A heavy wooden storage barrel. You might be able to lift it to see what's underneath.",
       "attributes": ["barrel", "ticketSource"],
       "canPickUp": false,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Storage Barrel 2",
       "description": "A heavy wooden storage barrel. Maybe something's hidden beneath it.",
       "attributes": ["barrel", "ticketSource"],
       "canPickUp": false,
-      "contains": []
+      "contains": {}
     },
     {
       "name": "Storage Barrel 3",
       "description": "A heavy wooden storage barrel. Worth a look underneath.",
       "attributes": ["barrel", "ticketSource"],
       "canPickUp": false,
-      "contains": ["Replacement Handle"]
+      "contains": {"Replacement Handle": 1}
     },
     {
       "name": "Golden Apple Trophy",
@@ -368,7 +368,7 @@
         "objectName": "Ticket",
         "minCount": 40
       },
-      "contains": []
+      "contains": {}
     }
   ],
   "characters": [

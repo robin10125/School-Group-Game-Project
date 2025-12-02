@@ -219,7 +219,7 @@ public class GameEngine {
                 	if (resultsToInventory) {
                         state.getInventory().add(obj);
                     } else {
-                        state.getCurrentLocation().addObject(obj);
+                        state.getCurrentLocation().addObject(obj, 1);
                     }
                 }
 
