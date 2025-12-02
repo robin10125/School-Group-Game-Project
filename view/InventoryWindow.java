@@ -28,6 +28,7 @@ public class InventoryWindow extends JFrame {
     private Consumer<GameObject> dropCallback; // Callback for dropping items
     private Consumer<GameObject> examineCallback; // Callback for examining items
     private Consumer<GameObject> useCallback; // Callback for using items
+    private Consumer<GameObject> giveCallback;    // NEW Callback for giving items 
 
     /**
      * Constructs a new InventoryWindow.
@@ -227,12 +228,27 @@ public class InventoryWindow extends JFrame {
                 dropCallback.accept(item);
             }
         });
-        
+
+        JButton giveButton = new JButton("Give");   // NEW
+        giveButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        giveButton.setBackground(new Color(255, 165, 0));        // orange-ish
+        giveButton.setForeground(Color.WHITE);
+        giveButton.setOpaque(true);
+        giveButton.setBorderPainted(false);
+        giveButton.setPreferredSize(new Dimension(80, 30));
+        giveButton.addActionListener(e -> {
+            if (giveCallback != null) {
+                giveCallback.accept(item);
+            }
+        });
+
+
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         buttonPanel.setBackground(card.getBackground());
         buttonPanel.add(examineButton);
         buttonPanel.add(useButton);
         buttonPanel.add(dropButton);
+        buttonPanel.add(giveButton);     // NEW
         card.add(buttonPanel, BorderLayout.SOUTH);
         
         return card;
@@ -261,6 +277,14 @@ public class InventoryWindow extends JFrame {
     public void setUseCallback(Consumer<GameObject> callback) {
         this.useCallback = callback;
     }
+
+    /**
+     * Sets a callback to be executed when an item is given.
+     * @param callback the callback that receives the GameObject to give
+     */
+    public void setGiveCallback(Consumer<GameObject> callback) {    // NEW
+        this.giveCallback = callback;
+    }   
     
     /**
      * Sets a callback to be executed when the window is closed.
