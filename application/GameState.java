@@ -22,6 +22,7 @@ public class GameState {
     private String currentLocationName;
     private final Inventory inventory;
     private final Map<String, Location> allLocations = new HashMap<>();
+    private final List<String> locationsUnlocked = new ArrayList<>();
     private int turnsTaken = 0;
     private final int turnLimit;
     private boolean finished = false;
@@ -199,5 +200,35 @@ public class GameState {
      */
     public void setLastOutput(String message) {
         this.lastOutput = message;
+    }
+    
+    /**
+     * Unlocks a location, allowing the player to enter it.
+     *
+     * @param locationName the name of the location to unlock
+     */
+    public void unlockLocation(String locationName) {
+        if (locationName != null && !locationsUnlocked.contains(locationName)) {
+            locationsUnlocked.add(locationName);
+        }
+    }
+    
+    /**
+     * Checks if a location is unlocked.
+     *
+     * @param locationName the name of the location to check
+     * @return true if the location is unlocked, false otherwise
+     */
+    public boolean isLocationUnlocked(String locationName) {
+        return locationName != null && locationsUnlocked.contains(locationName);
+    }
+    
+    /**
+     * Returns the list of unlocked locations.
+     *
+     * @return a list of unlocked location names
+     */
+    public List<String> getLocationsUnlocked() {
+        return new ArrayList<>(locationsUnlocked);
     }
 }

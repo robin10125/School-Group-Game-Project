@@ -26,6 +26,7 @@ public class Location {
     private boolean winOnEnter = false;
     private boolean lockExits = false;
     private boolean requiresDoorFixed = false;
+    private String requiresItem = null;
     private Map<GameObject, Integer> objects = new HashMap<>();
     private List<Connection> connections = new ArrayList<>();
     private List<Character> characters = new ArrayList<>();
@@ -151,8 +152,14 @@ public class Location {
       * @param amount the quantity to add
       */
      public void addObject(GameObject obj, int amount) {
-         if (obj != null && !objects.containsKey(obj)) {
-             objects.put(obj, amount);
+         if (obj != null) {
+             // If object already exists, add to the existing quantity
+             if (objects.containsKey(obj)) {
+                 objects.put(obj, objects.get(obj) + amount);
+             } else {
+                 // If object doesn't exist, add it with the specified quantity
+                 objects.put(obj, amount);
+             }
          }
      }
 
@@ -163,6 +170,39 @@ public class Location {
      */
     public void removeObject(GameObject obj) {
         objects.remove(obj);
+    }
+    
+    /**
+     * Gets the quantity of a specific object at this location.
+     *
+     * @param obj the object to check
+     * @return the quantity of the object, or 0 if null
+     */
+    public int getQuantity(GameObject obj) {
+        if (obj == null) {
+            return 0;
+        }
+        return this.objects.getOrDefault(obj, 0);
+    }
+    
+    /**
+     * Removes a specific quantity of an object from this location.
+     *
+     * @param obj the object to remove
+     * @param quantity the quantity to remove
+     */
+    public void removeObject(GameObject obj, int quantity) {
+        if (obj == null || quantity <= 0) {
+            return;
+        }
+        
+        int currentQuantity = this.objects.getOrDefault(obj, 0);
+
+        if (currentQuantity <= quantity) {
+            this.objects.remove(obj);
+        } else {
+            this.objects.put(obj, currentQuantity - quantity);
+        }
     }
 
     /**
@@ -282,6 +322,24 @@ public class Location {
      */
     public void setWinOnEnter(boolean winOnEnter) {
         this.winOnEnter = winOnEnter;
+    }
+    
+    /**
+     * Gets the name of the item required in inventory to enter this location.
+     *
+     * @return the required item name, or null if no item is required
+     */
+    public String getRequiresItem() {
+        return this.requiresItem;
+    }
+    
+    /**
+     * Sets the name of the item required in inventory to enter this location.
+     *
+     * @param requiresItem the name of the required item, or null if no item is required
+     */
+    public void setRequiresItem(String requiresItem) {
+        this.requiresItem = requiresItem;
     }
     
     

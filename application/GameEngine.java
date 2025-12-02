@@ -92,13 +92,30 @@ public class GameEngine {
     public CommandResult go(Connection connection) {
         
     	state.incrementTurns();
-    
+
         if (connection.getDestination() == null) {
             return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
         }
 
         Location newLocation = connection.getDestination();
+        
+        // Check if location requires an item in inventory and isn't unlocked.
+        final String requiredItem = newLocation.getRequiresItem();
+        boolean isUnlocked = state.isLocationUnlocked(newLocation.getName());
+        
+        // If location requires an item, check if player has it
+        if (!isUnlocked && requiredItem != null && !requiredItem.isEmpty()) {
+            GameObject requiredObj = world.getObject(requiredItem);
+            if (requiredObj != null && state.getInventory().getQuantity(requiredObj) <= 0) {
+                return checkEnd(new CommandResult(false, "You need " + requiredItem + " to enter " + newLocation.getName() + ".", false, false));
+            }
+        }
+
         state.setCurrentLocation(newLocation);
+
+        if (!isUnlocked) {
+            state.unlockLocation(newLocation.getName());
+        }
 
         // Check if entering this location should end the game
         boolean endGame = newLocation.isWinOnEnter();
@@ -106,13 +123,7 @@ public class GameEngine {
             state.finish(true, "Congratulations, you have won!");
         }
 
-        CommandResult success = new CommandResult(
-        		true,
-                "You move to " + connection.getDestination().getName(),
-                endGame, 
-                true,
-                endGame
-                );
+        CommandResult success = new CommandResult(true, "You move to " + connection.getDestination().getName(), endGame, true, endGame);
         
         return checkEnd(success);
     }
@@ -272,27 +283,35 @@ public class GameEngine {
     public CommandResult talk(Character npc) {
         state.incrementTurns();
 
+        // Get the current phrase (this increments dialogueIndex)
+        String phrase = npc.getPhrase();
+        
+        // Check if dialogue is now complete after getting this phrase
+        boolean dialogueComplete = npc.isDialogueComplete();
+
         // Check for giveRules with object: null (interaction rules that fire on talk)
         for (GiveRule rule : giveRules) {
-            if (rule.isTalkRule(npc)) {
+            if (rule.isTalkRule(npc) && dialogueComplete && !rule.isUsed()) {
                 // Mark rule as used to prevent repeated rewards
                 rule.markAsUsed();
                 
-                // Add rewards to inventory
+                // Drop rewards on the ground (current location)
                 for (Map.Entry<GameObject, Integer> entry : rule.getRewards().entrySet()) {
-                    state.getInventory().add(entry.getKey(), entry.getValue());
+                    state.getCurrentLocation().addObject(entry.getKey(), entry.getValue());
                 }
 
                 boolean endGame = rule.endsGame();
                 if (endGame) {
                     state.finish(true, "Congratulations, you have won!");
                 }
-                return checkEnd(new CommandResult(true, rule.getNarration(), endGame, true, endGame));
+
+                String combinedMessage = phrase + "\n\n" + rule.getNarration();
+                return checkEnd(new CommandResult(true, combinedMessage, endGame, true, endGame));
             }
         }
 
         // Normal talk - return character's phrase
-        return checkEnd(new CommandResult(true, npc.getPhrase(), false, false));
+        return checkEnd(new CommandResult(true, phrase, false, false));
     }
 
     /**
@@ -349,9 +368,15 @@ public class GameEngine {
     	    }
     	}
     	
-    	//move object to inventory
-    	state.getCurrentLocation().removeObject(obj);
-    	state.getInventory().add(obj);
+    	// Get the quantity of the object at this location
+    	int quantity = state.getCurrentLocation().getQuantity(obj);
+    	if (quantity <= 0) {
+    	    return checkEnd(new CommandResult(false, "That object isn't here.", false, false));
+    	}
+    	
+    	// Remove the full quantity from location and add to inventory
+    	state.getCurrentLocation().removeObject(obj, quantity);
+    	state.getInventory().add(obj, quantity);
     	
     	// Check if picking up this object should end the game
     	boolean endGame = obj.isWinOnPickup();
@@ -360,69 +385,17 @@ public class GameEngine {
     	    state.finish(true, "Congratulations, you have won!");
     	}
     	
-    	return checkEnd(new CommandResult(true, "You pick up " + obj.getName(), endGame, true, endGame));
+    	String message;
+
+        if (quantity > 1) {
+            message = "You pick up " + obj.getName() + " (" + quantity + "x)";
+        } else {
+            message = "You pick up " + obj.getName();
+        }
+
+    	return checkEnd(new CommandResult(true, message, endGame, true, endGame));
     }
 
-    /**
-     * Buys an item from a character's shop using object-to-object exchange.
-     *
-     * @param itemName the name of the item to buy
-     * @param seller   the character selling the item
-     * @return result summary
-     */
-    public CommandResult buy(String itemName, Character seller) {
-        state.incrementTurns();
-
-        // Check if character is a shopkeeper
-        if (!seller.isShopkeeper()) {
-            return checkEnd(new CommandResult(false, seller.getName() + " doesn't sell anything.", false, false));
-        }
-
-        // Check if character is in current location
-        if (!state.getCurrentLocation().getCharacters().contains(seller)) {
-            return checkEnd(new CommandResult(false, seller.getName() + " is not here.", false, false));
-        }
-
-        // Get the cost from the shop (format: "quantity objectName")
-        Map.Entry<GameObject, Integer> cost = seller.getItemCost(itemName);
-
-        if (cost == null) {
-            return checkEnd(new CommandResult(false, seller.getName() + " doesn't sell " + itemName + ".", false, false));
-        }
-
-        final GameObject requiredObject = cost.getKey();
-        int requiredQuantity = cost.getValue();
-
-        if (requiredObject == null) {
-            return checkEnd(new CommandResult(false, "Payment object not found in the world.", false, false));
-        }
-
-        // Check if player has enough of the required object
-        int playerQuantity = state.getInventory().getQuantity(requiredObject);
-        if (playerQuantity < requiredQuantity) {
-            return checkEnd(new CommandResult(false, "You don't have enough " + requiredObject.getName() + ". " + itemName + " costs " + requiredQuantity + "x " + requiredObject.getName() + ", but you only have " + playerQuantity + ".", false, false));
-        }
-
-        // Find the item being purchased in the world
-        final GameObject item = world.getObject(itemName);
-
-        if (item == null) {
-            return checkEnd(new CommandResult(false, "Item " + itemName + " not found in the world.", false, false));
-        }
-
-        // Remove the required quantity of payment objects from inventory
-        state.getInventory().remove(requiredObject, requiredQuantity);
-
-        // Add item to inventory
-        state.getInventory().add(item);
-
-        // Check if purchasing this object should end the game
-        if (item.isWinOnPurchase()) {
-            state.finish(true, "Congratulations, you have won!");
-        }
-
-        return checkEnd(new CommandResult(true, "You bought " + itemName + " for " + requiredQuantity + "x " + requiredObject.getName() + " from " + seller.getName() + ".", false, true));
-    }
 
     /**
      * Returns the current GameState for UI refresh.
