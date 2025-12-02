@@ -139,6 +139,7 @@ public class GameController {
                 case "DROP": mainWindow.displayMessage("Select an item to drop."); break;
                 case "TALK": mainWindow.displayMessage("Select a character to talk to."); break;
                 case "EXAMINE": mainWindow.displayMessage("Select a fixed object to examine."); break;
+                case "USE": mainWindow.displayMessage("Select an object to use."); break; //NEW
                 case "GIVE": // NEW
                     mainWindow.displayMessage("Open the inventory and click Give on an item."); 
                     // Optionally auto-open inventory:
