@@ -51,6 +51,7 @@
         { "label": "left", "target": "Market Main Square", "description": "Go left back to the Market Main Square." },
         { "label": "up", "target": "Arts and Crafts Lane", "description": "Head up to Arts and Crafts Lane where artisans sell their wares." }
       ],
+      "requiresItem": "Lost Child-Obj",
       "isEnding": false
     },
     {
@@ -416,7 +417,7 @@
         "Have you seen my daughter?",
         "Oh my thank you for bringing her back! Here's 10 tickets."
       ],
-      "wants": ["Lost Child"],
+      "wants": ["Lost Child-Obj"],
       "gives": ["Ticket"],
       "location": "Dairy and Livestock Corner"
     },
@@ -517,9 +518,9 @@
     },
     {
       "character": "Child's Mother",
-      "object": "Lost Child",
-      "text": "You bring the lost child to her mother. The mother is overjoyed! 'Thank you so much for bringing my daughter back!' she exclaims. 'Here are 5 tickets as a reward!'",
-      "givesToPlayer": {"Ticket": 5},
+      "object": "Lost Child-Obj",
+      "text": "You bring the lost child to her mother. The mother is overjoyed! 'Thank you so much for bringing my daughter back!' she exclaims. 'Here are 10 tickets as a reward!'",
+      "givesToPlayer": {"Ticket": 10},
       "gameEnding": false
     },
     {

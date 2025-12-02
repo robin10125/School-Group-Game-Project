@@ -62,6 +62,24 @@ public class GameController {
         this.inventoryWindow.setOnCloseCallback(() -> {
             mainWindow.getCommandPanel().resetHighlights();
         });
+        
+        // Set callbacks for inventory window actions
+        this.inventoryWindow.setDropCallback((GameObject item) -> {
+            executeDrop(item);
+            // Refresh inventory window after drop
+            inventoryWindow.updateInventory(engine.getState().getInventory());
+        });
+        
+        this.inventoryWindow.setExamineCallback((GameObject item) -> {
+            executeExamine(item);
+            // Refresh inventory window after examine (in case contents were revealed)
+            inventoryWindow.updateInventory(engine.getState().getInventory());
+        });
+        
+        this.inventoryWindow.setUseCallback((GameObject item) -> {
+            // Start use sequence with this item as the subject
+            startUseSequence(item);
+        });
     }
 
     /**
@@ -115,7 +133,7 @@ public class GameController {
                 case "PICKUP": mainWindow.displayMessage("Select an item to pick up."); break;
                 case "DROP": mainWindow.displayMessage("Select an item to drop."); break;
                 case "TALK": mainWindow.displayMessage("Select a character to talk to."); break;
-                case "USE": mainWindow.displayMessage("Select the first item to use."); break;
+                case "EXAMINE": mainWindow.displayMessage("Select a fixed object to examine."); break;
                 case "INVENTORY": 
                     // Open inventory window
                     inventoryWindow.updateInventory(engine.getState().getInventory());
@@ -160,9 +178,7 @@ public class GameController {
         menu.getNewGameItem().addActionListener(e -> {
             // Logic to restart game
             engine = new GameEngine("data/game.json");
-            // initializeGame();
-            mainWindow.displayMessage("New game started.");
-            mainWindow.enableInput();
+            initializeGame(); // Re-initialize the game with new engine
         });
 
         // Quit
@@ -307,7 +323,17 @@ public class GameController {
                 break;
 
             case "EXAMINE":
-                mainWindow.displayMessage(engine.examine(target).getMessage());
+                // Only allow examining fixed objects from main menu
+                if (target.isFixed()) {
+                    CommandResult examineResult = engine.examine(target);
+                    mainWindow.displayMessage(examineResult.getMessage());
+                    mainWindow.refresh(engine.getState());
+                    if (inventoryWindow != null && inventoryWindow.isVisible()) {
+                        inventoryWindow.updateInventory(engine.getState().getInventory());
+                    }
+                } else {
+                    mainWindow.displayMessage("You can only examine fixed objects. Use the inventory window to examine items you're carrying.");
+                }
                 resetState();
                 break;
 
@@ -315,12 +341,9 @@ public class GameController {
                 if (target instanceof Character) {
                     CommandResult res = engine.talk((Character) target);
                     mainWindow.displayMessage(res.getMessage());
-                    if (res.hasStateChanged()) {
-                        mainWindow.refresh(engine.getState());
-                        // Update inventory window if visible
-                        if (inventoryWindow != null && inventoryWindow.isVisible()) {
-                            inventoryWindow.updateInventory(engine.getState().getInventory());
-                        }
+                    mainWindow.refresh(engine.getState());
+                    if (inventoryWindow != null && inventoryWindow.isVisible()) {
+                        inventoryWindow.updateInventory(engine.getState().getInventory());
                     }
                 } else {
                     mainWindow.displayMessage("You can't talk to that.");
@@ -432,6 +455,28 @@ public class GameController {
         CommandResult result = engine.pickUp(item);
         processResult(result);
     }
+    
+    /**
+     * Executes an "examine" command on an object.
+     *
+     * @param item the object to examine
+     */
+    public void executeExamine(GameObject item) {
+        CommandResult result = engine.examine(item);
+        processResult(result);
+    }
+    
+    /**
+     * Starts a use sequence with the given item as the subject.
+     * The user will then need to select a target object.
+     *
+     * @param subject the object to use
+     */
+    public void startUseSequence(GameObject subject) {
+        pendingVerb = "USE";
+        pendingSubject = subject;
+        mainWindow.displayMessage("Using " + subject.getName() + ". Select a target object or location.");
+    }
 
     /**
      * Processes the result of a command by updating the UI and
@@ -441,6 +486,9 @@ public class GameController {
      */
     private void processResult(CommandResult result) {
         mainWindow.displayMessage(result.getMessage());
+        
+        mainWindow.refresh(engine.getState());
+        
         // Update inventory window if visible
         if (inventoryWindow != null && inventoryWindow.isVisible()) {
             inventoryWindow.updateInventory(engine.getState().getInventory());
@@ -448,7 +496,6 @@ public class GameController {
 
         if (result.hasStateChanged()) {
             mainWindow.refresh(engine.getState());
-            // Update inventory window if visible
             if (inventoryWindow != null && inventoryWindow.isVisible()) {
                 inventoryWindow.updateInventory(engine.getState().getInventory());
             }
