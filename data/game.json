@@ -469,37 +469,37 @@
       "object": "Rope Coil",
       "with": "Broken Milking Machine",
       "text": "You give the rope coil to Gus. He quickly fixes the milking machine, and it starts working perfectly! 'Thank you so much!' he says.",
-      "produces": []
+      "givesToPlayer": {"Ticket": 6}
     },
     {
       "object": "Oil Can",
       "with": "Rusted Shed Lock",
       "text": "You pour the oil onto the rusted lock. The rust slowly dissolves, and with a click, the lock opens! The shed is now unlocked.",
-      "produces": []
+      "givesToPlayer": {}
     },
     {
       "object": "sweet",
       "with": "Bee Cluster",
       "text": "You drop something sweet near the bee cluster. The bees are immediately attracted to it and swarm away from the donation chest! The bee cluster disappears as the bees follow the sweet treat, and the path to the donation chest is now clear.",
-      "produces": []
+      "givesToPlayer": {}
     },
     {
       "object": "Metal Lever",
       "with": "Broken Door Handle",
       "text": "You replace the broken door handle with the replacement handle. The door is now fixed and works perfectly! You can now escape the storage barn and all exits are accessible.",
-      "produces": ["Replacement Handle"]
+      "givesToPlayer": {"Replacement Handle":  1}
     },
     {
       "object": "Repair Kit",
       "with": "Broken Door Handle",
       "text": "You use the repair kit to fix the broken door handle. The door is now fixed and works perfectly! You can now escape the storage barn and all exits are accessible.",
-      "produces": []
+      "givesToPlayer": {}
     },
     {
       "object": "Key",
       "with": "Locked Storage Cabinet",
       "text": "You unlock the cabinet and find a stash of extra tickets.",
-      "produces": ["Ticket"]
+      "givesToPlayer": {"Ticket": 3}
     }
   ],
   "giveRules": [
@@ -515,13 +515,6 @@
       "object": "Lost Child-Obj",
       "text": "You bring the lost child to her mother. The mother is overjoyed! 'Thank you so much for bringing my daughter back!' she exclaims. 'Here are 10 tickets as a reward!'",
       "givesToPlayer": {"Ticket": 10},
-      "gameEnding": false
-    },
-    {
-      "character": "Gus the Rancher",
-      "object": "Rope Coil",
-      "text": "Gus takes the rope coil with a big smile. 'Perfect! This is exactly what I needed!' He quickly fixes the milking machine. 'Here are 6 tickets as promised. Thank you for your help!'",
-      "givesToPlayer": {"Ticket": 6},
       "gameEnding": false
     },
     {

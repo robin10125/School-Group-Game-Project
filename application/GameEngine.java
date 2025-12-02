@@ -243,12 +243,12 @@ public class GameEngine {
                 }
 
                 // Produced Objects
-                List <GameObject> produced = rule.getProducts();
-                for (GameObject obj : produced) {
-                	if (resultsToInventory) {
-                        state.getInventory().add(obj);
+                Map<GameObject, Integer> rewards = rule.getRewards();
+                for (Map.Entry<GameObject, Integer> obj : rewards.entrySet()) {
+                    if (resultsToInventory) {
+                        state.getInventory().add(obj.getKey(), obj.getValue());
                     } else {
-                        state.getCurrentLocation().addObject(obj, 1);
+                        state.getCurrentLocation().addObject(obj.getKey(), obj.getValue());
                     }
                 }
 
