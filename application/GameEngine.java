@@ -305,10 +305,43 @@ public class GameEngine {
         // Check if this character is pickable by checking if there is a game object with same name thats pickable.
         final GameObject gameObject = this.world.getObject(npc.getName() + "-Obj");
         boolean isPickableCharacter = gameObject != null && gameObject.isPickable();
+//
+        // Check for giveRules that match items in player's inventory when talking
+        for (GiveRule rule : giveRules) {
+            if (rule.appliesTo(npc) && !rule.isUsed()) {
+                GameObject requiredItem = null;
+
+                for (GameObject invItem : state.getInventory().getItems()) {
+                    if (rule.matches(invItem)) {
+                        requiredItem = invItem;
+                        break;
+                    }
+                }
+
+                // If player has the required item, execute the give rule
+                if (requiredItem != null) {
+                    rule.markAsUsed();
+
+                    state.getInventory().remove(requiredItem);
+
+                    for (Map.Entry<GameObject, Integer> entry : rule.getRewards().entrySet()) {
+                        state.getInventory().add(entry.getKey(), entry.getValue());
+                    }
+
+                    boolean endGame = rule.endsGame();
+                    if (endGame) {
+                        state.finish(true, "Congratulations, you have won!");
+                    }
+
+                    return checkEnd(new CommandResult(true, phrase + "\n\n" + rule.getNarration(), endGame, true, endGame));
+                }
+            }
+        }
 
         // Check for giveRules with object: null (interaction rules that fire on talk)
         for (GiveRule rule : giveRules) {
             if (rule.isTalkRule(npc) && dialogueComplete && !rule.isUsed()) {
+                System.out.println("LETS GO");
                 // Mark rule as used to prevent repeated rewards
                 rule.markAsUsed();
                 
@@ -332,6 +365,33 @@ public class GameEngine {
                 }
                 
                 return checkEnd(new CommandResult(true, combinedMessage, endGame, true, endGame));
+            } else if (rule.appliesTo(npc) && !rule.isUsed()) {
+                GameObject requiredItem = null;
+
+                for (GameObject invItem : state.getInventory().getItems()) {
+                    if (rule.matches(invItem)) {
+                        requiredItem = invItem;
+                        break;
+                    }
+                }
+
+                // If player has the required item, execute the give rule
+                if (requiredItem != null) {
+                    rule.markAsUsed();
+
+                    state.getInventory().remove(requiredItem);
+
+                    for (Map.Entry<GameObject, Integer> entry : rule.getRewards().entrySet()) {
+                        state.getCurrentLocation().addObject(entry.getKey(), entry.getValue());
+                    }
+
+                    boolean endGame = rule.endsGame();
+                    if (endGame) {
+                        state.finish(true, "Congratulations, you have won!");
+                    }
+
+                    return checkEnd(new CommandResult(true, phrase + "\n\n" + rule.getNarration(), endGame, true, endGame));
+                }
             }
         }
 

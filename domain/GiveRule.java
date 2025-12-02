@@ -137,10 +137,12 @@ public class GiveRule {
         // A talk rule is one where the selector matches null (no item given)
         // Check if selector is an AttributeSelector with "__ANY__" (special marker for null)
         if (offeredSelector instanceof AttributeSelector attrSel) {
+            System.out.println("It is an attribute.");
             return "__ANY__".equals(attrSel.getAttribute());
         }
         // Or if it's a NameSelector with empty string (also used as null marker)
         if (offeredSelector instanceof NameSelector nameSel) {
+            System.out.println("Yes! but " + (nameSel.getName() == null ? "Yes null" : nameSel.getName().isEmpty() + " <---"));
             return nameSel.getName() == null || nameSel.getName().isEmpty();
         }
         return false;
