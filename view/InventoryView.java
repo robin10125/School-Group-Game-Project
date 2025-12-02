@@ -26,9 +26,13 @@ import java.util.List;
 public class InventoryView extends JPanel {
 
     private JLabel titleLabel;
-    private JList<String> itemList;
+    private JLabel itemsLabel; // Will display bulleted list as HTML
+    private JList<String> itemList; // Keep for controller compatibility
     
-    private int hoveredIndex = -1;
+    // Beige color scheme to match reference
+    private final Color PANEL_BG = new Color(250, 245, 235); // Light beige
+    private final Color LIST_BG = new Color(255, 255, 255); // White for list
+    private final Color BORDER_COLOR = new Color(200, 195, 185); // Beige border
 
     /**
      * Constructs a new InventoryView and initializes UI components.
@@ -36,96 +40,250 @@ public class InventoryView extends JPanel {
     public InventoryView() {
         initializeComponents();
         buildLayout();
-        setupHoverEffect();
+        // No longer need hover effects for bulleted list
     }
 
     /**
      * Initializes labels and list controls used for inventory display.
      */
     private void initializeComponents() {
-        titleLabel = new JLabel("Inventory");
+        setBackground(PANEL_BG);
+        setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(BORDER_COLOR, 1),
+            BorderFactory.createEmptyBorder(15, 15, 15, 15)
+        ));
+        
+        titleLabel = new JLabel("Items:");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 14));
+        titleLabel.setForeground(Color.BLACK);
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        
+        // Use JList for clickable functionality
         itemList = new JList<>();
+        itemList.setFont(new Font("Arial", Font.PLAIN, 13));
+        itemList.setBackground(LIST_BG);
+        itemList.setSelectionBackground(new Color(200, 200, 200));
+        itemList.setSelectionForeground(Color.BLACK);
+        itemList.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        
+        // Custom renderer to show bullet points - but value already has bullet from displayNames
+        itemList.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                
+                // Value already includes bullet point from displayNames, just use it as-is
+                if (value != null) {
+                    ((JLabel) c).setText(value.toString());
+                }
+                
+                if (isSelected) {
+                    c.setBackground(new Color(200, 200, 200));
+                    c.setForeground(Color.BLACK);
+                } else {
+                    c.setBackground(LIST_BG);
+                    c.setForeground(Color.BLACK);
+                }
+                
+                // Add padding
+                ((JLabel) c).setBorder(BorderFactory.createEmptyBorder(3, 5, 3, 5));
+                
+                return c;
+            }
+        });
+        
+        // Keep itemsLabel for compatibility but don't use it
+        itemsLabel = new JLabel();
+        itemsLabel.setVisible(false);
     }
 
     /**
      * Arranges controls inside the panel.
      */
     private void buildLayout() {
-        setLayout(new BorderLayout());
-        add(titleLabel, BorderLayout.NORTH);
-        add(new JScrollPane(itemList), BorderLayout.CENTER);
-    }
-    
-    /**
-     * Configures the JList to track mouse movement and render the hover color.
-     */
-    private void setupHoverEffect() {
-        //Add Mouse Motion Listener to track where the mouse is
-        itemList.addMouseMotionListener(new MouseMotionAdapter() {
-            @Override
-            public void mouseMoved(MouseEvent e) {
-                int index = itemList.locationToIndex(e.getPoint());
-                
-                // Only trigger repaint if the index actually changed
-                if (index != hoveredIndex) {
-                    hoveredIndex = index;
-                    itemList.repaint();
-                }
-            }
-        });
-
-        //Add Mouse Listener to reset when mouse leaves the list
-        itemList.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseExited(MouseEvent e) {
-                hoveredIndex = -1;
-                itemList.repaint();
-            }
-        });
-
-        //Custom Renderer to change background color based on hoveredIndex
-        itemList.setCellRenderer(new DefaultListCellRenderer() {
-            @Override
-            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
-                // Let the default renderer do the hard work (text, font, etc)
-                Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-
-                // Apply custom colors
-                if (isSelected) {
-                    c.setBackground(Color.YELLOW);
-                    c.setForeground(Color.BLACK);
-                } else if (index == hoveredIndex) {
-                    c.setBackground(new Color(230, 240, 255)); // Light Blue Hover
-                    c.setForeground(Color.BLACK);
-                } else {
-                    c.setBackground(Color.WHITE);
-                    c.setForeground(Color.BLACK);
-                }
-                
-                return c;
-            }
-        });
+        setLayout(new BorderLayout(0, 10));
+        
+        JPanel titlePanel = new JPanel(new BorderLayout());
+        titlePanel.setBackground(PANEL_BG);
+        titlePanel.add(titleLabel, BorderLayout.WEST);
+        add(titlePanel, BorderLayout.NORTH);
+        
+        // White panel for items list
+        JPanel itemsPanel = new JPanel(new BorderLayout());
+        itemsPanel.setBackground(LIST_BG);
+        itemsPanel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(BORDER_COLOR, 1),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
+        
+        // Use scroll pane with JList for clickable items
+        JScrollPane scrollPane = new JScrollPane(itemList);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.getViewport().setBackground(LIST_BG);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        itemsPanel.add(scrollPane, BorderLayout.CENTER);
+        
+        add(itemsPanel, BorderLayout.CENTER);
     }
     /**
-     * Updates the JList to show the items in the provided inventory.
+     * Updates the display to show the items in the provided inventory as a bulleted list.
+     * NOTE: This is kept for backward compatibility but updateLocationObjects should be used instead.
      *
      * @param inventory the player's inventory
      */
     public void updateInventory(Inventory inventory) {
-        List<GameObject> items = inventory.getItems();
-        String[] names = items.stream()
-                .map(GameObject::getName)
-                .toArray(String[]::new);
-        itemList.setListData(names);
+        // This method is kept for backward compatibility but should not be used
+        // Use updateLocationObjects instead
+        updateLocationObjects(null);
+    }
+    
+    /**
+     * Updates the display to show ALL objects and characters in the current location.
+     *
+     * @param location the current location
+     */
+    public void updateLocationObjects(domain.Location location) {
+        if (location == null) {
+            itemsLabel.setText("<html><div style='padding: 5px;'></div></html>");
+            itemList.setListData(new String[0]);
+            return;
+        }
+        
+        // Get ALL objects from location (both pickable and fixed)
+        List<GameObject> locationObjects = location.getObjects();
+        // Get all characters/NPCs
+        List<domain.Character> characters = location.getCharacters();
+        
+        java.util.Map<String, Integer> itemCounts = new java.util.HashMap<>();
+        java.util.List<String> itemNames = new java.util.ArrayList<>();
+        
+        // Add all objects (pickable and fixed) - show ALL objects, not just pickable
+        for (GameObject obj : locationObjects) {
+            String itemName = obj.getName();
+            // Get quantity from location's internal map
+            int count = getLocationObjectQuantity(location, obj);
+            if (count > 0) {
+                itemCounts.put(itemName, itemCounts.getOrDefault(itemName, 0) + count);
+                if (!itemNames.contains(itemName)) {
+                    itemNames.add(itemName);
+                }
+            }
+        }
+        
+        // Add all characters/NPCs
+        for (domain.Character character : characters) {
+            String charName = "[NPC] " + character.getName();
+            itemCounts.put(charName, 1);
+            itemNames.add(charName);
+        }
+        
+        // Build list data with quantities and NPC prefix
+        if (itemCounts.isEmpty()) {
+            itemList.setListData(new String[0]);
+        } else {
+            String[] displayNames = new String[itemNames.size()];
+            String[] listData = new String[itemNames.size()]; // For controller to find objects
+            boolean[] isCharacter = new boolean[itemNames.size()]; // Track if item is an NPC
+            int index = 0;
+            for (String itemName : itemNames) {
+                int count = itemCounts.get(itemName);
+                boolean isNPC = itemName.startsWith("[NPC] ");
+                String baseName = itemName.replace("[NPC] ", "");
+                
+                // Display name with quantity and NPC prefix
+                if (count > 1 && !isNPC) {
+                    displayNames[index] = count + "x " + itemName;
+                } else {
+                    displayNames[index] = itemName;
+                }
+                
+                // List data stores base name for controller lookups
+                listData[index] = baseName;
+                isCharacter[index] = isNPC;
+                index++;
+            }
+            
+            // Set model with display names
+            DefaultListModel<String> model = new DefaultListModel<>();
+            for (String displayName : displayNames) {
+                model.addElement(displayName);
+            }
+            itemList.setModel(model);
+            
+            // Store mapping for getting actual object names and type
+            itemList.putClientProperty("itemNames", listData);
+            itemList.putClientProperty("isCharacter", isCharacter);
+            
+            // Debug output
+            System.out.println("Items panel updated with " + itemNames.size() + " items");
+        }
+        
+        // Force repaint and revalidate
+        itemList.revalidate();
+        itemList.repaint();
+        this.revalidate();
+        this.repaint();
+    }
+    
+    /**
+     * Helper method to get quantity of an object in a location.
+     */
+    private int getLocationObjectQuantity(domain.Location location, GameObject obj) {
+        // Access the internal objects map using reflection
+        try {
+            java.lang.reflect.Field objectsField = domain.Location.class.getDeclaredField("objects");
+            objectsField.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            java.util.Map<GameObject, Integer> objectsMap = (java.util.Map<GameObject, Integer>) objectsField.get(location);
+            return objectsMap.getOrDefault(obj, 1);
+        } catch (Exception e) {
+            // Fallback: assume quantity 1 if object exists
+            return 1;
+        }
+    }
+    
+    /**
+     * Escapes HTML special characters.
+     */
+    private String escapeHtml(String text) {
+        if (text == null) return "";
+        return text.replace("&", "&amp;")
+                   .replace("<", "&lt;")
+                   .replace(">", "&gt;")
+                   .replace("\"", "&quot;");
     }
 
     /**
      * Returns the currently selected item name, or null if no selection exists
+     * This extracts the actual object name from the display string (removes quantity and NPC prefix)
      *
      * @return the selected item name, or null
      */
     public String getSelectedItemName() {
-        return itemList.getSelectedValue();
+        int selectedIndex = itemList.getSelectedIndex();
+        if (selectedIndex < 0) {
+            return null;
+        }
+        
+        // Get the actual item names from client property
+        String[] itemNames = (String[]) itemList.getClientProperty("itemNames");
+        if (itemNames != null && selectedIndex < itemNames.length) {
+            return itemNames[selectedIndex];
+        }
+        
+        // Fallback: parse from display string
+        String selected = itemList.getSelectedValue();
+        if (selected == null) return null;
+        
+        // Remove "• " prefix if present (from renderer)
+        selected = selected.replaceFirst("^•\\s*", "");
+        // Remove quantity prefix (e.g., "3x ")
+        selected = selected.replaceFirst("^\\d+x\\s+", "");
+        // Remove NPC prefix
+        selected = selected.replaceFirst("^\\[NPC\\]\\s+", "");
+        
+        return selected;
     }
     
     /**
@@ -136,3 +294,4 @@ public class InventoryView extends JPanel {
         return itemList;
     }
 }
+

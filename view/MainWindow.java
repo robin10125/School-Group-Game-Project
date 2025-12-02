@@ -5,10 +5,16 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.BorderFactory;
+import javax.swing.UIManager;
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
 
 /**
  * File: MainWindow.java
@@ -32,6 +38,13 @@ public class MainWindow extends JFrame {
     private CommandPanel commandPanel;
     private TurnCounterView turnCounterView;
     private MenuView menuView;
+    
+    // New header components
+    private JPanel headerPanel;
+    private JLabel locationHeaderLabel;
+    private JLabel locationDescriptionLabel;
+    private JPanel rightHeaderPanel;
+    private JButton exitButton;
 
     /**
      * Constructs the main application window and initializes
@@ -41,12 +54,28 @@ public class MainWindow extends JFrame {
      */
     public MainWindow(String title) {
         super(title);
+        applyModernLookAndFeel();
         initializeComponents();
         buildLayout();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setPreferredSize(new Dimension(1000, 700));
+        setPreferredSize(new Dimension(1600, 1000));
         pack();
         setLocationRelativeTo(null);
+        getContentPane().setBackground(new Color(250, 245, 235)); // Light beige background
+    }
+    
+    /**
+     * Applies modern styling to the Swing look and feel.
+     */
+    private void applyModernLookAndFeel() {
+        try {
+            // Set beige color scheme
+            UIManager.put("Panel.background", new Color(250, 245, 235));
+            UIManager.put("ScrollPane.border", BorderFactory.createEmptyBorder());
+            UIManager.put("ScrollBar.width", 12);
+        } catch (Exception e) {
+            // If setting fails, continue with default look
+        }
     }
 
     /**
@@ -60,6 +89,57 @@ public class MainWindow extends JFrame {
         turnCounterView = new TurnCounterView();
         menuView = new MenuView();
         this.setJMenuBar(menuView);
+        
+        // Initialize header components
+        createHeaderPanel();
+        createExitButton();
+    }
+    
+    /**
+     * Creates the top header panel with location and turns info.
+     */
+    private void createHeaderPanel() {
+        headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(new Color(218, 165, 32)); // Gold/orange color
+        
+        // Left side - Location name
+        JPanel leftHeader = new JPanel(new BorderLayout());
+        leftHeader.setBackground(new Color(218, 165, 32));
+        leftHeader.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        // Split Location label - "Location:" bold, name not bold
+        JPanel locationPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        locationPanel.setBackground(new Color(218, 165, 32));
+        JLabel locationPrefix = new JLabel("Location: ");
+        locationPrefix.setFont(new Font("Arial", Font.BOLD, 16));
+        locationPrefix.setForeground(Color.BLACK);
+        locationHeaderLabel = new JLabel("");
+        locationHeaderLabel.setFont(new Font("Arial", Font.PLAIN, 16)); // Not bold
+        locationHeaderLabel.setForeground(Color.BLACK);
+        locationPanel.add(locationPrefix);
+        locationPanel.add(locationHeaderLabel);
+        leftHeader.add(locationPanel, BorderLayout.WEST);
+        headerPanel.add(leftHeader, BorderLayout.WEST);
+        
+        // Right side - Turns
+        rightHeaderPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 0));
+        rightHeaderPanel.setBackground(new Color(218, 165, 32));
+        rightHeaderPanel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        headerPanel.add(rightHeaderPanel, BorderLayout.EAST);
+    }
+    
+    /**
+     * Creates the exit button with reddish-brown styling.
+     */
+    private void createExitButton() {
+        exitButton = new JButton("Exit");
+        exitButton.setFont(new Font("Arial", Font.BOLD, 18));
+        exitButton.setBackground(new Color(139, 69, 19)); // Reddish-brown
+        exitButton.setForeground(Color.WHITE);
+        exitButton.setOpaque(true);
+        exitButton.setBorderPainted(false);
+        exitButton.setFocusPainted(false);
+        exitButton.setPreferredSize(new Dimension(150, 60));
+        exitButton.addActionListener(e -> System.exit(0));
     }
 
     /**
@@ -68,26 +148,91 @@ public class MainWindow extends JFrame {
      */
     private void buildLayout() {
         setLayout(new BorderLayout());
+        getContentPane().setBackground(new Color(250, 245, 235));
 
-        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, locationView, inventoryView);
+        // Top header
+        add(headerPanel, BorderLayout.NORTH);
         
-        // 1. Set the weight (0.75 means 75% of extra space goes to the Left/Top component)
-        splitPane.setResizeWeight(0.75);
+        // Location description strip (below header)
+        JPanel descStrip = new JPanel(new BorderLayout());
+        descStrip.setBackground(new Color(250, 245, 235)); // Light beige
+        descStrip.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
+        locationDescriptionLabel = new JLabel("");
+        locationDescriptionLabel.setFont(new Font("Arial", Font.PLAIN, 13));
+        locationDescriptionLabel.setForeground(Color.BLACK);
+        descStrip.add(locationDescriptionLabel, BorderLayout.WEST);
         
-        // 2. Remove the border/divider look to make it look seamless
-        splitPane.setDividerSize(5); 
-        splitPane.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
+        // Main content area - split into left menu, center game, right info
+        JPanel mainContent = new JPanel(new BorderLayout());
+        mainContent.setBackground(new Color(250, 245, 235));
         
-        // 3. Optional: Lock the divider so user can't drag it (remove if you want dragging)
-        splitPane.setEnabled(false);
+        // Left panel - Command menu (vertical) - centered to align with image
+        JPanel leftPanel = new JPanel(new BorderLayout());
+        leftPanel.setBackground(new Color(250, 245, 235));
+        leftPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        leftPanel.setPreferredSize(new Dimension(180, 0));
+        
+        // Center the command panel vertically to align with image
+        JPanel commandWrapper = new JPanel(new BorderLayout());
+        commandWrapper.setBackground(new Color(250, 245, 235));
+        commandWrapper.add(commandPanel, BorderLayout.NORTH);
+        leftPanel.add(commandWrapper, BorderLayout.CENTER);
+        mainContent.add(leftPanel, BorderLayout.WEST);
+        
+        // Center - Game image display
+        JPanel centerPanel = new JPanel(new BorderLayout());
+        centerPanel.setBackground(new Color(250, 245, 235));
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        centerPanel.add(locationView, BorderLayout.CENTER);
+        mainContent.add(centerPanel, BorderLayout.CENTER);
+        
+        // Right panel - Inventory and Next Locations
+        JPanel rightPanel = new JPanel(new BorderLayout());
+        rightPanel.setBackground(new Color(250, 245, 235));
+        rightPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        rightPanel.setPreferredSize(new Dimension(250, 0));
+        
+        // Create vertical split for inventory and exits
+        JPanel inventoryWrapper = new JPanel(new BorderLayout());
+        inventoryWrapper.setBackground(new Color(250, 245, 235));
+        inventoryWrapper.add(inventoryView, BorderLayout.CENTER);
+        
+        // Next Locations panel - get from LocationView
+        JPanel exitsWrapper = locationView.getExitsPanelForRightSide();
+        
+        JSplitPane rightSplit = new JSplitPane(JSplitPane.VERTICAL_SPLIT, inventoryWrapper, exitsWrapper);
+        rightSplit.setResizeWeight(0.5);
+        rightSplit.setDividerSize(3);
+        rightSplit.setEnabled(false);
+        rightSplit.setBorder(BorderFactory.createEmptyBorder());
+        
+        rightPanel.add(rightSplit, BorderLayout.CENTER);
+        mainContent.add(rightPanel, BorderLayout.EAST);
+        
+        // Create a container that includes description strip and main content
+        JPanel contentWrapper = new JPanel(new BorderLayout());
+        contentWrapper.setBackground(new Color(250, 245, 235));
+        contentWrapper.add(descStrip, BorderLayout.NORTH);
+        contentWrapper.add(mainContent, BorderLayout.CENTER);
+        
+        add(contentWrapper, BorderLayout.CENTER);
 
-        // Add the split pane to the center
-        add(splitPane, BorderLayout.CENTER);
-        // ----------------------
-
-        add(messagePanel, BorderLayout.SOUTH);
-        add(commandPanel, BorderLayout.NORTH);
-        add(turnCounterView, BorderLayout.EAST);
+        // Bottom - Output Log and Exit button
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.setBackground(new Color(250, 245, 235));
+        bottomPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        
+        JPanel logWrapper = new JPanel(new BorderLayout());
+        logWrapper.setBackground(new Color(250, 245, 235));
+        logWrapper.add(messagePanel, BorderLayout.CENTER);
+        bottomPanel.add(logWrapper, BorderLayout.CENTER);
+        
+        JPanel exitWrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        exitWrapper.setBackground(new Color(250, 245, 235));
+        exitWrapper.add(exitButton);
+        bottomPanel.add(exitWrapper, BorderLayout.EAST);
+        
+        add(bottomPanel, BorderLayout.SOUTH);
     }
 
     /**
@@ -98,8 +243,24 @@ public class MainWindow extends JFrame {
      */
     public void refresh(GameState state) {
         locationView.updateLocation(state.getCurrentLocation());
-        inventoryView.updateInventory(state.getInventory());
+        inventoryView.updateLocationObjects(state.getCurrentLocation()); // Show location objects, not inventory
         turnCounterView.updateTurns(state.getTurnsTaken(), state.getTurnLimit());
+        
+        // Update header - location name only (prefix is already in the label)
+        if (state.getCurrentLocation() != null) {
+            locationHeaderLabel.setText(state.getCurrentLocation().getName());
+            locationDescriptionLabel.setText(state.getCurrentLocation().getDescription());
+        }
+        
+        // Update turns in header
+        rightHeaderPanel.removeAll();
+        JLabel turnsLabel = new JLabel("Turns: " + state.getTurnsTaken() + " / " + state.getTurnLimit());
+        turnsLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        turnsLabel.setForeground(Color.BLACK);
+        rightHeaderPanel.add(turnsLabel);
+        rightHeaderPanel.revalidate();
+        rightHeaderPanel.repaint();
+        
         repaint();
     }
 

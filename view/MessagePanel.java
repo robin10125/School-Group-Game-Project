@@ -1,9 +1,9 @@
 package view;
 
-import javax.swing.JPanel;
-import javax.swing.JTextArea;
-import javax.swing.JScrollPane;
+import javax.swing.*;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
 
 /**
  * File: MessagePanel.java
@@ -17,7 +17,9 @@ import java.awt.BorderLayout;
  */
 public class MessagePanel extends JPanel {
 
-    private JTextArea textArea;
+    private JTextArea textArea; // Keep for compatibility
+    private JLabel logLabel; // Will display bulleted list as HTML
+    private java.util.List<String> messageHistory;
 
     /**
      * Constructs a new MessagePanel and initializes the text area.
@@ -28,21 +30,71 @@ public class MessagePanel extends JPanel {
     }
 
     /**
-     * Initializes the underlying text area.
+     * Initializes the underlying components with beige styling.
      */
     private void initializeComponents() {
+        setBackground(new Color(250, 245, 235)); // Light beige
+        messageHistory = new java.util.ArrayList<>();
+        
+        logLabel = new JLabel();
+        logLabel.setFont(new Font("Arial", Font.PLAIN, 13));
+        logLabel.setForeground(Color.BLACK);
+        logLabel.setVerticalAlignment(JLabel.TOP);
+        
+        // Keep textArea for compatibility but hide it
         textArea = new JTextArea(6, 60);
-        textArea.setEditable(false);
-        textArea.setLineWrap(true);
-        textArea.setWrapStyleWord(true);
+        textArea.setVisible(false);
     }
 
     /**
-     * Sets up the layout and adds scrollable text area.
+     * Sets up the layout and adds bulleted list display.
      */
     private void buildLayout() {
         setLayout(new BorderLayout());
-        add(new JScrollPane(textArea), BorderLayout.CENTER);
+        setBackground(new Color(250, 245, 235)); // Light beige
+        
+        JLabel logTitle = new JLabel("Output Log");
+        logTitle.setFont(new Font("Arial", Font.BOLD, 14));
+        logTitle.setForeground(Color.BLACK);
+        logTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        add(logTitle, BorderLayout.NORTH);
+        
+        // White panel for log list
+        JPanel logPanel = new JPanel(new BorderLayout());
+        logPanel.setBackground(new Color(255, 255, 255));
+        logPanel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(new Color(200, 195, 185), 1),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
+        logPanel.add(logLabel, BorderLayout.NORTH);
+        add(logPanel, BorderLayout.CENTER);
+    }
+    
+    /**
+     * Updates the bulleted list display from message history.
+     */
+    private void updateLogDisplay() {
+        if (messageHistory.isEmpty()) {
+            logLabel.setText("<html></html>");
+        } else {
+            StringBuilder html = new StringBuilder("<html>");
+            for (String msg : messageHistory) {
+                html.append("• ").append(escapeHtml(msg)).append("<br>");
+            }
+            html.append("</html>");
+            logLabel.setText(html.toString());
+        }
+    }
+    
+    /**
+     * Escapes HTML special characters.
+     */
+    private String escapeHtml(String text) {
+        if (text == null) return "";
+        return text.replace("&", "&amp;")
+                   .replace("<", "&lt;")
+                   .replace(">", "&gt;")
+                   .replace("\"", "&quot;");
     }
 
     /**
@@ -51,8 +103,15 @@ public class MessagePanel extends JPanel {
      * @param message the message to display
      */
     public void showMessage(String message) {
-        textArea.setText(message == null ? "" : message);
-        textArea.setCaretPosition(0);
+        messageHistory.clear();
+        if (message != null && !message.isEmpty()) {
+            messageHistory.add(message);
+        }
+        updateLogDisplay();
+        if (textArea != null) {
+            textArea.setText(message == null ? "" : message);
+            textArea.setCaretPosition(0);
+        }
     }
 
     /**
@@ -64,13 +123,25 @@ public class MessagePanel extends JPanel {
         if (message == null || message.isEmpty()) {
             return;
         }
-        textArea.append("\n" + message);
+        messageHistory.add(message);
+        // Keep last 20 messages
+        if (messageHistory.size() > 20) {
+            messageHistory.remove(0);
+        }
+        updateLogDisplay();
+        if (textArea != null) {
+            textArea.append("\n" + message);
+        }
     }
 
     /**
      * Clears all messages from the panel.
      */
     public void clear() {
-        textArea.setText("");
+        messageHistory.clear();
+        updateLogDisplay();
+        if (textArea != null) {
+            textArea.setText("");
+        }
     }
 }

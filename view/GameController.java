@@ -6,6 +6,7 @@ import application.CommandResult;
 import domain.Connection;
 import domain.GameObject;
 import domain.Character;
+import domain.Location;
 
 import java.awt.Component;
 import java.awt.event.ActionEvent;
@@ -38,6 +39,7 @@ public class GameController {
 
     private GameEngine engine;
     private MainWindow mainWindow;
+    private InventoryWindow inventoryWindow;
     
     //state management
     private String pendingVerb = null;      // e.g., "PICK UP", "DROP", "USE"
@@ -52,8 +54,14 @@ public class GameController {
     public GameController(GameEngine engine, MainWindow mainWindow) {
         
     	System.err.println(">>> CONTROLLER CONSTRUCTED <<<");
-    	this.engine = engine;
+        this.engine = engine;
         this.mainWindow = mainWindow;
+        this.inventoryWindow = new InventoryWindow();
+        
+        // Set callback to unhighlight inventory button when window closes
+        this.inventoryWindow.setOnCloseCallback(() -> {
+            mainWindow.getCommandPanel().resetHighlights();
+        });
     }
 
     /**
@@ -72,6 +80,11 @@ public class GameController {
         GameState state = engine.getState();
         mainWindow.refresh(state);
         mainWindow.displayMessage(state.getLastOutput());
+        
+        // Update inventory window if it exists
+        if (inventoryWindow != null) {
+            inventoryWindow.updateInventory(state.getInventory());
+        }
         
         System.err.println(">>> INITIALIZE GAME FINISHED <<<");
     }
@@ -101,10 +114,14 @@ public class GameController {
             switch (action) {
                 case "PICKUP": mainWindow.displayMessage("Select an item to pick up."); break;
                 case "DROP": mainWindow.displayMessage("Select an item to drop."); break;
-                case "EXAMINE": mainWindow.displayMessage("Select an object to examine."); break;
                 case "TALK": mainWindow.displayMessage("Select a character to talk to."); break;
                 case "USE": mainWindow.displayMessage("Select the first item to use."); break;
-                case "GIVE": mainWindow.displayMessage("Select the item you want to give."); break;
+                case "INVENTORY": 
+                    // Open inventory window
+                    inventoryWindow.updateInventory(engine.getState().getInventory());
+                    inventoryWindow.setVisible(true);
+                    inventoryWindow.toFront();
+                    return; // Don't set pending verb for inventory
             }
         };
      // Safety check
@@ -161,19 +178,19 @@ public class GameController {
     private void wireListListeners() {
     	System.err.println("   -> Wiring list Lists...");
         
-        // Inventory
+        // Items panel (right side) - now shows location objects, not inventory
         mainWindow.getInventoryView().getItemList().addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                handleListClick((JList<String>)e.getSource(), e, true);
+                handleListClick((JList<String>)e.getSource(), e, false); // false = location items, not inventory
             }
         });
 
-        // Location
+        // Location objects list (below image) - alternative way to select objects
         mainWindow.getLocationView().getRoomObjectsList().addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                handleListClick((JList<String>)e.getSource(), e, false);
+                handleListClick((JList<String>)e.getSource(), e, false); // false = location items
             }
         });
     }
@@ -188,11 +205,55 @@ public class GameController {
         int index = list.locationToIndex(e.getPoint());
         // Check if click is actually on an item item
         if (index >= 0 && list.getCellBounds(index, index).contains(e.getPoint())) {
-            String name = list.getModel().getElementAt(index);
-            System.err.println("LIST CLICKED: " + name); // Debug print
+            list.setSelectedIndex(index); // Set selection first
             
-            GameObject obj = isInventory ? findObjectInInventory(name) : findObjectInLocation(name);
-            if (obj != null) processTargetSelection(obj);
+            // Get the actual object name (handles display names with quantities and NPC prefix)
+            String name = mainWindow.getInventoryView().getSelectedItemName();
+            
+            System.err.println("LIST CLICKED: " + name + " (isInventory: " + isInventory + ")"); // Debug print
+            
+            if (name != null) {
+                if (isInventory) {
+                    // Clicked on inventory item
+                    GameObject obj = findObjectInInventory(name);
+                    if (obj != null) {
+                        processTargetSelection(obj);
+                    }
+                } else {
+                    // Clicked on location item - could be object or NPC
+                    Location currentLocation = engine.getState().getCurrentLocation();
+                    if (currentLocation != null) {
+                        // Check if this is a character/NPC based on stored flag
+                        JList<String> sourceList = (JList<String>) e.getSource();
+                        boolean[] isCharacter = (boolean[]) sourceList.getClientProperty("isCharacter");
+                        int clickedIndex = sourceList.getSelectedIndex();
+                        
+                        if (isCharacter != null && clickedIndex >= 0 && clickedIndex < isCharacter.length && isCharacter[clickedIndex]) {
+                            // This is an NPC/Character - look it up as character first
+                            Character character = currentLocation.getCharacter(name);
+                            if (character != null) {
+                                processTargetSelection(character);
+                            } else {
+                                System.err.println("Character not found: " + name);
+                            }
+                        } else {
+                            // This is a regular object - try object first
+                            GameObject obj = currentLocation.getObject(name);
+                            if (obj != null) {
+                                processTargetSelection(obj);
+                            } else {
+                                // Fallback: try as character if object not found
+                                Character character = currentLocation.getCharacter(name);
+                                if (character != null) {
+                                    processTargetSelection(character);
+                                } else {
+                                    System.err.println("Object/Character not found: " + name);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         } else {
             // Reset if clicking whitespace
             resetState();
@@ -254,7 +315,13 @@ public class GameController {
                 if (target instanceof Character) {
                     CommandResult res = engine.talk((Character) target);
                     mainWindow.displayMessage(res.getMessage());
-                    if (res.hasStateChanged()) mainWindow.refresh(engine.getState());
+                    if (res.hasStateChanged()) {
+                        mainWindow.refresh(engine.getState());
+                        // Update inventory window if visible
+                        if (inventoryWindow != null && inventoryWindow.isVisible()) {
+                            inventoryWindow.updateInventory(engine.getState().getInventory());
+                        }
+                    }
                 } else {
                     mainWindow.displayMessage("You can't talk to that.");
                 }
@@ -374,9 +441,17 @@ public class GameController {
      */
     private void processResult(CommandResult result) {
         mainWindow.displayMessage(result.getMessage());
+        // Update inventory window if visible
+        if (inventoryWindow != null && inventoryWindow.isVisible()) {
+            inventoryWindow.updateInventory(engine.getState().getInventory());
+        }
 
         if (result.hasStateChanged()) {
             mainWindow.refresh(engine.getState());
+            // Update inventory window if visible
+            if (inventoryWindow != null && inventoryWindow.isVisible()) {
+                inventoryWindow.updateInventory(engine.getState().getInventory());
+            }
         }
 
         if (result.isGameFinished()) {
