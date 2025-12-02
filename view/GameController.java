@@ -30,6 +30,7 @@ import javax.swing.SwingUtilities;
  * Robin Hylands 
  * Alex Nguyen
  * Hassan Dakhil
+ * Eyad Nasser
  */
 /**
  * This class mediates between the userInterface and the GameEngine. It handles
