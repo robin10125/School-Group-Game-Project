@@ -121,7 +121,7 @@ public class LogicTester {
             new NameSelector("Key"), 
             new NameSelector("Door"), 
             "Unlocked!", 
-            new ArrayList<>(), // No products
+            new HashMap<>(), // No products
                 new ArrayList<>(),
                 List.of(exit)
                 // The update
@@ -168,7 +168,7 @@ public class LogicTester {
             new NameSelector("Brass Key"), 
             new NameSelector("Cell Door"), 
             "The key turns with a click!", 
-            new ArrayList<>(), // No products spawned
+            new HashMap<>(), // No products spawned
             new ArrayList<>(),
             List.of(exit) // The update instruction
         );

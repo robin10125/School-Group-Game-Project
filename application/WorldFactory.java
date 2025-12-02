@@ -253,22 +253,29 @@ public class WorldFactory {
         			targetSelector = new NameSelector("");
         		}
         		
-        		// Convert produces to objects
-        		List<GameObject> products = new ArrayList<>();
-        		if (jsonRule.produces != null) {
-        			for (String objName : jsonRule.produces) {
-        				GameObject obj = objectMap.get(objName);
-        				if (obj != null) {
-        					products.add(obj);
-        				}
-        			}
-        		}
+        		// Convert rewards to objects
+				Map<GameObject, Integer> rewards = new HashMap<>();
+
+				if (jsonRule.givesToPlayer != null) {
+					final Map<String, Integer> rewardsMap = jsonRule.givesToPlayer;
+
+					for (Map.Entry<String, Integer> entry : rewardsMap.entrySet()) {
+						final GameObject gameObject = objectMap.get(entry.getKey());
+
+						if (gameObject == null) {
+							System.err.println("ERROR: Game Object " + entry.getKey() + " was not found in givesToPlayer for " + jsonRule.object + ".");
+							continue;
+						}
+
+						rewards.put(gameObject, entry.getValue());
+					}
+				}
         		
         		UseRule rule = new UseRule(
         			subjectSelector,
         			targetSelector,
         			jsonRule.text,
-        			products,
+        			rewards,
         			new ArrayList<>(), // characters
         			new ArrayList<>()  // connections
         		);
@@ -428,8 +435,6 @@ public class WorldFactory {
         String description;
         List<String> responses;
         List<String> wants;
-        List<String> gives;
-        String location;
     }
     
     private static class JsonConnection {
@@ -442,7 +447,7 @@ public class WorldFactory {
         String object;
         String with;  // nullable
         String text;
-        List<String> produces;
+		Map<String, Integer> givesToPlayer;
     }
     
     private static class JsonGiveRule {

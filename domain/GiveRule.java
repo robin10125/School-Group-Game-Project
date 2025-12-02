@@ -82,7 +82,6 @@ public class GiveRule {
         return endGame;
     }
 
-
     /**
      * Returns the map of reward objects to quantities granted when this rule fires.
      *
