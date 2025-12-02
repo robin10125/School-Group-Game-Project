@@ -133,7 +133,7 @@ public class GameController {
     }
     
     /**
-     * TODO: add javadoc comment
+     * Sets up menu actions
      */
     private void wireSystemListeners() {
         // Access the view via getter

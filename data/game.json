@@ -378,7 +378,7 @@
       "responses": [
         "Welcome to the Grand Boqueria Market!",
         "Buy a pass from me to get started - it includes 10 tickets and a map!",
-        "Good luck in the contest! You'll need at least 40 tickets to win."
+        "Good luck in the contest! Find your way to the Stage Plaza and gain at least 40 tickets to win the grand prize!"
       ],
       "wants": [],
       "gives": ["Ticket", "Map"],
