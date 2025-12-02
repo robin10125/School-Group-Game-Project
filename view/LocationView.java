@@ -194,6 +194,12 @@ public class LocationView extends JPanel {
         exitsPanel.removeAll();
         for (Connection conn : location.getConnections()) {
             String label = conn.getLabel();
+
+            // Capitalizes Directional Word
+            if (label != null && label.length() > 0) {
+                label = label.substring(0, 1).toUpperCase() + label.substring(1);
+            }
+
          // Try to get the resolved Location, fall back to the stored name
         String destName = (conn.getDestination() != null)
                 ? conn.getDestination().getName()
