@@ -1,6 +1,6 @@
 {
   "startingLocation": "Market Entrance Gate",
-  "turnLimit": 40,
+  "turnLimit": 50,
   "startMessage": "Welcome to the legendary annual Grand Boqueria Market! Your goal is to win the Golden Apple Trophy by collecting the most tickets. Help vendors, solve puzzles, and shop smart to earn tickets. You need at least 40 tickets to win, and you have 40 turns to do it. Good luck!",
   "startingInventory": [],
   "locations": [
@@ -149,7 +149,7 @@
       "contains": {}
     },
     {
-      "name": "Lost Child",
+      "name": "Lost Child-Obj",
       "description": "The lost child stays close to you as you guide her back to her mother.",
       "picture": "lost_child.jpg",
       "attributes": [],
@@ -414,7 +414,7 @@
       "description": "A worried mother looking for her lost child.",
       "responses": [
         "Have you seen my daughter?",
-        "Thank you for bringing her back!"
+        "Oh my thank you for bringing her back! Here's 10 tickets."
       ],
       "wants": ["Lost Child"],
       "gives": ["Ticket"],

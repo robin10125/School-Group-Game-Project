@@ -288,6 +288,10 @@ public class GameEngine {
         
         // Check if dialogue is now complete after getting this phrase
         boolean dialogueComplete = npc.isDialogueComplete();
+        
+        // Check if this character is pickable by checking if there is a game object with same name thats pickable.
+        final GameObject gameObject = this.world.getObject(npc.getName() + "-Obj");
+        boolean isPickableCharacter = gameObject != null && gameObject.isPickable();
 
         // Check for giveRules with object: null (interaction rules that fire on talk)
         for (GiveRule rule : giveRules) {
@@ -306,8 +310,23 @@ public class GameEngine {
                 }
 
                 String combinedMessage = phrase + "\n\n" + rule.getNarration();
+                
+                // If character is pickable and dialogue is complete, add them to inventory and check if character is already in.
+                if (isPickableCharacter && !state.getInventory().contains(npc)) {
+                    state.getCurrentLocation().removeCharacter(npc);
+                    state.getInventory().add(npc);
+                    combinedMessage += "\n\n" + npc.getName() + " is now following you.";
+                }
+                
                 return checkEnd(new CommandResult(true, combinedMessage, endGame, true, endGame));
             }
+        }
+
+        // If character is pickable and dialogue is complete, add them to inventory and check if character is already in.
+        if (isPickableCharacter && dialogueComplete && !state.getInventory().contains(npc)) {
+            state.getCurrentLocation().removeCharacter(npc);
+            state.getInventory().add(npc);
+            return checkEnd(new CommandResult(true, phrase + "\n\n" + npc.getName() + " is now following you.", false, true));
         }
 
         // Normal talk - return character's phrase
@@ -347,6 +366,11 @@ public class GameEngine {
     	
     	//check if object exists in this location
     	if(!state.getCurrentLocation().getObjects().contains(obj)) return checkEnd(new CommandResult(false, "That object isn't here.", false, false));
+    	
+    	// Prevent picking up Characters
+    	if (obj instanceof Character) {
+    	    return checkEnd(new CommandResult(false, "You can't pick up characters. Talk to them instead.", false, false));
+    	}
     	
     	//check if object is fixed
     	if (!obj.isPickable()) {

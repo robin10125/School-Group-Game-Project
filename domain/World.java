@@ -43,7 +43,21 @@ public class World {
     public GameObject getObject(String name) {
         return objects.get(name);
     }
-    
+
+    /**
+     * Retrieves list of objects in this world.
+     *
+     * @return an array list of objects.
+     */
+    public List<GameObject> getObjects() {
+        return new ArrayList<>(this.objects.values());
+    }
+
+    /**
+     * Retrieves list of locations in this world.
+     *
+     * @return an array list of locations.
+     */
     public List<Location> getLocations() {
     	return new ArrayList<>(locations.values());
     }
