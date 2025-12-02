@@ -193,7 +193,13 @@ public class LocationView extends JPanel {
         
         exitsPanel.removeAll();
         for (Connection conn : location.getConnections()) {
-        	JButton btn = new JButton(conn.getLabel());
+            String label = conn.getLabel();
+         // Try to get the resolved Location, fall back to the stored name
+        String destName = (conn.getDestination() != null)
+                ? conn.getDestination().getName()
+                : conn.getDestinationName();
+
+        JButton btn = new JButton(label + " to " + destName);
             // Store the connection object in the button so Controller can read it
             btn.putClientProperty("connection", conn); 
             btn.addActionListener(navigationListener);
@@ -222,9 +228,9 @@ public class LocationView extends JPanel {
         }
         roomObjectsList.setModel(model);
     }
-    
+
     /**
-     * TODO: Add comment
+     * Return the list component showing all objects and characters in the current location.
      * 
      * @return
      */
