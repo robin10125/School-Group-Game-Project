@@ -75,7 +75,8 @@ public class GameEngine {
 
     private CommandResult checkEnd(CommandResult result) {
     	
-    	if (state.hasTurnLimitReached() && !result.isGameFinished()) {
+    	// Check if turn limit has been reached (after the turn was incremented)
+    	if (state.getTurnsTaken() > state.getTurnLimit() && !result.isGameFinished()) {
             state.finish(false, "GAME OVER: You have run out of turns!");
             return new CommandResult(false, state.getFinishMessage(), true, true, false);
         }
@@ -97,8 +98,9 @@ public class GameEngine {
             return checkEnd(new CommandResult(false, "You can't go that way.", false, true));
         }
 
-        Location newLocation = connection.getDestination();
-        
+        final Location currentLocation = state.getCurrentLocation();
+        final Location newLocation = connection.getDestination();
+
         // Check if location requires an item in inventory and isn't unlocked.
         final String requiredItem = newLocation.getRequiresItem();
         boolean isUnlocked = state.isLocationUnlocked(newLocation.getName());
@@ -109,6 +111,10 @@ public class GameEngine {
             if (requiredObj != null && state.getInventory().getQuantity(requiredObj) <= 0) {
                 return checkEnd(new CommandResult(false, "You need " + requiredItem + " to enter " + newLocation.getName() + ".", false, false));
             }
+        }
+
+        if (currentLocation.isRequiresDoorFixed() && !currentLocation.isLockExits()) {
+            return checkEnd(new CommandResult(false, "This door needs to be fixed! Find a replacement item for it.", false, false));
         }
 
         state.setCurrentLocation(newLocation);
@@ -192,7 +198,12 @@ public class GameEngine {
     				examine_text.append("\n").append(inner.getName());
     			}
 
-                state.getCurrentLocation().addObject(inner, entry.getValue());
+    			// If object is fixed, add contents to player inventory; otherwise add to location
+    			if (obj.isFixed()) {
+    				state.getInventory().add(inner, entry.getValue());
+    			} else {
+    				state.getCurrentLocation().addObject(inner, entry.getValue());
+    			}
     		}
             obj.getContained().clear();
     		
@@ -288,7 +299,7 @@ public class GameEngine {
         
         // Check if dialogue is now complete after getting this phrase
         boolean dialogueComplete = npc.isDialogueComplete();
-        
+
         // Check if this character is pickable by checking if there is a game object with same name thats pickable.
         final GameObject gameObject = this.world.getObject(npc.getName() + "-Obj");
         boolean isPickableCharacter = gameObject != null && gameObject.isPickable();
@@ -314,7 +325,7 @@ public class GameEngine {
                 // If character is pickable and dialogue is complete, add them to inventory and check if character is already in.
                 if (isPickableCharacter && !state.getInventory().contains(npc)) {
                     state.getCurrentLocation().removeCharacter(npc);
-                    state.getInventory().add(npc);
+                    state.getInventory().add(gameObject);
                     combinedMessage += "\n\n" + npc.getName() + " is now following you.";
                 }
                 
@@ -325,7 +336,7 @@ public class GameEngine {
         // If character is pickable and dialogue is complete, add them to inventory and check if character is already in.
         if (isPickableCharacter && dialogueComplete && !state.getInventory().contains(npc)) {
             state.getCurrentLocation().removeCharacter(npc);
-            state.getInventory().add(npc);
+            state.getInventory().add(gameObject);
             return checkEnd(new CommandResult(true, phrase + "\n\n" + npc.getName() + " is now following you.", false, true));
         }
 
@@ -419,7 +430,6 @@ public class GameEngine {
 
     	return checkEnd(new CommandResult(true, message, endGame, true, endGame));
     }
-
 
     /**
      * Returns the current GameState for UI refresh.

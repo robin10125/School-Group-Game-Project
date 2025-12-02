@@ -8,6 +8,7 @@ import java.awt.*;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.function.Consumer;
 
 /**
  * File: InventoryWindow.java
@@ -24,6 +25,9 @@ public class InventoryWindow extends JFrame {
     private JPanel itemsPanel;
     private Inventory currentInventory;
     private Runnable onCloseCallback; // Callback when window closes
+    private Consumer<GameObject> dropCallback; // Callback for dropping items
+    private Consumer<GameObject> examineCallback; // Callback for examining items
+    private Consumer<GameObject> useCallback; // Callback for using items
 
     /**
      * Constructs a new InventoryWindow.
@@ -164,7 +168,7 @@ public class InventoryWindow extends JFrame {
             BorderFactory.createLineBorder(new Color(200, 195, 185), 2),
             BorderFactory.createEmptyBorder(15, 15, 15, 15)
         ));
-        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
+        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 80));
         
         // Item name and quantity
         JPanel namePanel = new JPanel(new BorderLayout());
@@ -184,20 +188,78 @@ public class InventoryWindow extends JFrame {
         
         card.add(namePanel, BorderLayout.NORTH);
         
-        // Item description
-        if (item.getDescription() != null && !item.getDescription().isEmpty()) {
-            JTextArea descArea = new JTextArea(item.getDescription());
-            descArea.setFont(new Font("Arial", Font.PLAIN, 13));
-            descArea.setForeground(new Color(70, 70, 70));
-            descArea.setBackground(card.getBackground());
-            descArea.setEditable(false);
-            descArea.setLineWrap(true);
-            descArea.setWrapStyleWord(true);
-            descArea.setBorder(BorderFactory.createEmptyBorder(5, 0, 0, 0));
-            card.add(descArea, BorderLayout.CENTER);
-        }
+        // Action buttons: Examine, Use, Drop
+        JButton examineButton = new JButton("Examine");
+        examineButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        examineButton.setBackground(new Color(70, 130, 180)); // Steel blue
+        examineButton.setForeground(Color.WHITE);
+        examineButton.setOpaque(true);
+        examineButton.setBorderPainted(false);
+        examineButton.setPreferredSize(new Dimension(80, 30));
+        examineButton.addActionListener(e -> {
+            if (examineCallback != null) {
+                examineCallback.accept(item);
+            }
+        });
+        
+        JButton useButton = new JButton("Use");
+        useButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        useButton.setBackground(new Color(34, 139, 34)); // Forest green
+        useButton.setForeground(Color.WHITE);
+        useButton.setOpaque(true);
+        useButton.setBorderPainted(false);
+        useButton.setPreferredSize(new Dimension(80, 30));
+        useButton.addActionListener(e -> {
+            if (useCallback != null) {
+                useCallback.accept(item);
+            }
+        });
+        
+        JButton dropButton = new JButton("Drop");
+        dropButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        dropButton.setBackground(new Color(139, 69, 19)); // Reddish-brown
+        dropButton.setForeground(Color.WHITE);
+        dropButton.setOpaque(true);
+        dropButton.setBorderPainted(false);
+        dropButton.setPreferredSize(new Dimension(80, 30));
+        dropButton.addActionListener(e -> {
+            if (dropCallback != null) {
+                dropCallback.accept(item);
+            }
+        });
+        
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+        buttonPanel.setBackground(card.getBackground());
+        buttonPanel.add(examineButton);
+        buttonPanel.add(useButton);
+        buttonPanel.add(dropButton);
+        card.add(buttonPanel, BorderLayout.SOUTH);
         
         return card;
+    }
+    
+    /**
+     * Sets a callback to be executed when an item is dropped.
+     * @param callback the callback that receives the GameObject to drop
+     */
+    public void setDropCallback(Consumer<GameObject> callback) {
+        this.dropCallback = callback;
+    }
+    
+    /**
+     * Sets a callback to be executed when an item is examined.
+     * @param callback the callback that receives the GameObject to examine
+     */
+    public void setExamineCallback(Consumer<GameObject> callback) {
+        this.examineCallback = callback;
+    }
+    
+    /**
+     * Sets a callback to be executed when an item is used.
+     * @param callback the callback that receives the GameObject to use
+     */
+    public void setUseCallback(Consumer<GameObject> callback) {
+        this.useCallback = callback;
     }
     
     /**
