@@ -196,21 +196,40 @@ public class GameEngine {
 
         for (UseRule rule : useRules) {
             if (rule.matches(subject, target)) {
-                
-            	//determine source of items
-            	boolean subjectInInv = state.getInventory().contains(subject);
-                boolean targetInInv = state.getInventory().contains(target);
-                
-            	List<GameObject> produced = rule.getProducts();
-                for (GameObject obj : produced) {
-                	state.getCurrentLocation().addObject(obj, 1);
+
+                //determine source of items
+                boolean subjectInInv = state.getInventory().contains(subject);
+                boolean targetInInv = (target != null) && state.getInventory().contains(target);
+
+                // Determines where results will go
+                boolean resultsToInventory = false;
+                if (subjectInInv) {
+                    if (target == null) {
+                        resultsToInventory = true;
+                    } else {
+                        if (targetInInv) {
+                            resultsToInventory = true;
+                        }
+                    }
                 }
-                
+
+                // Produced Objects
+                List <GameObject> produced = rule.getProducts();
+                for (GameObject obj : produced) {
+                	if (resultsToInventory) {
+                        state.getInventory().add(obj);
+                    } else {
+                        state.getCurrentLocation().addObject(obj);
+                    }
+                }
+
+                // Spawn any characters
                 List<Character> characters = rule.getCharacters();
                 for (Character character : characters) {
                 	state.getCurrentLocation().addCharacter(character);
                 }
-                
+
+                // Add any new connections
                 List<Connection> connections = rule.getConnections();
                 for (Connection connection : connections) {
                 	state.getCurrentLocation().addConnection(connection);
@@ -223,10 +242,13 @@ public class GameEngine {
                     state.getCurrentLocation().removeObject(subject);
                 }
 
-                if (targetInInv) {
-                    state.getInventory().remove(target);
-                } else {
-                    state.getCurrentLocation().removeObject(target);
+                // Remove target if there is one
+                if (target != null) {
+                    if (targetInInv) {
+                        state.getInventory().remove(target);
+                    } else {
+                        state.getCurrentLocation().removeObject(target);
+                    }
                 }
                 
             	return checkEnd(new CommandResult(true, rule.getNarration(), false, true));
