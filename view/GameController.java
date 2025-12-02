@@ -80,6 +80,11 @@ public class GameController {
             // Start use sequence with this item as the subject
             startUseSequence(item);
         });
+
+        this.inventoryWindow.setGiveCallback((GameObject item) -> { //NEW
+            // Start give sequence with this item as the subject
+            startGiveSequence(item);
+        });
     }
 
     /**
@@ -134,6 +139,15 @@ public class GameController {
                 case "DROP": mainWindow.displayMessage("Select an item to drop."); break;
                 case "TALK": mainWindow.displayMessage("Select a character to talk to."); break;
                 case "EXAMINE": mainWindow.displayMessage("Select a fixed object to examine."); break;
+                case "GIVE": // NEW
+                    mainWindow.displayMessage("Open the inventory and click Give on an item."); 
+                    // Optionally auto-open inventory:
+                    inventoryWindow.updateInventory(engine.getState().getInventory());
+                    inventoryWindow.setVisible(true);
+                    inventoryWindow.toFront();
+                    break;
+
+
                 case "INVENTORY": 
                     // Open inventory window
                     inventoryWindow.updateInventory(engine.getState().getInventory());
@@ -364,8 +378,13 @@ public class GameController {
     /**
      * Handles two-step GIVE logic.
      */
-    private void handleGiveSequence(GameObject selection) {
+    private void handleGiveSequence(GameObject selection) { //MODIFIED
         if (pendingSubject == null) {
+            // If they clicked a character before choosing an item, correct them
+             if (selection instanceof Character) {
+                mainWindow.displayMessage("First choose an item from your inventory to give.");
+                return;
+             }
             // Step 1: User selected the item
             pendingSubject = selection;
             mainWindow.displayMessage("Give " + selection.getName() + " to whom?");
@@ -477,6 +496,20 @@ public class GameController {
         pendingSubject = subject;
         mainWindow.displayMessage("Using " + subject.getName() + ". Select a target object or location.");
     }
+
+    /**
+     * Starts a give sequence with the given item as the subject.
+     * The user will then need to select a character in the location.
+     *
+     * @param item the object to give
+     */
+     public void startGiveSequence(GameObject item) {
+        pendingVerb = "GIVE"; 
+        pendingSubject = item;
+        mainWindow.displayMessage("Give " + item.getName() + " to whom? Select a character in the room.");
+     }
+
+
 
     /**
      * Processes the result of a command by updating the UI and
