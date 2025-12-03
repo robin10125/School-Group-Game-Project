@@ -17,6 +17,7 @@ import java.util.function.Consumer;
  * Robin Hylands 
  * Alex Nguyen
  * Hassan Dakhil
+ * Eyad Nasser
  */
 /**
  * InventoryWindow provides a dedicated GUI window for viewing inventory items in detail.
