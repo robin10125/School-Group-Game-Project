@@ -9,7 +9,7 @@ import java.util.List;
  * Authors: 
  * Robin Hylands
  * Hassan Dakhil
- * 
+ * Sahilpreet Chhina
  */
 /** 
  * Character stores phrases and wanted items, and can respond to queries with predefined phrases
