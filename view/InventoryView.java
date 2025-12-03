@@ -19,6 +19,7 @@ import java.util.List;
  * Authors: 
  * Robin Hylands 
  * Hassan Dakhil
+ * Eyad Nasser
  */
 /**
  * Displays the contents of the player's inventory.
