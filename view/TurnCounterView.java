@@ -11,7 +11,8 @@ import java.awt.Font;
  * File: TurnCounterView.java
  * Description: Displays the number of turns taken and the total turn limit, if any.
  * Authors: 
- * Robin Hylands 
+ * Robin Hylands
+ * Hassan Dakhil
  *
  */
 /** 

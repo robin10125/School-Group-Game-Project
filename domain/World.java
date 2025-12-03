@@ -9,7 +9,8 @@ import java.util.ArrayList;
  * File: World.java
  * Description: Represents the game world, with all locations and game objects that appear in the world.
  * Authors: 
- * Robin Hylands 
+ * Robin Hylands
+ * Hassan Dakhil
  * 
  */
 

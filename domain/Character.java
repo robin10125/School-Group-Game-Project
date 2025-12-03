@@ -7,7 +7,8 @@ import java.util.List;
  * File: Character.java
  * Description: Represents a non-player character that can speak phrases and may want particular game objects.
  * Authors: 
- * Robin Hylands 
+ * Robin Hylands
+ * Hassan Dakhil
  * 
  */
 /** 

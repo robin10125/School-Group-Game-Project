@@ -8,11 +8,13 @@ import java.awt.Color;
 
 /**
  * File: MenuView.java
- * Description: Manages the application menu bar.
- * @author Robin Hylands
- * 
+ * Description:
+ * Manages the application menu bar.
+ * Authors:
+ * Robin Hylands
+ * Alex Nguyen
+ * Hassan Dakhil
  */
-
 /**
  * The MenuView class defines the top-left menu bar for the game. It provides core application menu options
  * such as starting a new game and exiting the application.

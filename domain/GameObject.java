@@ -7,7 +7,8 @@ import java.util.List;
  * File: GameObject.java
  * Description: Represents an interactive object in the game, which may have attributes and may contain other game objects.
  * Authors: 
- * Robin Hylands 
+ * Robin Hylands
+ * Hassan Dakhil
  * 
  */
  /**  
