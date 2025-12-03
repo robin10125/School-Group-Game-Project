@@ -63,7 +63,7 @@
       "connections": [
         { "label": "up", "target": "Tools and Hardware Stand", "description": "Go up to the Tools and Hardware Stand to find tools and supplies." },
         { "label": "left", "target": "Picnic Grove", "description": "Head left to the peaceful Picnic Grove." },
-        { "label": "down", "target": "Dairy and Livestock Corner", "description": "Go down back to the Dairy and Livestock Corner." }
+        { "label": "down", "target": "Dairy & Livestock Corner", "description": "Go down back to the Dairy and Livestock Corner." }
       ],
       "isEnding": false
     },
@@ -402,7 +402,7 @@
       ],
       "wants": ["Rope Coil"],
       "gives": ["Ticket"],
-      "location": "Dairy and Livestock Corner"
+      "location": "Dairy & Livestock Corner"
     },
     {
       "name": "Child's Mother",
@@ -413,7 +413,7 @@
       ],
       "wants": ["Lost Child-Obj"],
       "gives": ["Ticket"],
-      "location": "Dairy and Livestock Corner"
+      "location": "Dairy & Livestock Corner"
     },
     {
       "name": "Juniper",
