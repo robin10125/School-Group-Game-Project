@@ -5,6 +5,8 @@ import domain.GameObject;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
@@ -46,15 +48,15 @@ public class InventoryWindow extends JFrame {
         setResizable(true);
         
         // Add window listener to detect when window closes
-        addWindowListener(new java.awt.event.WindowAdapter() {
+        addWindowListener(new WindowAdapter() {
             @Override
-            public void windowClosing(java.awt.event.WindowEvent e) {
+            public void windowClosing(WindowEvent e) {
                 if (onCloseCallback != null) {
                     onCloseCallback.run();
                 }
             }
             @Override
-            public void windowDeactivated(java.awt.event.WindowEvent e) {
+            public void windowDeactivated(WindowEvent e) {
                 // Also trigger when window loses focus (is hidden)
                 if (!isVisible() && onCloseCallback != null) {
                     onCloseCallback.run();
@@ -86,7 +88,7 @@ public class InventoryWindow extends JFrame {
         
         // Title
         JLabel titleLabel = new JLabel("Your Inventory");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
         titleLabel.setForeground(Color.BLACK);
         titleLabel.setHorizontalAlignment(JLabel.CENTER);
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -105,7 +107,7 @@ public class InventoryWindow extends JFrame {
         JPanel buttonPanel = new JPanel(new FlowLayout());
         buttonPanel.setBackground(new Color(250, 245, 235));
         JButton closeButton = new JButton("Close");
-        closeButton.setFont(new Font("Arial", Font.PLAIN, 14));
+        closeButton.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         closeButton.setBackground(new Color(139, 69, 19)); // Reddish-brown
         closeButton.setForeground(Color.WHITE);
         closeButton.setOpaque(true);
@@ -132,7 +134,7 @@ public class InventoryWindow extends JFrame {
         
         if (inventory == null || inventory.getItems().isEmpty()) {
             JLabel emptyLabel = new JLabel("<html><div style='text-align: center; color: #666;'><br><br>Your inventory is empty.</div></html>");
-            emptyLabel.setFont(new Font("Arial", Font.PLAIN, 16));
+            emptyLabel.setFont(new Font("Segoe UI", Font.PLAIN, 16));
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             itemsPanel.add(emptyLabel);
         } else {
@@ -178,13 +180,13 @@ public class InventoryWindow extends JFrame {
         namePanel.setBackground(card.getBackground());
         
         JLabel nameLabel = new JLabel(item.getName());
-        nameLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        nameLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
         nameLabel.setForeground(Color.BLACK);
         namePanel.add(nameLabel, BorderLayout.WEST);
         
         if (quantity > 1) {
             JLabel quantityLabel = new JLabel("x" + quantity);
-            quantityLabel.setFont(new Font("Arial", Font.BOLD, 16));
+            quantityLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
             quantityLabel.setForeground(new Color(100, 100, 100));
             namePanel.add(quantityLabel, BorderLayout.EAST);
         }
@@ -193,7 +195,7 @@ public class InventoryWindow extends JFrame {
         
         // Action buttons: Examine, Use, Drop
         JButton examineButton = new JButton("Examine");
-        examineButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        examineButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         examineButton.setBackground(new Color(70, 130, 180)); // Steel blue
         examineButton.setForeground(Color.WHITE);
         examineButton.setOpaque(true);
@@ -206,7 +208,7 @@ public class InventoryWindow extends JFrame {
         });
         
         JButton useButton = new JButton("Use");
-        useButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        useButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         useButton.setBackground(new Color(34, 139, 34)); // Forest green
         useButton.setForeground(Color.WHITE);
         useButton.setOpaque(true);
@@ -219,7 +221,7 @@ public class InventoryWindow extends JFrame {
         });
         
         JButton dropButton = new JButton("Drop");
-        dropButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        dropButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         dropButton.setBackground(new Color(139, 69, 19)); // Reddish-brown
         dropButton.setForeground(Color.WHITE);
         dropButton.setOpaque(true);
@@ -232,7 +234,7 @@ public class InventoryWindow extends JFrame {
         });
 
         JButton giveButton = new JButton("Give");   // NEW
-        giveButton.setFont(new Font("Arial", Font.PLAIN, 12));
+        giveButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         giveButton.setBackground(new Color(255, 165, 0));        // orange-ish
         giveButton.setForeground(Color.WHITE);
         giveButton.setOpaque(true);

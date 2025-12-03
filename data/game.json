@@ -201,6 +201,13 @@
       "contains": {}
     },
     {
+      "name": "Fixed Milking Machine",
+      "description": "A working milking machine used by Gus to produce milk.",
+      "attributes": ["broken"],
+      "canPickUp": false,
+      "contains": {}
+    },
+    {
       "name": "Milk Jugs",
       "description": "Fresh milk jugs from the dairy.",
       "attributes": [],
@@ -314,14 +321,14 @@
     },
     {
       "name": "Replacement Handle",
-      "description": "A replacement door handle that can fix the broken one in the storage barn.",
+      "description": "A replacement door handle that is used to leave Storage Barn.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
     },
     {
       "name": "Metal Lever",
-      "description": "A metal lever that might be useful for repairs or opening things.",
+      "description": "A metal lever that can be used to repair door handles.",
       "attributes": [],
       "canPickUp": true,
       "contains": {}
@@ -342,7 +349,7 @@
     },
     {
       "name": "Storage Barrel 2",
-      "description": "A heavy wooden storage barrel. Maybe something's hidden beneath it.",
+      "description": "A heavy wooden storage barrel. Maybe something's hidden beneath this or another one.",
       "attributes": ["barrel", "ticketSource"],
       "canPickUp": false,
       "contains": {}
@@ -469,7 +476,7 @@
       "object": "Rope Coil",
       "with": "Broken Milking Machine",
       "text": "You give the rope coil to Gus. He quickly fixes the milking machine, and it starts working perfectly! 'Thank you so much!' he says.",
-      "givesToPlayer": {"Ticket": 6}
+      "givesToPlayer": {"Ticket": 6, "Fixed Milking Machine":  1}
     },
     {
       "object": "Oil Can",
@@ -505,7 +512,7 @@
       "object": "Metal Lever",
       "with": "Broken Door Handle",
       "text": "You replace the broken door handle with the replacement handle. The door is now fixed and works perfectly! You can now escape the storage barn and all exits are accessible.",
-      "givesToPlayer": {"Replacement Handle":  1}
+      "givesToPlayer": {"Replacement Handle": 1}
     },
     {
       "object": "Repair Kit",

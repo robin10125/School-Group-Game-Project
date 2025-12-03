@@ -13,14 +13,8 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import javax.swing.border.Border;
-import javax.swing.border.CompoundBorder;
-import javax.swing.border.EmptyBorder;
 import java.awt.BorderLayout;
 import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import java.awt.image.BufferedImage;
-import java.io.File;
 
 /**
  * File: LocationView.java
@@ -291,19 +285,16 @@ public class LocationView extends JPanel {
         // Update exits panel for right side - show as square buttons
         rightSideExitsPanel.removeAll();
         
-        JLabel exitsTitle = new JLabel("Next Locations:");
-        exitsTitle.setFont(new Font("Arial", Font.BOLD, 14));
-        exitsTitle.setForeground(Color.BLACK);
-        exitsTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        JLabel exitsTitle = new JLabel("🗺 Next Locations:");
+        exitsTitle.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        exitsTitle.setForeground(new Color(40, 40, 40));
+        exitsTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 12, 0));
         rightSideExitsPanel.add(exitsTitle, BorderLayout.NORTH);
         
         // Create panel for square buttons
-        JPanel exitsButtonsPanel = new JPanel(new GridLayout(0, 1, 5, 5)); // 2 columns, auto rows
+        JPanel exitsButtonsPanel = new JPanel(new GridLayout(0, 1, 8, 8));
         exitsButtonsPanel.setBackground(Color.WHITE);
-        exitsButtonsPanel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(BORDER_COLOR, 1),
-            BorderFactory.createEmptyBorder(10, 10, 10, 10)
-        ));
+        exitsButtonsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
         // Create square buttons for each connection
         for (Connection conn : location.getConnections()) {
@@ -323,40 +314,70 @@ public class LocationView extends JPanel {
                     : conn.getDestinationName();
 
             // 3) Final Button Text
-            JButton exitBtn = new JButton(dir + " to " + destName);
-            exitBtn.setFont(new Font("Arial", Font.PLAIN, 13));
-            exitBtn.setOpaque(true);
-            exitBtn.setBorderPainted(true);
+            JButton exitBtn = new JButton("<html><center><b>" + dir + "</b><br>" + destName + "</center></html>") {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    final Graphics2D g2d = (Graphics2D) g.create();
+                    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    Color currentBg = (Color) getClientProperty("bgColor");
+                    if (currentBg == null) {
+                        currentBg = new Color(255, 165, 0);
+                    }
+                    
+                    g2d.setColor(new Color(0, 0, 0, 20));
+                    g2d.fillRoundRect(2, 2, getWidth() - 4, getHeight() - 4, 12, 12);
+                    g2d.setColor(currentBg);
+                    g2d.fillRoundRect(0, 0, getWidth() - 2, getHeight() - 2, 12, 12);
+                    g2d.setColor(new Color(Math.max(0, currentBg.getRed() - 30),
+                                         Math.max(0, currentBg.getGreen() - 30), 
+                                         Math.max(0, currentBg.getBlue() - 30)));
+                    g2d.setStroke(new BasicStroke(1.5f));
+                    g2d.drawRoundRect(0, 0, getWidth() - 2, getHeight() - 2, 12, 12);
+                    g2d.dispose();
+                    super.paintComponent(g);
+                }
+            };
+            exitBtn.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+            exitBtn.setOpaque(false);
+            exitBtn.setBorderPainted(false);
             exitBtn.setFocusPainted(false);
-            exitBtn.setBackground(new Color(255, 165, 0)); // Orange
-            exitBtn.setForeground(Color.BLACK);
+            exitBtn.setContentAreaFilled(false);
+            exitBtn.setForeground(new Color(30, 30, 30));
             
-            // Make it square - preferred size
-            Dimension btnSize = new Dimension(80, 80);
+            final Dimension btnSize = new Dimension(0, 70);
             exitBtn.setPreferredSize(btnSize);
-            exitBtn.setMinimumSize(btnSize);
-            exitBtn.setMaximumSize(btnSize);
+            exitBtn.setMinimumSize(new Dimension(120, 60));
+            exitBtn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 80));
+            exitBtn.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
             
-            // Store connection for navigation
             exitBtn.putClientProperty("connection", conn);
+            exitBtn.putClientProperty("bgColor", new Color(255, 165, 0));
             
             // Add hover effects
             exitBtn.addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseEntered(MouseEvent e) {
-                    exitBtn.setBackground(new Color(255, 185, 15)); // Lighter orange
+                    final JButton button = (JButton) e.getSource();
+                    button.putClientProperty("bgColor", new Color(255, 200, 50));
+                    button.repaint();
                 }
                 @Override
                 public void mouseExited(MouseEvent e) {
-                    exitBtn.setBackground(new Color(255, 165, 0)); // Orange
+                    final JButton button = (JButton) e.getSource();
+                    button.putClientProperty("bgColor", new Color(255, 165, 0));
+                    button.repaint();
                 }
                 @Override
                 public void mousePressed(MouseEvent e) {
-                    exitBtn.setBackground(new Color(220, 120, 0)); // Darker orange
+                    final JButton button = (JButton) e.getSource();
+                    button.putClientProperty("bgColor", new Color(220, 120, 0));
+                    button.repaint();
                 }
                 @Override
                 public void mouseReleased(MouseEvent e) {
-                    exitBtn.setBackground(new Color(255, 185, 15)); // Lighter orange
+                    final JButton button = (JButton) e.getSource();
+                    button.putClientProperty("bgColor", new Color(255, 200, 50));
+                    button.repaint();
                 }
             });
             

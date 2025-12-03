@@ -10,7 +10,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.BorderLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -54,18 +57,18 @@ public class InventoryView extends JPanel {
             BorderFactory.createEmptyBorder(15, 15, 15, 15)
         ));
         
-        titleLabel = new JLabel("Items:");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 14));
-        titleLabel.setForeground(Color.BLACK);
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        titleLabel = new JLabel("📦 Items in Location:");
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        titleLabel.setForeground(new Color(40, 40, 40));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 12, 0));
         
         // Use JList for clickable functionality
         itemList = new JList<>();
-        itemList.setFont(new Font("Arial", Font.PLAIN, 13));
+        itemList.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         itemList.setBackground(LIST_BG);
-        itemList.setSelectionBackground(new Color(200, 200, 200));
-        itemList.setSelectionForeground(Color.BLACK);
-        itemList.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        itemList.setSelectionBackground(new Color(255, 165, 0, 100));
+        itemList.setSelectionForeground(new Color(30, 30, 30));
+        itemList.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
         
         // Custom renderer to show bullet points - but value already has bullet from displayNames
         itemList.setCellRenderer(new DefaultListCellRenderer() {
@@ -110,12 +113,24 @@ public class InventoryView extends JPanel {
         add(titlePanel, BorderLayout.NORTH);
         
         // White panel for items list
-        JPanel itemsPanel = new JPanel(new BorderLayout());
-        itemsPanel.setBackground(LIST_BG);
-        itemsPanel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(BORDER_COLOR, 1),
-            BorderFactory.createEmptyBorder(10, 10, 10, 10)
-        ));
+        JPanel itemsPanel = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                final Graphics2D g2d = (Graphics2D) g.create();
+                g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2d.setColor(new Color(0, 0, 0, 10));
+                g2d.fillRoundRect(2, 2, getWidth() - 4, getHeight() - 4, 8, 8);
+                g2d.setColor(LIST_BG);
+                g2d.fillRoundRect(0, 0, getWidth() - 2, getHeight() - 2, 8, 8);
+                g2d.setColor(new Color(226, 232, 240));
+                g2d.setStroke(new BasicStroke(1.5f));
+                g2d.drawRoundRect(0, 0, getWidth() - 2, getHeight() - 2, 8, 8);
+                g2d.dispose();
+            }
+        };
+        itemsPanel.setOpaque(false);
+        itemsPanel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         
         // Use scroll pane with JList for clickable items
         JScrollPane scrollPane = new JScrollPane(itemList);
@@ -156,8 +171,8 @@ public class InventoryView extends JPanel {
         // Get all characters/NPCs
         List<domain.Character> characters = location.getCharacters();
         
-        java.util.Map<String, Integer> itemCounts = new java.util.HashMap<>();
-        java.util.List<String> itemNames = new java.util.ArrayList<>();
+        Map<String, Integer> itemCounts = new HashMap<>();
+        List<String> itemNames = new ArrayList<>();
         
         // Add all objects (pickable and fixed) - show ALL objects, not just pickable
         for (GameObject obj : locationObjects) {
@@ -236,7 +251,7 @@ public class InventoryView extends JPanel {
             java.lang.reflect.Field objectsField = domain.Location.class.getDeclaredField("objects");
             objectsField.setAccessible(true);
             @SuppressWarnings("unchecked")
-            java.util.Map<GameObject, Integer> objectsMap = (java.util.Map<GameObject, Integer>) objectsField.get(location);
+            Map<GameObject, Integer> objectsMap = (Map<GameObject, Integer>) objectsField.get(location);
             return objectsMap.getOrDefault(obj, 1);
         } catch (Exception e) {
             // Fallback: assume quantity 1 if object exists

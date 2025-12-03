@@ -3,14 +3,7 @@ package view;
 import application.GameState;
 
 import javax.swing.*;
-import javax.swing.border.Border;
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.GridBagConstraints;
-import java.awt.GridLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Font;
+import java.awt.*;
 
 /**
  * File: MainWindow.java
@@ -96,22 +89,38 @@ public class MainWindow extends JFrame {
      * Creates the top header panel with location and turns info.
      */
     private void createHeaderPanel() {
-        headerPanel = new JPanel(new BorderLayout());
-        headerPanel.setBackground(new Color(218, 165, 32)); // Gold/orange color
+        headerPanel = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                Graphics2D g2d = (Graphics2D) g.create();
+                GradientPaint gradient = new GradientPaint(
+                    0, 0, new Color(255, 193, 7),  // Brighter gold
+                    0, getHeight(), new Color(218, 165, 32)  // Darker gold
+                );
+                g2d.setPaint(gradient);
+                g2d.fillRect(0, 0, getWidth(), getHeight());
+                g2d.dispose();
+            }
+        };
+        headerPanel.setOpaque(false);
+        headerPanel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createMatteBorder(0, 0, 2, 0, new Color(184, 134, 11)), // Bottom border
+            BorderFactory.createEmptyBorder(12, 20, 12, 20)
+        ));
         
         // Left side - Location name
         JPanel leftHeader = new JPanel(new BorderLayout());
-        leftHeader.setBackground(new Color(218, 165, 32));
-        leftHeader.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        leftHeader.setOpaque(false);
         // Split Location label - "Location:" bold, name not bold
         JPanel locationPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        locationPanel.setBackground(new Color(218, 165, 32));
-        JLabel locationPrefix = new JLabel("Location: ");
-        locationPrefix.setFont(new Font("Arial", Font.BOLD, 16));
-        locationPrefix.setForeground(Color.BLACK);
+        locationPanel.setOpaque(false);
+        JLabel locationPrefix = new JLabel("📍 Location: ");
+        locationPrefix.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        locationPrefix.setForeground(new Color(30, 30, 30));
         locationHeaderLabel = new JLabel("");
-        locationHeaderLabel.setFont(new Font("Arial", Font.PLAIN, 16)); // Not bold
-        locationHeaderLabel.setForeground(Color.BLACK);
+        locationHeaderLabel.setFont(new Font("Segoe UI", Font.PLAIN, 17));
+        locationHeaderLabel.setForeground(new Color(50, 50, 50));
         locationPanel.add(locationPrefix);
         locationPanel.add(locationHeaderLabel);
         leftHeader.add(locationPanel, BorderLayout.WEST);
@@ -119,23 +128,44 @@ public class MainWindow extends JFrame {
         
         // Right side - Turns
         rightHeaderPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 0));
-        rightHeaderPanel.setBackground(new Color(218, 165, 32));
-        rightHeaderPanel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        rightHeaderPanel.setOpaque(false);
         headerPanel.add(rightHeaderPanel, BorderLayout.EAST);
     }
     
     /**
-     * Creates the exit button with reddish-brown styling.
+     * Creates the exit button with modern styling.
      */
     private void createExitButton() {
-        exitButton = new JButton("Exit");
-        exitButton.setFont(new Font("Arial", Font.BOLD, 18));
-        exitButton.setBackground(new Color(180, 10, 0, 255)); // Reddish-brown
+        exitButton = new JButton("Exit") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                final Graphics2D g2d = (Graphics2D) g.create();
+                g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                int arc = 12;
+                if (getModel().isPressed()) {
+                    g2d.setColor(new Color(150, 0, 0));
+                } else if (getModel().isRollover()) {
+                    g2d.setColor(new Color(200, 20, 20));
+                } else {
+                    g2d.setColor(new Color(180, 10, 0));
+                }
+                g2d.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
+                g2d.setColor(new Color(140, 0, 0));
+                g2d.setStroke(new BasicStroke(1.5f));
+                g2d.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, arc, arc);
+                g2d.dispose();
+                super.paintComponent(g);
+            }
+        };
+        exitButton.setFont(new Font("Segoe UI", Font.BOLD, 16));
         exitButton.setForeground(Color.WHITE);
-        exitButton.setOpaque(true);
+        exitButton.setOpaque(false);
         exitButton.setBorderPainted(false);
         exitButton.setFocusPainted(false);
-        exitButton.setPreferredSize(new Dimension(150, 60));
+        exitButton.setContentAreaFilled(false);
+        exitButton.setPreferredSize(new Dimension(140, 50));
+        exitButton.setBorder(BorderFactory.createEmptyBorder(8, 20, 8, 20));
         exitButton.addActionListener(e -> System.exit(0));
     }
 
@@ -143,13 +173,26 @@ public class MainWindow extends JFrame {
      * Creates Panels for each subview
      */
     private JPanel createCard(JComponent inner) {
-    JPanel card = new JPanel(new BorderLayout());
-    card.setBackground(new Color(255, 255, 255));
-    card.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(226, 232, 240)),
-            BorderFactory.createEmptyBorder(10, 10, 10, 10)
-    ));
-    card.add(inner, BorderLayout.CENTER);
-    return card;
+        JPanel card = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                final Graphics2D g2d = (Graphics2D) g.create();
+                g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2d.setColor(new Color(0, 0, 0, 15));
+                g2d.fillRoundRect(3, 3, getWidth() - 6, getHeight() - 6, 8, 8);
+                g2d.setColor(Color.WHITE);
+                g2d.fillRoundRect(0, 0, getWidth() - 3, getHeight() - 3, 8, 8);
+                g2d.setColor(new Color(226, 232, 240));
+                g2d.setStroke(new BasicStroke(1.5f));
+                g2d.drawRoundRect(0, 0, getWidth() - 3, getHeight() - 3, 8, 8);
+                g2d.dispose();
+            }
+        };
+        card.setOpaque(false);
+        card.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        card.add(inner, BorderLayout.CENTER);
+        return card;
     }
 
     /**
@@ -164,12 +207,15 @@ public class MainWindow extends JFrame {
         add(headerPanel, BorderLayout.NORTH);
         
         // Location description strip (below header)
-        JPanel descStrip = new JPanel(new BorderLayout());
-        descStrip.setBackground(new Color(250, 245, 235)); // Light beige
-        descStrip.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
+        final JPanel descStrip = new JPanel(new BorderLayout());
+        descStrip.setBackground(new Color(255, 251, 245)); // Slightly lighter beige
+        descStrip.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(240, 235, 225)),
+            BorderFactory.createEmptyBorder(8, 20, 8, 20)
+        ));
         locationDescriptionLabel = new JLabel("");
-        locationDescriptionLabel.setFont(new Font("Arial", Font.PLAIN, 13));
-        locationDescriptionLabel.setForeground(Color.BLACK);
+        locationDescriptionLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        locationDescriptionLabel.setForeground(new Color(60, 60, 60));
         descStrip.add(locationDescriptionLabel, BorderLayout.WEST);
         
         // Main content area - split into left menu, center game, right info
@@ -267,10 +313,17 @@ public class MainWindow extends JFrame {
         
         // Update turns in header
         rightHeaderPanel.removeAll();
-        JLabel turnsLabel = new JLabel("Turns: " + state.getTurnsTaken() + " / " + state.getTurnLimit());
-        turnsLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        turnsLabel.setForeground(Color.BLACK);
-        rightHeaderPanel.add(turnsLabel);
+        final JPanel turnsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        turnsPanel.setOpaque(false);
+        final JLabel turnsPrefix = new JLabel("⏱ Turns: ");
+        turnsPrefix.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        turnsPrefix.setForeground(new Color(30, 30, 30));
+        final JLabel turnsValue = new JLabel(state.getTurnsTaken() + " / " + state.getTurnLimit());
+        turnsValue.setFont(new Font("Segoe UI", Font.PLAIN, 17));
+        turnsValue.setForeground(new Color(50, 50, 50));
+        turnsPanel.add(turnsPrefix);
+        turnsPanel.add(turnsValue);
+        rightHeaderPanel.add(turnsPanel);
         rightHeaderPanel.revalidate();
         rightHeaderPanel.repaint();
         

@@ -1,9 +1,8 @@
 package view;
 
 import javax.swing.*;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Font;
+import java.awt.*;
+import java.util.ArrayList;
 
 /**
  * File: MessagePanel.java
@@ -35,11 +34,11 @@ public class MessagePanel extends JPanel {
      */
     private void initializeComponents() {
         setBackground(new Color(250, 245, 235)); // Light beige
-        messageHistory = new java.util.ArrayList<>();
+        messageHistory = new ArrayList<>();
         
         logLabel = new JLabel();
-        logLabel.setFont(new Font("Arial", Font.PLAIN, 13));
-        logLabel.setForeground(Color.BLACK);
+        logLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        logLabel.setForeground(new Color(60, 60, 60));
         logLabel.setVerticalAlignment(JLabel.TOP);
         
         // Keep textArea for compatibility but hide it
@@ -54,19 +53,31 @@ public class MessagePanel extends JPanel {
         setLayout(new BorderLayout());
         setBackground(new Color(250, 245, 235)); // Light beige
         
-        JLabel logTitle = new JLabel("Output Log");
-        logTitle.setFont(new Font("Arial", Font.BOLD, 14));
-        logTitle.setForeground(Color.BLACK);
-        logTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        JLabel logTitle = new JLabel("📋 Output Log");
+        logTitle.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        logTitle.setForeground(new Color(40, 40, 40));
+        logTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 12, 0));
         add(logTitle, BorderLayout.NORTH);
         
         // White panel for log list
-        JPanel logPanel = new JPanel(new BorderLayout());
-        logPanel.setBackground(new Color(255, 255, 255));
-        logPanel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(200, 195, 185), 1),
-            BorderFactory.createEmptyBorder(10, 10, 10, 10)
-        ));
+        JPanel logPanel = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                final Graphics2D g2d = (Graphics2D) g.create();
+                g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2d.setColor(new Color(0, 0, 0, 10));
+                g2d.fillRoundRect(2, 2, getWidth() - 4, getHeight() - 4, 8, 8);
+                g2d.setColor(Color.WHITE);
+                g2d.fillRoundRect(0, 0, getWidth() - 2, getHeight() - 2, 8, 8);
+                g2d.setColor(new Color(226, 232, 240));
+                g2d.setStroke(new BasicStroke(1.5f));
+                g2d.drawRoundRect(0, 0, getWidth() - 2, getHeight() - 2, 8, 8);
+                g2d.dispose();
+            }
+        };
+        logPanel.setOpaque(false);
+        logPanel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         logPanel.add(logLabel, BorderLayout.NORTH);
         add(logPanel, BorderLayout.CENTER);
     }
