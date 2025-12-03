@@ -244,10 +244,6 @@ public class CommandPanel extends JPanel {
     	System.err.println("!!! COMMAND PANEL LINKED: CONTROLLER IS LISTENING !!!");
     	for (JButton btn : allButtons) {
     		System.out.println(btn.toString());
-            // Remove any existing action listeners to prevent duplicates
-            for (ActionListener existingListener : btn.getActionListeners()) {
-                btn.removeActionListener(existingListener);
-            }
             btn.addActionListener(listener);
         }
     }

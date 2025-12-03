@@ -13,7 +13,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 
 import javax.swing.JButton;
 import javax.swing.JList;
@@ -192,22 +191,15 @@ public class GameController {
         // Access the view via getter
         MenuView menu = mainWindow.getMenuView();
 
-        // Remove old listeners before new game inorder to prevent any duplicates
-        JMenuItem newGameItem = menu.getNewGameItem();
-        for (ActionListener existingListener : newGameItem.getActionListeners()) {
-            newGameItem.removeActionListener(existingListener);
-        }
-        newGameItem.addActionListener(e -> {
+        // New Game
+        menu.getNewGameItem().addActionListener(e -> {
             // Logic to restart game
             engine = new GameEngine("data/game.json");
             initializeGame(); // Re-initialize the game with new engine
         });
 
-        JMenuItem quitItem = menu.getQuitItem();
-        for (ActionListener existingListener : quitItem.getActionListeners()) {
-            quitItem.removeActionListener(existingListener);
-        }
-        quitItem.addActionListener(e -> {
+        // Quit
+        menu.getQuitItem().addActionListener(e -> {
             System.exit(0);
         });
     }
@@ -220,11 +212,7 @@ public class GameController {
     	System.err.println("   -> Wiring list Lists...");
         
         // Items panel (right side) - now shows location objects, not inventory
-        JList<String> inventoryList = mainWindow.getInventoryView().getItemList();
-        for (MouseListener existingListener : inventoryList.getMouseListeners()) {
-            inventoryList.removeMouseListener(existingListener);
-        }
-        inventoryList.addMouseListener(new MouseAdapter() {
+        mainWindow.getInventoryView().getItemList().addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 handleListClick((JList<String>)e.getSource(), e, false); // false = location items, not inventory
@@ -232,11 +220,7 @@ public class GameController {
         });
 
         // Location objects list (below image) - alternative way to select objects
-        JList<String> roomObjectsList = mainWindow.getLocationView().getRoomObjectsList();
-        for (MouseListener existingListener : roomObjectsList.getMouseListeners()) {
-            roomObjectsList.removeMouseListener(existingListener);
-        }
-        roomObjectsList.addMouseListener(new MouseAdapter() {
+        mainWindow.getLocationView().getRoomObjectsList().addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 handleListClick((JList<String>)e.getSource(), e, false); // false = location items
@@ -326,15 +310,7 @@ public class GameController {
         };
 
         // Attach to the main panels where a user might click "empty space"
-        // Remove old listeners first to prevent duplicates
-        for (MouseListener existingListener : mainWindow.getLocationView().getMouseListeners()) {
-            mainWindow.getLocationView().removeMouseListener(existingListener);
-        }
         mainWindow.getLocationView().addMouseListener(resetListener);
-        
-        for (MouseListener existingListener : mainWindow.getInventoryView().getMouseListeners()) {
-            mainWindow.getInventoryView().removeMouseListener(existingListener);
-        }
         mainWindow.getInventoryView().addMouseListener(resetListener);
         // Note: You might need to click specifically on the gray area around the lists
     }
