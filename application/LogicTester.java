@@ -11,7 +11,7 @@ public class LogicTester {
         try {
             testConnectionLocking();
             testMovementLogic();
-            //testItemPickupAndDrop(); // Note: You need to implement 'take' first!
+            //testItemPickupAndDrop();
             testUseRuleLogic();
             testConnectionUpdate();
             testGameEnd();
@@ -116,7 +116,6 @@ public class LogicTester {
 
         // Setup Rule: Key + Door = Unlock "North"
 //        ConnectionUpdate unlockAction = new ConnectionUpdate("North", false); // locked = false
-        // Note: I'm using the constructor structure we discussed in previous turns
         UseRule rule = new UseRule(
             new NameSelector("Key"), 
             new NameSelector("Door"), 
@@ -153,7 +152,7 @@ public class LogicTester {
         // Params: name, desc, destName, LABEL, mutable, hidden, LOCKED
         Connection exit = new Connection("North", "Heavy Door", "Hallway", "North");
         
-        // *CRITICAL*: Setup the relationship (Requires the method added in Step 1)
+        //Setup the relationship 
         cell.addConnection(exit);
 
         // 2. SETUP: The Objects
